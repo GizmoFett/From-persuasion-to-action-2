@@ -276,12 +276,12 @@ window.FPTALesson3Content={
       "Which Council action fits your country?"
     ],
     [
-      "Copy a short phrase or fact from the speech that supports your country’s position.",
-      "Choose or copy a useful line."
+      "Which complete sentence from the speech supports your country’s position?",
+      "Choose one complete sentence that supports your country."
     ],
     [
-      "Which persuasive appeal could support this position?",
-      "Would trust, feelings or facts help?"
+      "Which persuasive appeal could support this position, and why?",
+      "Would trust, feelings or facts help? Why?"
     ]
   ],
   "summary": "The UN Charter created the Security Council with 15 members. Five are permanent: China, France, Russia, the United Kingdom and the United States. The Council can call for peaceful settlement, refer disputes to the International Court of Justice, impose arms embargoes, economic and trade sanctions and travel bans, and authorise force as a last resort. Procedural resolutions need nine votes. A permanent member can veto a substantive resolution. The General Assembly includes all UN members and can recommend measures for peace; these peace and security recommendations are not binding. The Secretary-General works to get peace talks going. The UN cannot guarantee that war will end.",
