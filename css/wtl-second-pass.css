@@ -2262,3 +2262,6 @@ body[data-route="l3-speech"] textarea[aria-invalid="true"]{border-color:#ad4040!
 /* Keep on-demand help accessible before starting a Lesson 3 timer. */
 body[data-route^="l3-"] .app-shell:has(.main-content.activity-start-slide-mode) .tool-ribbon{display:flex!important}
 body[data-route^="l3-"] .app-shell:has(.main-content.activity-start-slide-mode) .guide-dock{display:block!important}
+
+/* Lesson 3 floating help: keep the full panel accessible even after dragging or rotating. */
+body[data-route^="l3-"] .guide-job-panel.draggable-guide-panel .guide-job-body{max-height:max(64px,calc(var(--guide-available-height,100vh) - 62px));overflow-y:auto}

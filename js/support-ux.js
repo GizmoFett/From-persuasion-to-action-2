@@ -6,11 +6,12 @@
  let dixieEnabled = false;
  let clarification = null;
  let lastL3Question=null;
- document.addEventListener('focusin',ev=>{const el=ev.target;if(el.closest?.('.activity4-quote-pair'))lastL3Question=el.closest('.activity4-quote-pair');else if(el.closest?.('.video-follow-question'))lastL3Question=el.closest('.video-follow-question');});
+ const rememberQuestion=ev=>{const el=ev.target;const question=el.closest?.('.activity4-quote-pair,.video-follow-question');if(question&&document.body.dataset.route?.startsWith('l3-'))lastL3Question=question;};
+ document.addEventListener('focusin',rememberQuestion);document.addEventListener('pointerdown',rememberQuestion,true);
  const main = () => document.getElementById('mainContent');
  const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
  const norm = value => clean(value).toLocaleLowerCase('en-NZ').replace(/[\u2018\u2019]/g,"'").replace(/[^a-z0-9\u0101\u0113\u012b\u014d\u016b ]/g,' ').replace(/\s+/g,' ').trim();
- const stopNode = el => el?.closest?.('button,a,input,textarea,select,label,summary,[contenteditable],.guide-job-panel,.tour-layer,.speech-proof-sentences,[role="button"]');
+ const stopNode = el => {const blocked=el?.closest?.('button,a,input,textarea,select,summary,[contenteditable],.guide-job-panel,.tour-layer,.speech-proof-sentences,[role="button"]');if(blocked)return blocked;const label=el?.closest?.('label');if(label&&!(document.body.dataset.route?.startsWith('l3-')&&el.closest('.activity4-quote-pair label strong,.video-follow-question label.choice span')))return label;return null;};
  function wordAtPoint(x,y) {
   let node=null, offset=0;
   if (document.caretPositionFromPoint) {
@@ -45,7 +46,7 @@
   if(!main()?.contains(ev.target)||stopNode(ev.target))return;
   if(clean(window.getSelection?.()?.toString()))return;
   const term=wordAtPoint(ev.clientX,ev.clientY);
-  if(term)document.dispatchEvent(new CustomEvent('fpta-dixie-lookup',{detail:{term}}));
+  if(term){if(ev.target.closest('label')){ev.preventDefault();ev.stopPropagation();}document.dispatchEvent(new CustomEvent('fpta-dixie-lookup',{detail:{term}}));}
  },true);
  function enableDixie(enabled){dixieEnabled=!!enabled;document.body.classList.toggle('dixie-word-picking',dixieEnabled)}
  function rangeForText(target,original) {
@@ -148,18 +149,18 @@
  'c2':['What action does your country want the UN to take?','Pick a UN action. Say why it fits your country.'],
  'c3':['Which words in the statement back up that opinion?','Copy or type words from the statement that support the opinion.'],
  'c4':['Would trust, feelings or facts help your country persuade people? Why?','Pick one way to persuade people. Give a short reason.'],
- 'l3-ethos-0':['Introduce your country. Say what it and the audience both care about.','Say who you speak for. Name a goal you share.'],
- 'l3-ethos-1':['Say what your country thinks about the attacks and what it believes is right.','State its view. Say what it believes should be right or fair.'],
- 'l3-ethos-2':['Show why people can trust your country or the person you quote.','Name a real action or trusted person. Say why people should listen.'],
- 'l3-ethos-3':['Say what you want the UN to do and why it is right.','Choose a UN action. Explain why your country supports it.'],
- 'l3-pathos-0':['Say who your country is worried about and how they might feel.','Name the people affected. Help the audience imagine their feelings.'],
- 'l3-pathos-1':['Use one real event to show how someone’s life could change.','Choose a real example. Say what it could mean for someone’s daily life.'],
- 'l3-pathos-2':['Say what these people deserve and why it matters.','Name something people need or deserve. Explain why it should be protected.'],
- 'l3-pathos-3':['Show how your chosen UN action could help these people.','Choose an action. Explain one way it could help them.'],
- 'l3-logos-0':['Say what your country thinks and name one problem.','State its opinion. Name one problem it wants to solve.'],
- 'l3-logos-1':['Use a reliable fact or number to show how big the problem is.','Choose a fact or number. Name where it came from.'],
- 'l3-logos-2':['Say what could happen because of this evidence and why.','Explain one result. Say how the evidence leads to that result.'],
- 'l3-logos-3':['Say what the UN should do and how that could reduce the problem.','Choose an action. Explain how it could help solve the problem.']};
+ 'l3-ethos-0':["Tell the audience which country you represent and one goal you share.", "Name your country. Say what all the countries want."],
+ 'l3-ethos-1':["State your country’s opinion of the attacks and the rule it thinks is right.", "Say what your country thinks of the attacks. Say what it believes is fair."],
+ 'l3-ethos-2':["Give a real example of your country’s work, or quote someone who knows about the issue. Explain why that makes them trustworthy.", "Name a real action or a trusted person. Say why their experience matters."],
+ 'l3-ethos-3':["Choose a UN action and explain how it would help countries follow the rule you named.", "Pick an action. Say how it helps countries do the right thing."],
+ 'l3-pathos-0':["Name the people your country worries about and a feeling they might have. Save the story for later.", "Say who you care about. Name their feeling."],
+ 'l3-pathos-1':["Tell a two-sentence story: start with a real event or say “Imagine” to make up a possible scene. Show what happens next.", "Choose one person or family. Tell what happens to them. Say “Imagine” if it is made up."],
+ 'l3-pathos-2':["Say what people deserve and why that matters. Do not tell the story again.", "Name a right or need. Say why it is important."],
+ 'l3-pathos-3':["Choose a UN action and explain what it could change for the people in your story.", "Pick an action. Say one way it could help the people in your story."],
+ 'l3-logos-0':["State your country’s opinion and name one specific problem.", "Say what your country thinks. Name one problem."],
+ 'l3-logos-1':["Find a fact or number, name the source and add a detail. Explain the effects later.", "Name a source. Give a fact and a useful detail."],
+ 'l3-logos-2':["Use your fact to explain what could happen and why. Then show the next effect.", "Say what your fact could lead to. Explain why that matters."],
+ 'l3-logos-3':["Choose a UN action and explain how it could reduce the cause or effect of your problem.", "Pick an action. Say how it could help fix the problem."]};
  function simpler(q,isSophia,stage,route){
   if(route?.startsWith('l3-')&&L3_REWORD[q.id])return L3_REWORD[q.id][stage-1]||L3_REWORD[q.id][1];
   const authored=window.FPTAClarenceWordings?.[isSophia?'year3':'standard']?.[`${route||''}/${q.id||''}`];
@@ -184,7 +185,7 @@
   return simplified;
  }
  function removeBubble(){document.getElementById('clarenceQuestionBubble')?.remove();}
- function restore(){if(!clarification)return;const {span,original}=clarification;if(span?.isConnected){const parent=span.parentNode;span.replaceWith(document.createTextNode(original));parent?.normalize();}removeBubble();clarification=null;}
+ function restore(){if(!clarification){removeBubble();return;}const {span,original}=clarification;if(span?.isConnected){const parent=span.parentNode;span.replaceWith(document.createTextNode(original));parent?.normalize();}removeBubble();clarification=null;}
  function placeBubble(bubble,span){
   const rect=span.getBoundingClientRect(),w=Math.min(330,window.innerWidth-20);
   bubble.style.width=w+'px';bubble.style.left=Math.max(10,Math.min(window.innerWidth-w-10,rect.left))+'px';
