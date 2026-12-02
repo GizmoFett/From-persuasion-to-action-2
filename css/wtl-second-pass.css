@@ -2238,3 +2238,15 @@ body[data-route="l3-speech"] .l3-step-preview>summary{font-size:.82rem}
 
 /* Distinguish earlier notes from a revised action without adding another panel. */
 body[data-route="l3-speech"] .l3-current-action-note{margin:6px 0 0;padding-top:6px;border-top:1px solid #d4e3dc;font-size:.86rem;line-height:1.4;color:#244f41}
+
+/* Lesson 3: immediate answer feedback and required worksheet download. */
+body[data-route="l3-country"] textarea.l3-country-answer.l3-answer-incomplete{border:2px solid #ad4040!important;background:#fff4f4!important;box-shadow:none!important;}
+body[data-route="l3-country"] textarea.l3-country-answer.l3-answer-valid{border:2px solid #32805b!important;background:#edf8f0!important;box-shadow:none!important;}
+body[data-route="l3-country"] textarea.l3-country-answer:focus-visible{outline:2px solid #426c9b;outline-offset:2px;}
+body[data-route="l3-country"] .l3-country-status:not(.ready){color:#922c2c;font-weight:650;}
+body[data-route="l3-speech"] textarea[aria-invalid="true"]{border-color:#ad4040!important;outline:1px solid #ad4040;}
+.l3-download-card{max-width:680px;margin:clamp(18px,5vh,52px) auto;padding:clamp(20px,4vw,40px);display:grid;gap:16px;justify-items:start;}
+.l3-download-card h1{margin:0;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.2;}
+.l3-download-card p{margin:0;line-height:1.5;}
+.l3-download-status{font-weight:650;color:#445e70;}
+.l3-download-status.ready{color:#27664c;}

@@ -290,6 +290,41 @@ function speechPageImages(state,m,lesson){
  finish();return images;
 }
 function generateSpeech(state,m,lesson){return createPDF(speechPageImages(state,m,lesson))}
+// A print-first A4 worksheet, independent of the on-screen interface and later listening tasks.
+function generateCompletedWork(data){
+ const W=595,H=842,S=3,L=48,R=W-L,B=780,pages=[];let canvas,ctx,y=0,page=0,freshY=0;
+ const font=(size,weight='400')=>ctx.font=`${weight} ${size}px Arial, Helvetica, sans-serif`;
+ const text=(v,x,baseline,size=11,weight='400',colour='#202020')=>{font(size,weight);ctx.fillStyle=colour;ctx.fillText(String(v),x,baseline)};
+ const rule=(yy)=>{ctx.strokeStyle='#b8b8b8';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke()};
+ function wrap(value,width,size,weight='400'){font(size,weight);const lines=[];for(const para of String(value??'').replace(/\r/g,'').split('\n')){if(!para.trim()){lines.push('');continue}let current='';for(let word of para.trim().split(/\s+/)){let candidate=current?current+' '+word:word;if(ctx.measureText(candidate).width<=width){current=candidate;continue}if(current){lines.push(current);current=''}while(word&&ctx.measureText(word).width>width){let piece='';for(const char of word){if(piece&&ctx.measureText(piece+char).width>width)break;piece+=char}if(!piece)break;lines.push(piece);word=word.slice(piece.length)}current=word}if(current)lines.push(current)}return lines}
+ function finish(){if(!canvas)return;rule(801);text('From persuasion to action  |  Lesson 3',L,817,8,'400','#555555');font(8);const number='Page '+page;text(number,R-ctx.measureText(number).width,817,8,'400','#555555');pages.push(jpegFromCanvas(canvas));canvas.width=0;canvas=null}
+ function begin(type='worksheet',continued=false){finish();page++;canvas=document.createElement('canvas');canvas.width=W*S;canvas.height=H*S;ctx=canvas.getContext('2d',{alpha:false});ctx.scale(S,S);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);text(type==='speech'?(continued?'Completed draft speech — continued':'Completed draft speech'):'Lesson 3 — Completed work',L,46,19,'700');y=68;
+  for(const line of wrap('Student: '+(data.student||'Not recorded')+'   |   Country: '+(data.country||'Not selected'),R-L,10)){text(line,L,y,10);y+=14}
+  const detail=[data.classInfo?'Class / teacher: '+data.classInfo:'',data.date?'Date: '+dateDisplay(data.date):'',type==='speech'?'Appeal: '+data.appeal:''].filter(Boolean).join('   |   ');if(detail)for(const line of wrap(detail,R-L,10)){text(line,L,y,10);y+=14}rule(y+1);y+=22;freshY=y;
+ }
+ function section(title){text(title,L,y,14,'700');y+=23;}
+ function continueSection(title){begin();section(title+' (continued)')}
+ const qSize=10.8,aSize=11.1,qLead=14.8,aLead=15.4,indent=14;
+ function rowHeight(row){return wrap(row.question,R-L,qSize,'700').length*qLead+wrap(row.answer,R-L-indent,aSize).length*aLead+17}
+ begin();
+ for(const group of data.groups||[]){const rows=group.rows||[];if(!rows.length)continue;const total=23+rows.reduce((sum,row)=>sum+rowHeight(row),0)+13;if(y>freshY&&(y+26+Math.min(rowHeight(rows[0]),100)>B||(total<=B-freshY&&y+total>B)))begin();section(group.title);
+  for(const row of rows){const qs=wrap(row.question,R-L,qSize,'700'),as=wrap(row.answer||'Not answered',R-L-indent,aSize);const h=qs.length*qLead+as.length*aLead+17;
+   if(y+Math.min(h,B-160)>B&&y>170)continueSection(group.title);
+   for(const line of qs){if(y+qLead>B)continueSection(group.title);if(line)text(line,L,y,qSize,'700');y+=qLead}
+   y+=4;
+   for(const line of as){if(y+aLead>B){continueSection(group.title);text('Answer continued',L,y,9,'700','#555555');y+=16}if(line)text(line,L+indent,y,aSize);y+=aLead}
+   y+=13;
+  }
+  y+=13;
+ }
+ // Start the complete speech on its own page; long speeches continue instead of being cut off.
+ begin('speech');
+ const speech=String(data.speech||'No speech recorded.');
+ for(const line of wrap(data.question||'',R-L,11,'700')){if(y+15>B)begin('speech',true);text(line,L,y,11,'700');y+=15}y+=18;
+ const speechSize=15,lead=23;
+ for(const line of wrap(speech,R-L,speechSize)){if(y+lead>B)begin('speech',true);if(line)text(line,L,y,speechSize);y+=line?lead:lead*.6}
+ finish();return createPDF(pages)
+}
 function generateLesson(lesson,state,p,m){
  const report=lessonItems(lesson,state,p,m),W=595,H=842,S=2.1,LEFT=42,RIGHT=W-42,BOTTOM=786,pages=[];let canvas,ctx,y=0,page=0;
  const lessonTitle=isYear3(state)?`LESSON ${lesson} - SOPHIA · DIFFERENTIATED YEAR 3`:{1:'LESSON 1 - NOTICE: THE PERSUASION LAB',2:'LESSON 2 - APPLY: MODEL UN',3:'LESSON 3 - PRESENT & LISTEN'}[Number(lesson)]||`LESSON ${lesson}`;
@@ -307,7 +342,7 @@ function generateLesson(lesson,state,p,m){
  function teacher(label){ensure(79);line(label,LEFT,y,8.5,'#5a6675','700');y+=11;ctx.strokeStyle='#9aa9b8';ctx.lineWidth=1;ctx.strokeRect(LEFT,y,RIGHT-LEFT,54);for(let j=1;j<=2;j++){ctx.strokeStyle='#e0e5ea';ctx.beginPath();ctx.moveTo(LEFT+10,y+j*18);ctx.lineTo(RIGHT-10,y+j*18);ctx.stroke()}y+=66}
  function response(b){const qW=RIGHT-LEFT,answerW=qW-22,qH=blockHeight(b.question,qW,9.7,13),aH=blockHeight(b.answer,answerW,9.6,13),autoH=b.auto?20:0,noteH=b.note?blockHeight(b.note,answerW,8.2,11)+5:0,teacherH=b.teacher?79:0,total=qH+aH+autoH+noteH+teacherH+48;ensure(Math.min(total,230));line('QUESTION',LEFT,y,7.7,'#6a7a8b','700');y+=12;drawWrapped(b.question,LEFT,qW,{size:9.7,lh:13,colour:'#1f344b',weight:'700'});y+=5;line('STUDENT ANSWER',LEFT,y,7.7,'#6a7a8b','700');y+=10;const answerLines=wrap(b.answer,answerW,9.6);let boxHeight=Math.max(31,answerLines.reduce((h,l)=>h+(l?13:8.5),0)+16);if(y+boxHeight>BOTTOM){newPage();line('STUDENT ANSWER (continued)',LEFT,y,7.7,'#6a7a8b','700');y+=10;boxHeight=Math.max(31,answerLines.reduce((h,l)=>h+(l?13:8.5),0)+16)}ctx.fillStyle='#f7f9fc';ctx.strokeStyle='#c7d3df';ctx.fillRect(LEFT,y,RIGHT-LEFT,boxHeight);ctx.strokeRect(LEFT,y,RIGHT-LEFT,boxHeight);y+=11;drawWrapped(b.answer,LEFT+11,answerW,{size:9.6,lh:13});y+=8;if(b.auto){ensure(22);ctx.fillStyle='#edf6f0';ctx.strokeStyle='#a7cbb2';ctx.fillRect(LEFT,y,RIGHT-LEFT,18);ctx.strokeRect(LEFT,y,RIGHT-LEFT,18);line(b.auto,LEFT+8,y+12,8.4,'#2f6240','700');y+=25}if(b.note){ensure(noteH+4);drawWrapped(b.note,LEFT+4,answerW,{size:8.2,lh:11,colour:'#647487',weight:'400'});y+=5}if(b.teacher)teacher(b.teacherLabel);y+=9}
  newPage();
- for(let i=0;i<report.length;i++){const b=report[i];if(b.type==='speech'){if(canvas){footer();pages.push(jpegFromCanvas(canvas));canvas.width=0;canvas=null;}const speechPages=speechPageImages(state,m);pages.push(...speechPages);page+=speechPages.length;if(i<report.length-1)newPage();}else if(b.type==='section')section(b.text);else if(b.type==='subsection')subsection(b.text);else if(b.type==='info')info(b.label,b.text);else if(b.type==='teacher')teacher(b.label);else if(b.type==='response')response(b)}
+ for(let i=0;i<report.length;i++){const b=report[i];if(b.type==='speech'){if(canvas){footer();pages.push(jpegFromCanvas(canvas));canvas.width=0;canvas=null;}const speechPages=speechPageImages(state,m,lesson);pages.push(...speechPages);page+=speechPages.length;if(i<report.length-1)newPage();}else if(b.type==='section')section(b.text);else if(b.type==='subsection')subsection(b.text);else if(b.type==='info')info(b.label,b.text);else if(b.type==='teacher')teacher(b.label);else if(b.type==='response')response(b)}
  if(canvas){footer();pages.push(jpegFromCanvas(canvas));canvas.width=0}return createPDF(pages)
 }
 function generate(state,p,m){
@@ -326,5 +361,5 @@ function generate(state,p,m){
  for(let i=0;i<report.length;i++){const b=report[i];if(b.type==='cover')continue;if(b.type==='speech'){if(canvas){footer();pages.push(jpegFromCanvas(canvas));canvas.width=0;canvas=null;}const speechPages=speechPageImages(state,m);pages.push(...speechPages);page+=speechPages.length;if(i<report.length-1)newPage();}else if(b.type==='heading')heading(b.text);else if(b.type==='subhead')sub(b.text);else if(b.type==='para')para(b.text);else pair(b.label,b.text)}
  if(canvas){footer();pages.push(jpegFromCanvas(canvas));canvas.width=0}return createPDF(pages);
 }
-window.FPTAExport={items,fillPrint,generate,lessonItems,generateLesson,generateSpeech,dateDisplay};
+window.FPTAExport={items,fillPrint,generate,lessonItems,generateLesson,generateSpeech,generateCompletedWork,dateDisplay};
 })();
