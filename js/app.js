@@ -1073,8 +1073,8 @@ function l3UpdateQuestionCopy(){const ok=l3QuestionCopyReady(),status=document.g
 const L3_APPEAL_SCAFFOLDS={
  "ethos": [
   [
-   "Connect with the Council by introducing your country and naming a duty you share.",
-   "Connect with the Council by saying who you represent and what duty you share.",
+   "Connect with your audience by introducing your country and explaining what you both care about.",
+   "Connect with your audience. Say which country you speak for and what you all care about.",
    "President, I speak for Harbourland with respect for every delegation here. Although our countries may disagree, we share a duty to protect international peace.",
    [
     "President, I speak on behalf of …",
@@ -1089,18 +1089,18 @@ const L3_APPEAL_SCAFFOLDS={
     "As members of this Council, we owe it to the world to …"
    ],
    [
-    "Introduce yourself respectfully as your country’s delegate.",
-    "Name a duty that Council members share."
+    "Introduce the country you speak for.",
+    "Say what your country and the audience both care about."
    ],
    [
-    "Say who you speak for.",
-    "Say what duty we share."
+    "Say which country you speak for.",
+    "Say what you all care about."
    ],
-   "Connect with the delegates through a shared duty."
+   "Find something you and your audience care about."
   ],
   [
-   "Relate your country’s view of the attacks to a rule or principle it believes in.",
-   "Report what your country thinks about the attacks and the rule behind its view.",
+   "Relate your country's opinion of the attacks to what it believes is right or wrong.",
+   "Relate what your country thinks about the attacks to what it thinks is right or wrong.",
    "Our delegation condemns Iran’s attacks on its neighbours. We believe that all sides must follow the rules of war that protect civilians.",
    [
     "Our delegation believes that Iran’s attacks …",
@@ -1115,18 +1115,18 @@ const L3_APPEAL_SCAFFOLDS={
     "Our delegation is guided by the responsibility to …"
    ],
    [
-    "State your country’s view of the attacks, including any important qualification.",
-    "Name a specific rule or principle that explains that view."
+    "Say what your country thinks about the attacks.",
+    "Explain what your country believes is right or wrong."
    ],
    [
-    "Say what your country thinks.",
-    "Say what rule explains its view."
+    "Say what your country thinks about the attacks.",
+    "Say what it believes is right or wrong."
    ],
-   "Make a clear claim and explain the standard behind it."
+   "Explain the belief behind your country’s opinion."
   ],
   [
-   "Explain whose knowledge, experience or position makes your argument believable.",
-   "Explain who the Council can trust and why.",
+   "Explain why people should trust what your country is saying.",
+   "Explain why people should trust what your country is saying.",
    "Red Cross President Mirjana Spoljaric has made clear that following the rules of war is not optional. As the head of a humanitarian organisation, she is a credible voice on protecting civilians.",
    [
     "Our country has shown its commitment to …",
@@ -1147,18 +1147,18 @@ const L3_APPEAL_SCAFFOLDS={
     "Their experience in this field gives weight to their warning about …"
    ],
    [
-    "Give a real action, experience or commitment from your country, OR name a trusted source and their claim.",
-    "Explain why that experience or authority is relevant and deserves trust."
+    "Describe something your country has really done or promised, or name a trusted person or group and what they said.",
+    "Explain why that makes your argument worth trusting."
    ],
    [
-    "Name something your country really did, or a trusted expert and what they said.",
-    "Say why that makes them worth listening to."
+    "Say what your country has done or promised, or what a trusted person or group has said.",
+    "Say why people should trust them."
    ],
-   "Give a reason to trust the claim, not another statement of it."
+   "Give your audience a reason to believe you."
   ],
   [
-   "Describe how your chosen Council action would put that principle into practice.",
-   "Describe how your action would help people follow that rule.",
+   "Describe what you want the UN to do and why it would help.",
+   "Describe what you want the UN to do and why it would help.",
    "We urge the Security Council to recommend peace negotiations. Our delegation supports talks because they could lead to clear commitments to spare civilians and essential services.",
    [
     "Our delegation supports this action because it could uphold …",
@@ -1173,19 +1173,19 @@ const L3_APPEAL_SCAFFOLDS={
     "This step could turn our shared responsibility into …"
    ],
    [
-    "Confirm a lawful action that fits your country.",
-    "Explain what it could do to put the principle or trusted advice into practice."
+    "Choose or confirm an action that fits your country.",
+    "Explain how the action supports what your country believes is right."
    ],
    [
-    "Choose or confirm your action.",
-    "Say how it helps put the rule into practice."
+    "Choose or confirm your UN action.",
+    "Say how it helps do what your country believes is right."
    ],
-   "Turn credibility into a practical and responsible request."
+   "Ask for an action that fits your country’s beliefs."
   ]
  ],
  "pathos": [
   [
-   "Focus on the people affected and help the Council imagine how they feel.",
+   "Focus on the people affected by the attacks. Help your audience imagine how they feel.",
    "Focus on the people hurt by the attacks and how they might feel.",
    "Harbourland stands with families living in fear during Iran’s attacks on neighbouring countries. Imagine the worry of a parent who cannot promise their children a safe tomorrow.",
    [
@@ -1201,17 +1201,17 @@ const L3_APPEAL_SCAFFOLDS={
     "How would any of us feel if …"
    ],
    [
-    "Name the people your country is concerned about.",
-    "Invite the delegates to imagine one feeling they may experience."
+    "Say who your country is worried about.",
+    "Help your audience imagine how those people might feel."
    ],
    [
     "Say who your country worries about.",
-    "Help the Council imagine their feelings."
+    "Help people imagine how they feel."
    ],
-   "Open with empathy and a human connection."
+   "Help your audience care about the people affected."
   ],
   [
-   "Explain what happened to people using a real example.",
+   "Explain what happened to people using one real example.",
    "Explain what really happened to people.",
    "The UN human rights chief reported damage to water systems in the Gulf and Jordan. For affected families, even filling a glass with safe drinking water could become difficult.",
    [
@@ -1227,17 +1227,17 @@ const L3_APPEAL_SCAFFOLDS={
     "An event like this can turn an ordinary day into …"
    ],
    [
-    "Describe one real event or situation and name its source.",
-    "Explain a practical difficulty it creates for ordinary people."
+    "Describe one real event and say who reported it.",
+    "Explain how it could make everyday life harder for people."
    ],
    [
-    "Say what really happened and who reported it.",
-    "Say what people may have trouble doing now."
+    "Say what happened and who reported it.",
+    "Say what people might struggle to do now."
    ],
-   "Show the real-life impact, rather than repeat the opening emotion."
+   "Show how the attacks affect people in real life."
   ],
   [
-   "Emphasise what every person deserves and why it matters to your country.",
+   "Explain what those people deserve and why your country cares.",
    "Explain what people deserve and why your country cares.",
    "Every child deserves a life of dignity, regardless of where they live. Our delegation believes their basic needs must matter more than political disagreements.",
    [
@@ -1253,18 +1253,18 @@ const L3_APPEAL_SCAFFOLDS={
     "We would want the same protection for our own families because …"
    ],
    [
-    "Name a human need or value threatened by the event.",
-    "Explain why your country believes this value must be protected."
+    "Say what those people deserve or need.",
+    "Explain why your country thinks this matters."
    ],
    [
     "Say what people deserve.",
-    "Say why your country thinks that matters."
+    "Say why your country cares."
    ],
-   "Move from the example to the value that makes it unacceptable."
+   "Show why the people’s needs matter."
   ],
   [
-   "Link your chosen Council action to how it could help those people.",
-   "Link your action to how it could help people.",
+   "Link your chosen UN action to how it could help those people.",
+   "Link your UN action to how it could help people.",
    "We urge the Security Council to call for the protection of civilians. Our delegation supports this action because it could press the parties to spare the water systems families rely on.",
    [
     "Our delegation supports this action because it could help families …",
@@ -1279,20 +1279,20 @@ const L3_APPEAL_SCAFFOLDS={
     "Taking this step could bring relief to those who …"
    ],
    [
-    "Confirm a lawful action that fits your country.",
-    "Explain one specific way it could improve life for the people you described."
+    "Choose or confirm an action that fits your country.",
+    "Explain one way it could make life better for those people."
    ],
    [
-    "Choose or confirm your action.",
+    "Choose or confirm your UN action.",
     "Say how it could help those people."
    ],
-   "Turn concern into a practical request."
+   "Ask for an action that could help people."
   ]
  ],
  "logos": [
   [
-   "Focus on your country’s position and the problem it wants to solve.",
-   "Focus on what your country thinks and the problem it worries about.",
+   "Focus on what your country thinks about the attacks and the problem it wants to solve.",
+   "Focus on what your country thinks about the attacks and one problem it wants to solve.",
    "Harbourland opposes Iran’s attacks on neighbouring countries. We are concerned that disruption to Gulf oil supplies could raise the cost of everyday goods worldwide.",
    [
     "Our country’s position on these attacks is that …",
@@ -1307,18 +1307,18 @@ const L3_APPEAL_SCAFFOLDS={
     "The issue our delegation wants to resolve is …"
    ],
    [
-    "State your country’s position on the attacks.",
-    "Identify one specific problem your argument will focus on."
+    "Say what your country thinks about the attacks.",
+    "Name one problem your country wants to solve."
    ],
    [
-    "Say what your country thinks.",
+    "Say what your country thinks about the attacks.",
     "Name one problem to solve."
    ],
-   "Define the problem before presenting evidence."
+   "Make the problem clear before giving evidence."
   ],
   [
-   "Add a fact or figure from a reliable source to show how serious the problem is.",
-   "Add a fact or number that shows how serious the problem is. Name its source.",
+   "Add a fact or number that shows how serious the problem is.",
+   "Add a fact or number that shows how serious the problem is.",
    "The International Energy Agency reported that Gulf oil production fell by at least 10 million barrels per day by 12 March. The report linked some of this reduction to shipping disruption and a lack of storage space.",
    [
     "According to [source], …",
@@ -1333,18 +1333,18 @@ const L3_APPEAL_SCAFFOLDS={
     "This projection depends on whether …"
    ],
    [
-    "Give one relevant fact or figure, with its source.",
-    "Add a detail that explains what the evidence means or gives it context. Keep estimates as estimates."
+    "Give one fact or number and say where it comes from.",
+    "Explain what it shows. If it is an estimate, say so."
    ],
    [
     "Give a fact or number and say where it comes from.",
-    "Say what the fact or number shows."
+    "Say what it shows."
    ],
-   "Show the evidence clearly without jumping to the conclusion."
+   "Show how serious the problem is using evidence."
   ],
   [
-   "Connect your evidence to the problem by explaining cause and effect.",
-   "Connect your evidence to what could happen next.",
+   "Connect your evidence to the problem. Explain what could happen and why.",
+   "Connect your evidence to the problem. Say what could happen and why.",
    "When less oil reaches the market, fuel prices may rise. Higher fuel costs can increase transport costs, which businesses may pass on to customers.",
    [
     "If this situation continues, …",
@@ -1359,18 +1359,18 @@ const L3_APPEAL_SCAFFOLDS={
     "That is why further disruption could affect …"
    ],
    [
-    "Explain one likely effect of the evidence you gave.",
-    "Show how that effect leads to the problem you named at the start."
+    "Explain one thing that could happen because of the situation in your evidence.",
+    "Show how that could make the problem worse."
    ],
    [
-    "Say what could happen because of the evidence.",
-    "Say how that creates the problem."
+    "Say what could happen because of the situation.",
+    "Say how that makes the problem worse."
    ],
-   "Build a cause-and-effect link rather than repeat the statistic."
+   "Explain why the evidence matters without repeating it."
   ],
   [
-   "Tell the Council how your chosen action could reduce the problem.",
-   "Tell the Council how your action could help solve the problem.",
+   "Tell your audience what you want the UN to do and how it could help solve the problem.",
+   "Tell your audience what you want the UN to do and how it could help.",
    "We urge the Security Council to call for a ceasefire. Our delegation supports this action because reducing further attacks could allow shipping and oil production to recover, easing pressure on prices.",
    [
     "Given the evidence, this step makes sense because …",
@@ -1385,14 +1385,14 @@ const L3_APPEAL_SCAFFOLDS={
     "This action offers a practical way to reduce …"
    ],
    [
-    "Confirm a lawful action that fits your country.",
-    "Explain how it could reduce the problem using the reasoning you have already built."
+    "Choose or confirm an action that fits your country.",
+    "Use your earlier reasoning to explain how it could help solve the problem."
    ],
    [
-    "Choose or confirm your action.",
-    "Say how it could reduce the problem."
+    "Choose or confirm your UN action.",
+    "Say how it could help solve the problem."
    ],
-   "Finish with a conclusion that follows from the evidence."
+   "Finish with an action that follows from your evidence."
   ]
  ]
 };
