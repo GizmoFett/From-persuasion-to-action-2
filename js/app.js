@@ -1071,330 +1071,330 @@ function l3QuestionNormal(text){return String(text||'').normalize('NFKC').replac
 function l3QuestionCopyReady(){return l3QuestionNormal(l3Data().questionCopy)===l3QuestionNormal(L3_SPEECH_QUESTION)}
 function l3UpdateQuestionCopy(){const ok=l3QuestionCopyReady(),status=document.getElementById('l3QuestionCopyStatus'),button=app.querySelector('[data-action="start-activity-timer"][data-timer-id="l3-speech"]');if(button)button.disabled=!ok;if(status){const msg=ok?'Question matched ✓':clean(l3Data().questionCopy)?'Keep typing. Check that your question matches the one above.':'Type it yourself, then start the 12-minute timer.';if(status.textContent!==msg)status.textContent=msg;status.classList.toggle('ready',ok)}}
 const L3_APPEAL_SCAFFOLDS={
- "ethos": [
-  [
-   "Connect with your audience by introducing your country and explaining what you both care about.",
-   "Connect with your audience. Say which country you speak for and what you all care about.",
-   "President, I speak for Harbourland with respect for every delegation here. Although our countries may disagree, we share a duty to protect international peace.",
-   [
-    "President, I speak on behalf of …",
-    "Distinguished delegates, I represent …",
-    "As the representative of our nation, I address this Council with …",
-    "On behalf of our country, I wish to express …",
-    "Our delegation comes before this Council committed to …",
-    "Whatever our differences, we share a duty to …",
-    "Every nation here has a responsibility to …",
-    "We may disagree, but we must all work to …",
-    "The responsibility entrusted to this Council calls on us to …",
-    "As members of this Council, we owe it to the world to …"
-   ],
-   [
-    "Introduce the country you speak for.",
-    "Say what your country and the audience both care about."
-   ],
-   [
-    "Say which country you speak for.",
-    "Say what you all care about."
-   ],
-   "Find something you and your audience care about."
+  "ethos": [
+    [
+      "Connect with your audience. Introduce your country and say what you all care about.",
+      "Connect with your audience. Introduce your country and say what you all care about.",
+      "President, I speak for Harbourland with respect for every country represented here. We may disagree, but we all share a responsibility to protect peace.",
+      [
+        "President, I speak on behalf of …",
+        "Thank you, President. I represent …",
+        "As the representative of …",
+        "I am here today to speak for …",
+        "On behalf of our people in …",
+        "Whatever our differences, we share a responsibility to …",
+        "Every country here has a reason to care about …",
+        "We may disagree, but we all want …",
+        "Our nations share a duty to …",
+        "What brings us together today is …"
+      ],
+      [
+        "Introduce your country.",
+        "Name a goal you share with the audience."
+      ],
+      [
+        "Introduce your country.",
+        "Name a goal you share with the audience."
+      ],
+      "Build trust through common ground."
+    ],
+    [
+      "Relate your country's view of the attacks to what it believes is right or wrong.",
+      "Relate your country's view of the attacks to what it believes is right or wrong.",
+      "Our nation opposes Iran's attacks on its neighbours. We believe the rules of war must protect ordinary people, no matter which side is fighting.",
+      [
+        "Our nation believes these attacks …",
+        "Our position on the attacks is clear: …",
+        "From our country's point of view, the attacks …",
+        "Our country is concerned that …",
+        "We believe the attacks on neighbouring countries …",
+        "No nation should be allowed to …",
+        "We believe it is wrong to …",
+        "The same rules must apply to …",
+        "Every country has the right to …",
+        "We believe every government has a duty to …"
+      ],
+      [
+        "Say what your country thinks about the attacks.",
+        "Say what it believes is right or wrong."
+      ],
+      [
+        "Say what your country thinks about the attacks.",
+        "Say what it believes is right or wrong."
+      ],
+      "State the position and the belief behind it."
+    ],
+    [
+      "Explain why people should trust your country or a source that supports its argument.",
+      "Explain why people should trust your country or a source that supports its argument.",
+      "Red Cross President Mirjana Spoljaric has made clear that following the rules of war is an obligation. Her organisation's humanitarian work gives her a trusted voice on the treatment of civilians.",
+      [
+        "Our country has shown its commitment by …",
+        "Our nation has worked with others to …",
+        "Our experience of this issue includes …",
+        "Our country has made a commitment to …",
+        "That is why our country understands …",
+        "These actions give others a reason to trust us when …",
+        "This commitment shows that our country …",
+        "Our experience matters here because …",
+        "The UN Secretary-General has reminded us that …",
+        "The Red Cross President has made it clear that …",
+        "A warning we take seriously comes from …",
+        "We have listened to the concerns raised by …",
+        "Their work on this issue makes them a reliable voice on …",
+        "Their experience gives them a better understanding of …",
+        "We should take this advice seriously because …",
+        "Their role gives them the knowledge to speak about …"
+      ],
+      [
+        "Use a real country action or commitment, or name a trusted source and what they said.",
+        "Explain why it makes your argument believable."
+      ],
+      [
+        "Use a real country action or commitment, or name a trusted source and what they said.",
+        "Explain why it makes your argument believable."
+      ],
+      "Give a reason to trust the speaker or source."
+    ],
+    [
+      "Describe what you want the UN to do and how it would put your country's beliefs into action.",
+      "Describe what you want the UN to do and how it would put your country's beliefs into action.",
+      "We urge the Security Council to call for the protection of civilians. A clear request to spare homes and essential services would give governments a standard they can be held to.",
+      [
+        "This action would put our beliefs into practice by …",
+        "Our country supports this action because it would …",
+        "By taking this step, the UN could uphold …",
+        "A response like this would help countries respect …",
+        "This would give governments a clear responsibility to …",
+        "Our nation stands behind this action because …",
+        "This is a responsible step towards …",
+        "This approach could hold those involved to …",
+        "Taking this action would show a commitment to …",
+        "We believe this step would help protect …"
+      ],
+      [
+        "Choose or confirm a UN action.",
+        "Explain how it would put your country's beliefs into action."
+      ],
+      [
+        "Choose or confirm a UN action.",
+        "Explain how it would put your country's beliefs into action."
+      ],
+      "Turn a trusted belief into a responsible action."
+    ]
   ],
-  [
-   "Relate your country's opinion of the attacks to what it believes is right or wrong.",
-   "Relate what your country thinks about the attacks to what it thinks is right or wrong.",
-   "Our delegation condemns Iran’s attacks on its neighbours. We believe that all sides must follow the rules of war that protect civilians.",
-   [
-    "Our delegation believes that Iran’s attacks …",
-    "Our nation’s position on these attacks is clear: …",
-    "We recognise the wider conflict, but our country opposes …",
-    "Our country stands firmly against …",
-    "From our nation’s perspective, …",
-    "Our position rests on the principle that …",
-    "We believe every government must respect …",
-    "International law requires all parties to …",
-    "The same standard should apply to every nation: …",
-    "Our delegation is guided by the responsibility to …"
-   ],
-   [
-    "Say what your country thinks about the attacks.",
-    "Explain what your country believes is right or wrong."
-   ],
-   [
-    "Say what your country thinks about the attacks.",
-    "Say what it believes is right or wrong."
-   ],
-   "Explain the belief behind your country’s opinion."
+  "pathos": [
+    [
+      "Focus on the people your country is worried about and how they might feel.",
+      "Focus on the people your country is worried about and how they might feel.",
+      "Harbourland opposes the attacks on neighbouring countries because we stand with families living in fear. Imagine waking each morning unsure whether your children will be safe.",
+      [
+        "Our nation stands with …",
+        "Behind these attacks are people who …",
+        "Our hearts go out to …",
+        "We cannot ignore the fear of …",
+        "We are deeply concerned for …",
+        "Imagine what it must be like to …",
+        "Think of a parent who has to …",
+        "How would any of us feel if …",
+        "For someone living through this, each day could …",
+        "Try to imagine the worry of …"
+      ],
+      [
+        "Say who your country is worried about.",
+        "Help your audience imagine their feelings."
+      ],
+      [
+        "Say who your country is worried about.",
+        "Help your audience imagine their feelings."
+      ],
+      "Make the audience care about people."
+    ],
+    [
+      "Explain one real event and how it could affect people's daily lives.",
+      "Explain one real event and how it could affect people's daily lives.",
+      "The UN human rights chief reported damage to water systems in the Gulf and Jordan. For parents, that could mean struggling to find safe water for their children.",
+      [
+        "The UN human rights chief reported that …",
+        "A published report from …",
+        "One example, reported by …",
+        "According to a report from …",
+        "We cannot ignore what was reported by …",
+        "For the people affected, this could mean …",
+        "A family facing this problem might struggle to …",
+        "Imagine trying to carry on with daily life when …",
+        "For someone who depends on these services, …",
+        "Even an everyday task becomes harder when …"
+      ],
+      [
+        "Describe one real event and name the source.",
+        "Show how it could make daily life harder."
+      ],
+      [
+        "Describe one real event and name the source.",
+        "Show how it could make daily life harder."
+      ],
+      "Show a real human experience."
+    ],
+    [
+      "Explain what those people deserve and why your country cares.",
+      "Explain what those people deserve and why your country cares.",
+      "Children have no say in the decisions that start wars. Our nation believes their right to grow up safely should matter more than disputes between governments.",
+      [
+        "Every child deserves …",
+        "No family should have to live without …",
+        "Nobody should have to choose between …",
+        "Every person has the right to …",
+        "People caught up in a war deserve …",
+        "We cannot let political disagreements take away …",
+        "We would want the same for our own families because …",
+        "Our country cares about this because …",
+        "No dispute is worth sacrificing …",
+        "To our nation, protecting this right matters because …"
+      ],
+      [
+        "Name a basic need or right.",
+        "Explain why your country cares about protecting it."
+      ],
+      [
+        "Name a basic need or right.",
+        "Explain why your country cares about protecting it."
+      ],
+      "Explain the human value at stake."
+    ],
+    [
+      "Link your UN action to one way it could make life better for those people.",
+      "Link your UN action to one way it could make life better for those people.",
+      "We urge the Security Council to call for the protection of civilians. This could press those fighting to spare the water systems families need to stay healthy.",
+      [
+        "This could help families …",
+        "By taking this step, we could give people a chance to …",
+        "We owe it to those affected to help …",
+        "This action could ease the fear of …",
+        "Such a response could protect people from …",
+        "Together, we could help those who …",
+        "We support this step so that families can …",
+        "This could make daily life safer by …",
+        "For those living in fear, this could mean …",
+        "Taking this step could bring relief by …"
+      ],
+      [
+        "Choose or confirm a UN action.",
+        "Explain one way it could help those people."
+      ],
+      [
+        "Choose or confirm a UN action.",
+        "Explain one way it could help those people."
+      ],
+      "Turn concern into practical help."
+    ]
   ],
-  [
-   "Explain why people should trust what your country is saying.",
-   "Explain why people should trust what your country is saying.",
-   "Red Cross President Mirjana Spoljaric has made clear that following the rules of war is not optional. As the head of a humanitarian organisation, she is a credible voice on protecting civilians.",
-   [
-    "Our country has shown its commitment to …",
-    "Our nation has taken responsibility for …",
-    "Our delegation has made a clear commitment to …",
-    "Our country has learned from its experience of …",
-    "That commitment matters because …",
-    "This experience gives our country a reason to speak about …",
-    "Our actions give the Council reason to trust our position on …",
-    "Our commitment gives the Council reason to trust our words on …",
-    "The Red Cross President has reminded us that …",
-    "The UN Secretary-General has made clear that …",
-    "According to [name and role of credible source], …",
-    "The warning from [credible source] is clear: …",
-    "Their role makes them a trusted voice on …",
-    "We take this advice seriously because …",
-    "This organisation has a responsibility to …",
-    "Their experience in this field gives weight to their warning about …"
-   ],
-   [
-    "Describe something your country has really done or promised, or name a trusted person or group and what they said.",
-    "Explain why that makes your argument worth trusting."
-   ],
-   [
-    "Say what your country has done or promised, or what a trusted person or group has said.",
-    "Say why people should trust them."
-   ],
-   "Give your audience a reason to believe you."
-  ],
-  [
-   "Describe what you want the UN to do and why it would help.",
-   "Describe what you want the UN to do and why it would help.",
-   "We urge the Security Council to recommend peace negotiations. Our delegation supports talks because they could lead to clear commitments to spare civilians and essential services.",
-   [
-    "Our delegation supports this action because it could uphold …",
-    "This is a responsible step towards …",
-    "Through this action, the Council could honour its duty to …",
-    "We believe this response could put our principles into practice by …",
-    "By taking this step, the Council could encourage respect for …",
-    "This action could give weight to the advice of …",
-    "Our nation stands behind this response because …",
-    "The Council could show its commitment to … by …",
-    "We urge fellow members to support this approach because …",
-    "This step could turn our shared responsibility into …"
-   ],
-   [
-    "Choose or confirm an action that fits your country.",
-    "Explain how the action supports what your country believes is right."
-   ],
-   [
-    "Choose or confirm your UN action.",
-    "Say how it helps do what your country believes is right."
-   ],
-   "Ask for an action that fits your country’s beliefs."
+  "logos": [
+    [
+      "Focus on your country's view of the attacks and name one problem.",
+      "Focus on your country's view of the attacks and name one problem.",
+      "Harbourland opposes Iran's attacks on neighbouring countries. Our main concern is the disruption to Gulf oil supplies that many other nations rely on.",
+      [
+        "Our country believes these attacks …",
+        "Our delegation opposes …",
+        "From our point of view, the attacks …",
+        "Our nation is concerned about …",
+        "While we recognise the wider conflict, we are concerned about …",
+        "Our main concern is …",
+        "One problem that needs attention is …",
+        "The issue we want to address is …",
+        "The immediate problem is …",
+        "A key concern for our country is …"
+      ],
+      [
+        "State your country's view of the attacks.",
+        "Name one specific problem, without explaining its causes yet."
+      ],
+      [
+        "State your country's view of the attacks.",
+        "Name one specific problem, without explaining its causes yet."
+      ],
+      "Identify the problem."
+    ],
+    [
+      "Add a fact or number from a trusted source that shows how serious the problem is.",
+      "Add a fact or number from a trusted source that shows how serious the problem is.",
+      "The International Energy Agency reported that Gulf countries had cut oil production by at least 10 million barrels per day by 12 March. It linked the cuts to shipping disruption and limited storage.",
+      [
+        "According to a report from …",
+        "Figures published by …",
+        "The International Energy Agency reported that …",
+        "An estimate published by …",
+        "A finding from …",
+        "The report also explains that …",
+        "This figure refers to …",
+        "The estimate covers …",
+        "The report links this change to …",
+        "To put this figure in context, …"
+      ],
+      [
+        "Give a fact or number and name its source.",
+        "Give a detail that helps explain the figure. Keep estimates as estimates."
+      ],
+      [
+        "Give a fact or number and name its source.",
+        "Give a detail that helps explain the figure. Keep estimates as estimates."
+      ],
+      "Show the scale of the problem."
+    ],
+    [
+      "Connect your evidence to a likely consequence. Explain why it could happen.",
+      "Connect your evidence to a likely consequence. Explain why it could happen.",
+      "When less oil reaches buyers, fuel prices may rise. Higher fuel costs can then make food and other goods more expensive to transport.",
+      [
+        "If this continues, …",
+        "When supplies are disrupted, …",
+        "One likely result is …",
+        "A change of this kind could cause …",
+        "The evidence points to a risk of …",
+        "That could lead to …",
+        "This in turn could make …",
+        "As a result, people or businesses may …",
+        "The next effect could be …",
+        "This could make the problem worse by …"
+      ],
+      [
+        "Explain what might happen as a result of the evidence.",
+        "Explain the next effect and why it matters."
+      ],
+      [
+        "Explain what might happen as a result of the evidence.",
+        "Explain the next effect and why it matters."
+      ],
+      "Explain cause and effect."
+    ],
+    [
+      "Tell us what you want the UN to do and how it could reduce the problem.",
+      "Tell us what you want the UN to do and how it could reduce the problem.",
+      "We urge the Security Council to call for a ceasefire. Stopping further attacks could help restore shipping and oil supplies, easing pressure on prices.",
+      [
+        "Given the evidence, this action makes sense because …",
+        "This could help solve the problem by …",
+        "By addressing the cause, this step could …",
+        "If this action succeeds, it could …",
+        "The benefit of this response would be …",
+        "This approach could reduce the risk of …",
+        "Taking this step could help restore …",
+        "Such a response could limit further …",
+        "We support this action because it targets …",
+        "This is a practical way to …"
+      ],
+      [
+        "Choose or confirm a UN action.",
+        "Explain how it could reduce the problem you described."
+      ],
+      [
+        "Choose or confirm a UN action.",
+        "Explain how it could reduce the problem you described."
+      ],
+      "Reach a conclusion based on the evidence."
+    ]
   ]
- ],
- "pathos": [
-  [
-   "Focus on the people affected by the attacks. Help your audience imagine how they feel.",
-   "Focus on the people hurt by the attacks and how they might feel.",
-   "Harbourland stands with families living in fear during Iran’s attacks on neighbouring countries. Imagine the worry of a parent who cannot promise their children a safe tomorrow.",
-   [
-    "Our nation stands with families who …",
-    "Behind these attacks are people who …",
-    "We cannot ignore the fear of those living through …",
-    "Our delegation is deeply concerned for …",
-    "Our hearts go out to the people who …",
-    "Imagine what it must be like to …",
-    "Think of a parent who fears that …",
-    "Consider how it would feel to …",
-    "For those living in fear, each day can bring …",
-    "How would any of us feel if …"
-   ],
-   [
-    "Say who your country is worried about.",
-    "Help your audience imagine how those people might feel."
-   ],
-   [
-    "Say who your country worries about.",
-    "Help people imagine how they feel."
-   ],
-   "Help your audience care about the people affected."
-  ],
-  [
-   "Explain what happened to people using one real example.",
-   "Explain what really happened to people.",
-   "The UN human rights chief reported damage to water systems in the Gulf and Jordan. For affected families, even filling a glass with safe drinking water could become difficult.",
-   [
-    "A report by [source] describes …",
-    "The UN human rights chief reported that …",
-    "According to [source], people have faced …",
-    "One example reported by [source] is …",
-    "[Source] has drawn attention to the damage to …",
-    "For those affected, this could mean …",
-    "For families who rely on these services, …",
-    "This disruption may leave people struggling to …",
-    "Consider what this means for someone trying to …",
-    "An event like this can turn an ordinary day into …"
-   ],
-   [
-    "Describe one real event and say who reported it.",
-    "Explain how it could make everyday life harder for people."
-   ],
-   [
-    "Say what happened and who reported it.",
-    "Say what people might struggle to do now."
-   ],
-   "Show how the attacks affect people in real life."
-  ],
-  [
-   "Explain what those people deserve and why your country cares.",
-   "Explain what people deserve and why your country cares.",
-   "Every child deserves a life of dignity, regardless of where they live. Our delegation believes their basic needs must matter more than political disagreements.",
-   [
-    "Every child deserves …",
-    "No family should have to live without …",
-    "Nobody should have to choose between …",
-    "Every person has a right to …",
-    "At stake is something every person needs: …",
-    "Our delegation believes this must be protected because …",
-    "Our nation believes human dignity should come before …",
-    "We cannot allow political disagreements to take away …",
-    "For our country, protecting this right means …",
-    "We would want the same protection for our own families because …"
-   ],
-   [
-    "Say what those people deserve or need.",
-    "Explain why your country thinks this matters."
-   ],
-   [
-    "Say what people deserve.",
-    "Say why your country cares."
-   ],
-   "Show why the people’s needs matter."
-  ],
-  [
-   "Link your chosen UN action to how it could help those people.",
-   "Link your UN action to how it could help people.",
-   "We urge the Security Council to call for the protection of civilians. Our delegation supports this action because it could press the parties to spare the water systems families rely on.",
-   [
-    "Our delegation supports this action because it could help families …",
-    "By taking this step, the Council could give people a chance to …",
-    "We owe it to those affected to support a response that …",
-    "This action could ease people’s fear by …",
-    "Such a response could help protect people from …",
-    "Together, we could help families who …",
-    "Our nation supports this step so that people may once again …",
-    "This action could make daily life safer by …",
-    "We ask the Council to act for the sake of …",
-    "Taking this step could bring relief to those who …"
-   ],
-   [
-    "Choose or confirm an action that fits your country.",
-    "Explain one way it could make life better for those people."
-   ],
-   [
-    "Choose or confirm your UN action.",
-    "Say how it could help those people."
-   ],
-   "Ask for an action that could help people."
-  ]
- ],
- "logos": [
-  [
-   "Focus on what your country thinks about the attacks and the problem it wants to solve.",
-   "Focus on what your country thinks about the attacks and one problem it wants to solve.",
-   "Harbourland opposes Iran’s attacks on neighbouring countries. We are concerned that disruption to Gulf oil supplies could raise the cost of everyday goods worldwide.",
-   [
-    "Our country’s position on these attacks is that …",
-    "Our delegation opposes …",
-    "Our nation believes these attacks …",
-    "Our delegation recognises the wider conflict and is concerned about …",
-    "From our country’s perspective, the attacks …",
-    "One of the main problems we must address is …",
-    "The Council must consider the risk of …",
-    "Our chief concern is the disruption to …",
-    "These attacks could create a wider problem for …",
-    "The issue our delegation wants to resolve is …"
-   ],
-   [
-    "Say what your country thinks about the attacks.",
-    "Name one problem your country wants to solve."
-   ],
-   [
-    "Say what your country thinks about the attacks.",
-    "Name one problem to solve."
-   ],
-   "Make the problem clear before giving evidence."
-  ],
-  [
-   "Add a fact or number that shows how serious the problem is.",
-   "Add a fact or number that shows how serious the problem is.",
-   "The International Energy Agency reported that Gulf oil production fell by at least 10 million barrels per day by 12 March. The report linked some of this reduction to shipping disruption and a lack of storage space.",
-   [
-    "According to [source], …",
-    "Figures published by [source] show that …",
-    "The International Energy Agency reported that …",
-    "A report from [source] estimated that …",
-    "The findings of [source] indicate that …",
-    "These figures refer to …",
-    "The report links this change to …",
-    "This estimate describes …",
-    "The scale of the problem becomes clear when …",
-    "This projection depends on whether …"
-   ],
-   [
-    "Give one fact or number and say where it comes from.",
-    "Explain what it shows. If it is an estimate, say so."
-   ],
-   [
-    "Give a fact or number and say where it comes from.",
-    "Say what it shows."
-   ],
-   "Show how serious the problem is using evidence."
-  ],
-  [
-   "Connect your evidence to the problem. Explain what could happen and why.",
-   "Connect your evidence to the problem. Say what could happen and why.",
-   "When less oil reaches the market, fuel prices may rise. Higher fuel costs can increase transport costs, which businesses may pass on to customers.",
-   [
-    "If this situation continues, …",
-    "One likely effect of this change is …",
-    "When supplies or services are disrupted, …",
-    "A disruption of this kind could lead to …",
-    "The evidence points to a risk of …",
-    "That effect could worsen the problem by …",
-    "As a result, the cost or availability of …",
-    "This in turn could put pressure on …",
-    "The link to our original concern is that …",
-    "That is why further disruption could affect …"
-   ],
-   [
-    "Explain one thing that could happen because of the situation in your evidence.",
-    "Show how that could make the problem worse."
-   ],
-   [
-    "Say what could happen because of the situation.",
-    "Say how that makes the problem worse."
-   ],
-   "Explain why the evidence matters without repeating it."
-  ],
-  [
-   "Tell your audience what you want the UN to do and how it could help solve the problem.",
-   "Tell your audience what you want the UN to do and how it could help.",
-   "We urge the Security Council to call for a ceasefire. Our delegation supports this action because reducing further attacks could allow shipping and oil production to recover, easing pressure on prices.",
-   [
-    "Given the evidence, this step makes sense because …",
-    "Our delegation supports this action because it could reduce …",
-    "By addressing the cause of the problem, the Council could …",
-    "If this action succeeds, it could help …",
-    "This is a logical response because it targets …",
-    "This approach could limit the risk of …",
-    "By taking this action, the Council could reduce pressure on …",
-    "Such a response could help restore …",
-    "Our reasoning leads us to support this step because …",
-    "This action offers a practical way to reduce …"
-   ],
-   [
-    "Choose or confirm an action that fits your country.",
-    "Use your earlier reasoning to explain how it could help solve the problem."
-   ],
-   [
-    "Choose or confirm your UN action.",
-    "Say how it could help solve the problem."
-   ],
-   "Finish with an action that follows from your evidence."
-  ]
- ]
 };
 const L3_UNSC_ACTIONS={
  "talks": {
@@ -1460,20 +1460,20 @@ const L3_COUNTRY_ACTION_CUES={
  "panama": "Your statement opposes Iran’s attacks on countries that wish to stay out of the conflict and calls for an end to attacks and safe, open shipping routes."
 };
 const L3_COUNTRY_CREDIBILITY={
- "united-states": "Your statement says your country will work with others and use the Council to hold Iran’s government responsible. Use a stated commitment, not an invented qualification.",
- "france": "Your statement says France and its European partners are ready to help reach an agreement. Explain why that stated willingness matters.",
- "colombia": "Your statement says the same rules should apply even to countries Colombia disagrees with. Explain how applying a consistent rule builds trust.",
- "china": "Your statement says China opposes attacks on civilians and will keep working towards peace. Explain how its stated commitments relate to your argument.",
- "dr-congo": "Your statement is made on behalf of three African Council members. Explain how that documented representative responsibility supports your credibility.",
- "united-kingdom": "Your statement says the UK has worked with regional partners to provide defensive support. Explain why that stated action is relevant to your request.",
- "bahrain": "Your statement describes Bahrain’s own experience of the attacks. Explain why that direct experience gives its representative a relevant perspective.",
- "russia": "Your statement says Russia has worked to reduce fighting and wants the wider conflict considered. Explain its stated commitment without inventing further experience.",
- "pakistan": "Your statement identifies Iran as Pakistan’s neighbour and calls for protection of all affected countries. Explain why that stated relationship or commitment is relevant.",
- "panama": "Your statement calls for smaller and larger countries to have their independence respected equally. Explain how that consistent principle supports trust."
+  "united-states": "Your statement says the US will work with other countries to hold Iran responsible. Explain why that promise matters.",
+  "france": "Your statement says France and its European partners are ready to help reach an agreement. Explain why their willingness to help makes France worth listening to.",
+  "colombia": "Your statement says the same rules should apply to countries Colombia agrees with and those it disagrees with. Explain why judging everyone fairly builds trust.",
+  "china": "Your statement says China opposes attacks on ordinary people and will keep working towards peace. Explain why that promise matters.",
+  "dr-congo": "Your statement speaks for three African members of the UN. Explain why speaking for other countries gives your words weight.",
+  "united-kingdom": "Your statement says the UK has worked with regional partners to provide defensive support. Explain why that experience makes the UK worth listening to.",
+  "bahrain": "Your statement describes Bahrain’s own experience of the attacks. Explain why people should listen to a country that has been directly affected.",
+  "russia": "Your statement says Russia has worked to reduce the fighting and wants all sides considered. Explain why that stated commitment matters.",
+  "pakistan": "Your statement says Iran is Pakistan’s neighbour and calls for protection of all affected countries. Explain why this relationship or commitment matters.",
+  "panama": "Your statement says smaller and larger countries deserve the same respect for their independence. Explain why treating countries fairly builds trust."
 };
 const L3_LEGACY_MODELS=["As Harbourland’s delegate, I have a duty to speak honestly about this conflict. We will apply the same standards to our own country and to others.", "Our delegation opposes Iran’s attacks on its neighbours. We base our position on the duty of every country to respect international law.", "Red Cross President Mirjana Spoljaric has stressed that the rules of war must be followed. Her role in a humanitarian organisation gives her advice authority on protecting civilians.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because it gives all parties a chance to meet their responsibilities under international law.", "Harbourland is deeply concerned about people living through Iran’s attacks on its neighbours. Imagine the fear of a parent who cannot be sure their child is safe.", "The UN human rights chief described damage to services such as water systems and airports in the Gulf and Jordan. Imagine families trying to meet their basic needs when these services are disrupted.", "No family should have to suffer because of a war they did not choose. Our delegation believes that protecting innocent lives must come before political disagreements.", "We urge the Security Council to call for the protection of civilians. Our country supports this action because families deserve safety and the chance to rebuild their lives.", "Harbourland opposes Iran’s attacks because disruption to energy supplies can affect countries far from the conflict. The Council must consider how reduced production affects trade.", "The International Energy Agency reported that Gulf oil production had fallen by at least ten million barrels per day by 12 March. This indicates a major reduction in available supply.", "When less oil is available, fuel prices may rise. This can raise transport costs for households and businesses, which is why our delegation wants to limit further disruption.", "We urge the Security Council to call for a ceasefire. Our country supports this step because ending the fighting could reduce the risk of further damage to energy supplies.", "As Harbourland’s delegate, I owe this Council an honest account of our position. We must follow the same rules we ask others to respect.", "Our delegation condemns Iran’s attacks on its neighbours. We base that judgement on respect for international law, not on which countries are our friends.", "Red Cross President Mirjana Spoljaric says that following the rules of war is an obligation. Her humanitarian role gives her advice authority on protecting people during war.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because a fair agreement must hold every party to those same rules.", "Harbourland is deeply concerned for families facing Iran’s attacks on neighbouring countries. Imagine fearing for your children’s safety every time you hear an alarm.", "Think of the families who depend on those services each day.", "No parent should have to fear for their children because of a war they did not choose. Our delegation believes their safety must be at the heart of our response.", "We urge the Security Council to call for the protection of civilians. Our country supports this action because families deserve to feel safe again.", "Harbourland opposes Iran’s attacks because disruption to energy supplies reaches far beyond the Gulf. Reduced production can affect countries that are not involved in the fighting.", "The International Energy Agency reported that Gulf oil production had been cut by at least 10 million barrels a day by 12 March. That means less oil is available to buyers.", "When supplies fall, prices may rise, making transport and goods more expensive. Continued fighting could increase these costs for households and businesses worldwide.", "We urge the Security Council to call for a ceasefire. Our country supports this action because stopping further attacks could limit disruption to energy supplies.", "As the representative of Harbourland, I address this Council with respect for the views of every delegation. We share a responsibility to protect peace, even when our nations disagree.", "Our delegation opposes Iran’s attacks on its neighbours. We believe that no nation should violate another country’s independence or target civilians.", "Red Cross President Mirjana Spoljaric reminds us that following the rules of war is an obligation. Her humanitarian role makes her advice on protecting civilians worth listening to.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because talks could establish commitments to respect neighbouring countries’ borders and protect civilians.", "Harbourland is deeply concerned for families living through Iran’s attacks on neighbouring countries. Imagine a parent wondering whether their child will return home safely.", "Damage to water systems puts essential daily supplies at risk.", "Every person deserves access to the basic necessities of life. Our nation believes that protecting those needs should come before political differences.", "We urge the Security Council to call for the protection of civilians. Our delegation supports this step to help prevent further damage to the services families depend on.", "Harbourland opposes Iran’s attacks because the conflict threatens international energy supplies. Our concern is that continued disruption could make everyday goods more expensive.", "The International Energy Agency reported that Gulf oil production had fallen by at least 10 million barrels per day by 12 March. The same report linked these cuts to shipping disruption and limited storage.", "When less oil is available, fuel prices may rise. More expensive fuel can increase transport costs, which can push up the price of goods.", "We urge the Security Council to call for a ceasefire. Our country supports this step because stopping further attacks could help limit disruption to energy supplies.", "Our delegation commits to judging all parties by the same rules, including our own partners. By accepting the same standards ourselves, we give the Council a reason to trust our judgement."];
-const L3_OWN_ETHOS_MODEL='Our delegation commits to challenging violations of these rules even when our allies are responsible. That willingness to hold our own partners accountable gives the Council a reason to trust our judgement.';
-function l3SpeechDraft(){const d=l3Data(),id=l3CountryId();d.speechDrafts=d.speechDrafts||{};const sp=d.speechDrafts[id]||(d.speechDrafts[id]={text:'',appeal:'',slide:1});let changed=false;if(!sp.parts){if(clean(sp.text))sp.previousFreeform=sp.text;sp.parts={ethos:['','','',''],pathos:['','','',''],logos:['','','','']};changed=true}for(const k of Object.keys(M.appeals)){const old=Array.isArray(sp.parts[k])?sp.parts[k]:[];if(old.length!==4||old.some(x=>typeof x!=='string')){sp.parts[k]=Array.from({length:4},(_,i)=>typeof old[i]==='string'?old[i]:'');changed=true}}if(!M.appeals[sp.appeal])sp.appeal='';if(!sp.actionByAppeal||typeof sp.actionByAppeal!=='object'){sp.actionByAppeal={};changed=true}if(l3SeedAction(sp,sp.appeal)){sp.text=l3CombinedSpeech(sp);changed=true}if(!sp.reviewByAppeal||typeof sp.reviewByAppeal!=='object'){sp.reviewByAppeal={};changed=true}if(!['answers','slides','country'].includes(sp.evidenceTab)){sp.evidenceTab='answers';changed=true}if(!['text','image'].includes(sp.evidenceMode)){sp.evidenceMode='text';changed=true}if(!L3.evidenceSlides.some(x=>x.id===Number(sp.slide))){sp.slide=L3.evidenceSlides.find(x=>x.appeal===sp.appeal)?.id||1;changed=true}if(!sp.stepByAppeal||typeof sp.stepByAppeal!=='object'||Array.isArray(sp.stepByAppeal)){sp.stepByAppeal={};changed=true}if(sp.appeal&&!Number.isInteger(sp.stepByAppeal[sp.appeal])){const next=[0,1,2,3].find(i=>!l3StepReady(sp,i));sp.stepByAppeal[sp.appeal]=next??3;changed=true}if(sp.writingStage==='review'&&l3DraftReady(sp)&&!l3EditRecord(sp)){l3OpenEdit(sp);changed=true}if(changed)saveNow();return sp}
+const L3_OWN_ETHOS_MODEL="Our country has worked with other nations to help defend our partners in the region. That practical experience gives us a reason to be heard when we discuss their safety.";
+function l3SpeechDraft(){const d=l3Data(),id=l3CountryId();d.speechDrafts=d.speechDrafts||{};const sp=d.speechDrafts[id]||(d.speechDrafts[id]={text:'',appeal:'',slide:1});let changed=false;if(!sp.parts){if(clean(sp.text))sp.previousFreeform=sp.text;sp.parts={ethos:['','','',''],pathos:['','','',''],logos:['','','','']};changed=true}for(const k of Object.keys(M.appeals)){const old=Array.isArray(sp.parts[k])?sp.parts[k]:[];if(old.length!==4||old.some(x=>typeof x!=='string')){sp.parts[k]=Array.from({length:4},(_,i)=>typeof old[i]==='string'?old[i]:'');changed=true}}if(!M.appeals[sp.appeal])sp.appeal='';if(!sp.actionByAppeal||typeof sp.actionByAppeal!=='object'){sp.actionByAppeal={};changed=true}if(l3SeedAction(sp,sp.appeal)){sp.text=l3CombinedSpeech(sp);changed=true}if(!sp.reviewByAppeal||typeof sp.reviewByAppeal!=='object'){sp.reviewByAppeal={};changed=true}if(!['answers','slides','country'].includes(sp.evidenceTab)){sp.evidenceTab='answers';changed=true}if(!['text','image'].includes(sp.evidenceMode)){sp.evidenceMode='text';changed=true}if(!L3.evidenceSlides.some(x=>x.id===Number(sp.slide))){sp.slide=L3.evidenceSlides.find(x=>x.appeal===sp.appeal)?.id||1;changed=true}if(!sp.stepByAppeal||typeof sp.stepByAppeal!=='object'||Array.isArray(sp.stepByAppeal)){sp.stepByAppeal={};changed=true}if(sp.appeal&&!Number.isInteger(sp.stepByAppeal[sp.appeal])){const next=[0,1,2,3].find(i=>!l3StepReady(sp,i));sp.stepByAppeal[sp.appeal]=next??3;changed=true}if(sp.writingStage==='review'&&l3DraftReady(sp)&&!l3EditRecord(sp)){l3OpenEdit(sp);changed=true}if(sp.appeal&&sp.evidenceFocusVersion!==1){sp.evidenceFocusVersion=1;if(!l3IsReviewStage(sp))l3ApplyFocus(sp);changed=true}if(changed)saveNow();return sp}
 function l3SelectedAction(sp){return L3_UNSC_ACTIONS[sp?.actionByAppeal?.[sp.appeal]]||null}
 function l3ActionSentence(sp){const action=l3SelectedAction(sp);return action?`We urge the Security Council to ${action.clause}.`:''}
 function l3PartText(sp,i){const value=String(sp.parts?.[sp.appeal]?.[i]||'').trim();return i===3?[l3ActionSentence(sp),value].filter(Boolean).join(' '):value}
@@ -1481,7 +1481,9 @@ function l3CombinedSpeech(sp){return [0,1,2,3].map(i=>l3PartText(sp,i)).filter(B
 function l3NormalModel(text){return String(text||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}']+/gu,' ').trim()}
 const L3_MODEL_SENTENCES=Object.values(L3_APPEAL_SCAFFOLDS).flatMap(parts=>parts.map(p=>p[2])).concat(L3_OWN_ETHOS_MODEL,L3_LEGACY_MODELS).flatMap(text=>text.match(/[^.!?]+[.!?]?/g)||[]).map(l3NormalModel).filter(x=>x.split(/\s+/).length>=9);
 const L3_ALLOWED_ACTION_SENTENCES=new Set(Object.values(L3_UNSC_ACTIONS).map(action=>l3NormalModel(`We urge the Security Council to ${action.clause}.`)));
-function l3ContainsModel(text){const norm=l3NormalModel(text);return /\bharbourland\b/i.test(norm)||L3_MODEL_SENTENCES.some(x=>!L3_ALLOWED_ACTION_SENTENCES.has(x)&&(' '+norm+' ').includes(' '+x+' '))}
+const L3_SOURCE_TEXTS=[...L3.evidenceSlides.map(x=>x.lines.join(' ')),...Object.values(L3.countries).map(x=>x.paragraphs.join(' '))].map(t=>' '+l3NormalModel(t)+' ');
+const L3_PROTECTED_MODEL_SENTENCES=L3_MODEL_SENTENCES.filter(x=>!L3_ALLOWED_ACTION_SENTENCES.has(x)&&!L3_SOURCE_TEXTS.some(t=>t.includes(' '+x+' ')));
+function l3ContainsModel(text){const norm=l3NormalModel(text);return /\bharbourland\b/i.test(norm)||L3_PROTECTED_MODEL_SENTENCES.some(x=>(' '+norm+' ').includes(' '+x+' '))}
 function l3DraftHasModel(sp){return (sp.parts?.[sp.appeal]||[]).some(l3ContainsModel)}
 function l3DraftReady(sp){return !!(M.appeals[sp?.appeal]&&Array.isArray(sp.parts?.[sp.appeal])&&sp.parts[sp.appeal].length===4&&sp.parts[sp.appeal].slice(0,3).every(hasTwoFullSentences)&&l3SelectedAction(sp)&&sentenceLikeCount(sp.parts[sp.appeal][3])>=1&&!l3DraftHasModel(sp))}
 // A final edit is independent of the scaffold; each appeal keeps its own edited copy.
@@ -1517,39 +1519,48 @@ const l3SlideMeasure=document.createElement('canvas').getContext('2d');
 function l3SlideTextMarkup(slide){return (slide.textLayer||[]).map(([text,x,y,w,size,height,bold,italic,serif,block,line])=>{const family=serif?'"Noto Serif", Georgia, serif':'Arial, sans-serif',style=italic?'italic':'normal',weight=bold?'700':'400';let scale=1;if(l3SlideMeasure){l3SlideMeasure.font=`${style} ${weight} 1000px ${family}`;const measured=l3SlideMeasure.measureText(text).width;scale=measured>0?w/(size*measured/1000):1}return `<span class="l3-slide-text-run" data-block="${block}" data-line="${line}" style="left:${x}%;top:${y}%;font-size:${size}cqw;line-height:${height}cqw;font-family:${a(family)};font-style:${style};font-weight:${weight};transform:scaleX(${scale.toFixed(5)})">${e(text)}</span>`}).join('')}
 function l3SelectableSlide(slide,src){return `<div class="l3-slide-canvas" role="group" aria-label="${a(slide.appeal+' evidence: '+slide.title)}"><img class="l3-evidence-image" src="${a(src||slide.image)}" alt="" draggable="false" width="1601" height="900"><div class="l3-slide-text-layer" aria-label="Selectable slide text">${l3SlideTextMarkup(slide)}</div></div>`}
 function l3CopySlideSelection(ev){const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount||!ev.clipboardData)return;const r=sel.getRangeAt(0),node=n=>n.nodeType===1?n:n.parentElement,layer=node(r.startContainer)?.closest('.l3-slide-text-layer');if(!layer||layer!==node(r.endContainer)?.closest('.l3-slide-text-layer'))return;let text='',prev=null;for(const span of layer.querySelectorAll('.l3-slide-text-run')){if(!r.intersectsNode(span))continue;const t=span.firstChild;if(!t)continue;const start=r.startContainer===t?r.startOffset:0,end=r.endContainer===t?r.endOffset:t.length;const part=t.data.slice(start,end);if(!part)continue;if(prev&&prev.dataset.block!==span.dataset.block)text=text.trimEnd()+'\n';else if(prev&&prev.dataset.line!==span.dataset.line&&!/\s$/.test(text)&&!/^\s/.test(part))text+=' ';text+=part;prev=span}if(text){ev.clipboardData.setData('text/plain',text);ev.preventDefault()}}
-function l3SpeechSlideMarkup(sp){const appeal=l3EvidenceSlide(sp).appeal;return `<div class="l3-slide-gallery">${L3.evidenceSlides.filter(x=>x.appeal===appeal).map(slide=>`<figure class="l3-evidence-slide" data-slide-id="${slide.id}"><div class="l3-slide-tools"><button type="button" class="button quiet small l3-slide-link" data-l3-enlarge="${slide.id}" aria-label="Enlarge ${a(slide.title)}">Enlarge ↗</button></div>${l3SelectableSlide(slide)}</figure>`).join('')}</div>`}
-function l3EvidenceBody(c,sp){const d=l3Data();if(sp.evidenceTab==='country')return `<section class="l3-evidence-pane"><p class="eyebrow">ORIGINAL COUNTRY STATEMENT</p><h2>${e(c.name)}</h2><p class="l3-evidence-tip">Use this statement to check what your country believes. It is a classroom adaptation, not a new official statement.</p><div class="l3-reference-reading">${c.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}</div><p class="l3-evidence-source">${e(c.source||'')}</p></section>`;if(sp.evidenceTab==='slides'){const appeal=l3EvidenceSlide(sp).appeal;return `<section id="l3EvidenceSlides" class="l3-evidence-pane"><div class="l3-evidence-filters" role="group" aria-label="Choose slides by persuasive appeal">${['ethos','pathos','logos'].map(k=>`<button type="button" class="button quiet small ${appeal===k?'l3-active':''}" aria-pressed="${appeal===k}" data-action="l3-evidence-appeal" data-appeal="${k}">${e(M.appeals[k].name)}</button>`).join('')}</div><p class="l3-slide-copy-hint">Select and copy evidence. Name its source in your speech. Enlarge to read more easily.</p>${l3SpeechSlideMarkup(sp)}</section>`}const qAnswers=L3.prompts.map((q,i)=>`<article class="l3-note-card"><h3>${e(['Country position','Reason','Your chosen UNSC action','Supporting words or evidence','Suggested appeal'][i])}</h3><p class="l3-note-question">${e(q[isSophiaPath()?1:0])}</p><p class="prewrap l3-note-answer">${e(i===2&&l3CountryActionKey()?L3_UNSC_ACTIONS[l3CountryActionKey()].label:d.countryAnswers[i]||'Not answered yet')}${i===2&&!l3CountryActionKey()&&d.countryAnswers[i]?' (Earlier note; action not confirmed)':''}</p>${(i===2||i===4)&&clean(d.countrySentences[i])?`<p class="prewrap l3-note-answer">${e(d.countrySentences[i])}</p>`:''}</article>`).join('');const quizzes=Object.entries(L3.quizzes).map(([route,qs])=>`<details class="l3-evidence-accordion"><summary>${route==='l3-triad'?'Earlier answers · Triad practice':'Earlier answers · UN video quiz'}</summary>${qs.map(q=>{const z=d.quizzes?.[route]||{},v=z.answers?.[q.id],checked=z.checks?.[q.id];return `<div class="l3-previous-quiz"><strong>${e(isSophiaPath()?q.simple:q.question)}</strong><p>${e(q.options[v]||'Not answered')} ${checked===true?'✓':checked===false?' · Needs correction':' · Not checked'}</p></div>`}).join('')}</details>`).join('');return `<section class="l3-evidence-pane" id="l3PreviousAnswers"><p class="eyebrow">YOUR OWN EARLIER ANSWERS</p><h2>${e(c.name)} · country notes</h2><p class="l3-evidence-tip">Use your answers to plan your argument. Check them against the country statement and source-labelled slides.</p>${qAnswers}${quizzes}</section>`}
-function l3EvidenceHeader(c,sp){return `<div class="reference-window-title"><span>FIND THE EVIDENCE YOU NEED</span><strong>${e(c.name)} · reference</strong></div><div class="l3-evidence-tabs" role="group" aria-label="Choose evidence source">${[['answers','My answers'],['slides','Evidence slides'],['country','Country statement']].map(([key,label])=>`<button class="button quiet small ${sp.evidenceTab===key?'l3-active':''}" type="button" data-action="l3-evidence-tab" data-tab="${key}" aria-pressed="${sp.evidenceTab===key}">${label}</button>`).join('')}</div>`}
+function l3SpeechSlideMarkup(sp){const appeal=l3EvidenceSlide(sp).appeal;return `<div class="l3-slide-gallery">${L3.evidenceSlides.filter(x=>x.appeal===appeal).sort((x,y)=>Number(y.id===Number(sp.slide))-Number(x.id===Number(sp.slide))).map(slide=>`<figure class="l3-evidence-slide" data-slide-id="${slide.id}"><div class="l3-slide-tools"><button type="button" class="button quiet small l3-slide-link" data-l3-enlarge="${slide.id}" aria-label="Enlarge ${a(slide.title)}">Enlarge ↗</button></div>${l3SelectableSlide(slide)}</figure>`).join('')}</div>`}
+function l3EvidenceBody(c,sp){const d=l3Data();if(sp.evidenceTab==='country')return `<section class="l3-evidence-pane"><h2>${e(c.name)}</h2>${sp.appeal==='ethos'&&l3StepIndex(sp)===2&&!l3IsReviewStage(sp)?`<p class="l3-country-credibility-focus">${e(L3_COUNTRY_CREDIBILITY[l3CountryId()]||'Look for a real action, responsibility or commitment.')}</p>`:''}<div class="l3-reference-reading">${c.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}</div><p class="l3-evidence-source">${e(c.source||'')}</p></section>`;if(sp.evidenceTab==='slides'){const appeal=l3EvidenceSlide(sp).appeal;return `<section id="l3EvidenceSlides" class="l3-evidence-pane"><div class="l3-evidence-filters" role="group" aria-label="Choose slides by persuasive appeal">${['ethos','pathos','logos'].map(k=>`<button type="button" class="button quiet small ${appeal===k?'l3-active':''}" aria-pressed="${appeal===k}" data-action="l3-evidence-appeal" data-appeal="${k}">${e(M.appeals[k].name)}</button>`).join('')}</div><p class="l3-slide-copy-hint">Select text to copy. Enlarge if needed.</p>${l3SpeechSlideMarkup(sp)}</section>`}const qAnswers=L3.prompts.map((q,i)=>`<article class="l3-note-card" id="l3EvidenceNote${i}"><h3>${e(['Country position','Reason','Earlier UNSC action','Supporting words or evidence','Suggested appeal'][i])}</h3><p class="prewrap l3-note-answer">${e(i===2&&l3CountryActionKey()?L3_UNSC_ACTIONS[l3CountryActionKey()].label:d.countryAnswers[i]||'Not answered yet')}${i===2&&!l3CountryActionKey()&&d.countryAnswers[i]?' (Earlier note; action not confirmed)':''}</p>${(i===2||i===4)&&clean(d.countrySentences[i])?`<p class="prewrap l3-note-answer">${e(d.countrySentences[i])}</p>`:''}${i===2&&sp.appeal&&sp.actionByAppeal[sp.appeal]!==l3CountryActionKey()?`<p class="l3-current-action-note"><strong>Current speech choice:</strong> ${e(l3SelectedAction(sp)?.label||'Not selected yet')}</p>`:''}</article>`);const relevant=l3FocusSpec(sp)?.notes||[0,1,2,3,4],notes=relevant.map(i=>qAnswers[i]).join(''),other=qAnswers.filter((_,i)=>!relevant.includes(i)).join('');const quizzes=Object.entries(L3.quizzes).map(([route,qs])=>`<details class="l3-evidence-accordion"><summary>${route==='l3-triad'?'Earlier answers · Triad practice':'Earlier answers · UN video quiz'}</summary>${qs.map(q=>{const z=d.quizzes?.[route]||{},v=z.answers?.[q.id],checked=z.checks?.[q.id];return `<div class="l3-previous-quiz"><strong>${e(isSophiaPath()?q.simple:q.question)}</strong><p>${e(q.options[v]||'Not answered')} ${checked===true?'✓':checked===false?' · Needs correction':' · Not checked'}</p></div>`}).join('')}</details>`).join('');return `<section class="l3-evidence-pane" id="l3PreviousAnswers"><h2>Your country notes</h2>${notes}${other?`<details class="l3-evidence-accordion"><summary>Other country answers</summary>${other}</details>`:''}${quizzes}</section>`}
+const L3_EVIDENCE_FOCUS={
+ ethos:[{tab:'answers',notes:[0,1],label:'Your country and its beliefs'},{tab:'answers',notes:[0,1,3],label:'Your position and reason'},{tab:'slides',slide:8,notes:[1,3],label:'Trusted voices',alternate:true},{tab:'answers',notes:[2,1],label:'Your chosen UN action'}],
+ pathos:[{tab:'answers',notes:[0,1,3],label:'Who your country cares about'},{tab:'slides',slide:5,notes:[3],label:'Real effects on people'},{tab:'answers',notes:[1,3,0],label:'What your country cares about'},{tab:'answers',notes:[2,1],label:'Your chosen UN action'}],
+ logos:[{tab:'answers',notes:[0,1,3],label:'Your position and reason'},{tab:'slides',slide:2,notes:[3],label:'Facts and figures'},{tab:'slides',slide:2,notes:[1,3],label:'Use your evidence to explain the effect'},{tab:'answers',notes:[2,1],label:'Your chosen UN action'}]
+};
+function l3FocusSpec(sp){return sp.appeal&&!l3IsReviewStage(sp)?L3_EVIDENCE_FOCUS[sp.appeal]?.[l3StepIndex(sp)]:null}
+function l3ApplyFocus(sp,keepSlide=false){const f=l3FocusSpec(sp);if(!f)return;const prior=sp.evidenceTab;sp.evidenceTab=f.tab;if(f.slide&&!(keepSlide&&prior==='slides'&&l3EvidenceSlide(sp).appeal===sp.appeal))sp.slide=f.slide;saveNow()}
+function l3FocusMarkup(sp){const f=l3FocusSpec(sp);if(!f)return '';return `<div class="l3-evidence-focus"><span>For this part</span><button type="button" class="button quiet small" data-action="l3-focus-evidence">${e(f.label)} \u2192</button>${f.alternate?'<button type="button" class="button quiet small" data-action="l3-evidence-tab" data-tab="country">Country credibility</button>':''}</div>`}
+function l3EvidenceHeader(c,sp){return `<div class="reference-window-title"><span>FIND THE EVIDENCE YOU NEED</span><strong>${e(c.name)} · reference</strong></div><div class="l3-evidence-tabs" role="group" aria-label="Choose evidence source">${[['answers','My answers'],['slides','Evidence slides'],['country','Country statement']].map(([key,label])=>`<button class="button quiet small ${sp.evidenceTab===key?'l3-active':''}" type="button" data-action="l3-evidence-tab" data-tab="${key}" aria-pressed="${sp.evidenceTab===key}">${label}</button>`).join('')}</div>${l3FocusMarkup(sp)}`}
 function l3SpeechRail(c,sp){return `<aside class="reference-rail speech-source-rail sectioned-reference persistent-reference l3-speech-reference" aria-label="Supporting evidence"><div class="speech-source-head">${l3EvidenceHeader(c,sp)}</div><div class="speech-source-scroll" tabindex="0" role="region" aria-label="Scroll supporting evidence">${l3EvidenceBody(c,sp)}</div></aside>`}
-function l3RefreshEvidence(sp,kind){const c=L3.countries[l3CountryId()],rail=app.querySelector('.l3-speech-reference'),head=rail?.querySelector('.speech-source-head'),scroll=rail?.querySelector('.speech-source-scroll');if(!c||!head||!scroll)return;const oldTop=scroll.scrollTop;if(kind==='tab'){head.innerHTML=l3EvidenceHeader(c,sp)}scroll.innerHTML=l3EvidenceBody(c,sp);scroll.scrollTop=kind==='mode'?oldTop:0;enhanceButtonIcons();const target=kind==='tab'?head.querySelector(`[data-tab="${sp.evidenceTab}"]`):kind==='appeal'?scroll.querySelector(`[data-appeal="${l3EvidenceSlide(sp).appeal}"]`):kind==='slide'?scroll.querySelector(`[data-slide="${sp.slide}"]`):scroll.querySelector(`[data-mode="${sp.evidenceMode}"]`);target?.focus({preventScroll:true})}
-function l3ModelMarkup(sp,i,example){const own=sp.appeal==='ethos'&&i===2;const citation=own?'Source: ICRC (Red Cross), 28 Feb 2026 · Rules of War slide.':sp.appeal==='pathos'&&i===1?'Source: UN Human Rights Office, 25 Mar 2026 · Disruption to Everyday Life slide.':sp.appeal==='logos'&&i===1?'Source: International Energy Agency, 12 Mar 2026 · Global and Local Disruptions slide.':'';return `<div class="l3-part-example" data-l3-model draggable="false"><strong>Example · Harbourland (practice country)</strong>${own?'<span class="l3-model-label">Option: use a trusted authority</span>':''}<p>${e(example)}</p>${citation?`<small>${e(citation)}</small>`:''}${own?`<details class="l3-model-alt"><summary>Alternative: your country’s credibility</summary><p>${e(L3_OWN_ETHOS_MODEL)}</p></details>`:''}</div>`}
-function l3ActionDetails(sp){const x=l3SelectedAction(sp);return x?`<div class="l3-action-description"><strong>${e(x.label)}</strong><span class="l3-law-label">UN Charter · ${e(x.law)}</span><p>${e(x.description)}</p>${x.group==='Non-military pressure'?'<p><strong>Check country fit:</strong> the supplied statement may not explicitly support sanctions. Explain this as a proposal from your delegation, not as an established official position.</p>':''}</div><div class="l3-inserted-sentence"><strong>First sentence · added automatically</strong><p id="l3ActionSentence">${e(l3ActionSentence(sp))}</p></div>`:`<p class="l3-action-placeholder" role="status">Select an action to insert your first sentence and unlock your justification.</p>`}
-function l3ActionPicker(sp){return `<section class="l3-action-picker" aria-label="Choose an authorised Council action"><p class="l3-action-intro">Choose an authorised action that fits your country. This is a proposal, not an approved decision.</p><details class="l3-country-fit"><summary>Does this fit ${e(L3.countries[l3CountryId()].name)}’s position?</summary><p>${e(L3_COUNTRY_ACTION_CUES[l3CountryId()]||'Check the country statement and your notes.')}</p><button type="button" class="button quiet small" data-action="l3-evidence-tab" data-tab="country">Read country statement</button></details>${l3CountryActionKey()?`<p class="microcopy"><strong>Your earlier choice:</strong> ${e(L3_UNSC_ACTIONS[l3CountryActionKey()].label)}. Keep or change it to fit your argument.</p>`:''}<label for="l3ActionChoice"><strong>Choose your Council action</strong></label><select id="l3ActionChoice" data-l3-action-choice required><option value="">Choose an action…</option>${l3ActionOptions(sp.actionByAppeal[sp.appeal])}</select><div id="l3ActionDetails" aria-live="polite">${l3ActionDetails(sp)}</div><details class="l3-law-details"><summary>What can the Council legally do?</summary><p>Peaceful steps are covered by the UN Charter. Non-military sanctions require the Council to determine a threat to peace, breach of peace or act of aggression. Substantive decisions generally need nine votes and no permanent member veto. Force is a separate last-resort power under Article 42 if non-military measures are inadequate; it is not included in this classroom shortlist.</p><p>Sources: <a href="https://www.un.org/about-us/un-charter/chapter-6" target="_blank" rel="noopener">UN Charter, Chapter VI</a> · <a href="https://www.un.org/about-us/un-charter/chapter-7" target="_blank" rel="noopener">Chapter VII</a> · <a href="https://main.un.org/securitycouncil/en/content/voting-system" target="_blank" rel="noopener">Voting system</a>.</p></details></section>`}
+function l3RefreshEvidence(sp,kind){const c=L3.countries[l3CountryId()],rail=app.querySelector('.l3-speech-reference'),head=rail?.querySelector('.speech-source-head'),scroll=rail?.querySelector('.speech-source-scroll');if(!c||!head||!scroll)return;const oldTop=scroll.scrollTop,oldSlideIds=[...scroll.querySelectorAll('.l3-evidence-slide')].map(el=>el.dataset.slideId).join(','),sameReading=sp.evidenceTab==='country'&&!!scroll.querySelector('.l3-reference-reading');if(kind==='tab'||kind==='context'){head.innerHTML=l3EvidenceHeader(c,sp)}scroll.innerHTML=l3EvidenceBody(c,sp);const newSlideIds=[...scroll.querySelectorAll('.l3-evidence-slide')].map(el=>el.dataset.slideId).join(','),keepPosition=kind==='context'&&((oldSlideIds&&oldSlideIds===newSlideIds)||sameReading);scroll.scrollTop=(kind==='mode'||kind==='action'||keepPosition)?oldTop:0;enhanceButtonIcons();const target=kind==='tab'?head.querySelector(`[data-tab="${sp.evidenceTab}"]`):kind==='appeal'?scroll.querySelector(`[data-appeal="${l3EvidenceSlide(sp).appeal}"]`):kind==='slide'?scroll.querySelector(`[data-slide="${sp.slide}"]`):scroll.querySelector(`[data-mode="${sp.evidenceMode}"]`);target?.focus({preventScroll:true})}
+function l3ModelMarkup(sp,i,example){const own=sp.appeal==='ethos'&&i===2;const citation=own?'Source: ICRC (Red Cross), 28 Feb 2026 · Rules of War slide.':sp.appeal==='pathos'&&i===1?'Source: UN Human Rights Office, 25 Mar 2026 · Disruption to Everyday Life slide.':sp.appeal==='logos'&&i===1?'Source: International Energy Agency, 12 Mar 2026 · Global and Local Disruptions slide.':'';return `<div class="l3-part-example" data-l3-model draggable="false"><strong>Example · Harbourland (practice country)</strong>${own?'<span class="l3-model-label">Option: use a trusted authority</span>':''}<p>${e(example)}</p>${citation?`<small>${e(citation)}</small>`:''}${own?`<details class="l3-model-alt"><summary>Alternative: use your country’s experience</summary><p>${e(L3_OWN_ETHOS_MODEL)}</p><small>Example based on the supplied United Kingdom statement. Use evidence from your own country.</small></details>`:''}</div>`}
+function l3ActionDetails(sp){const x=l3SelectedAction(sp);return x?`<div class="l3-inserted-sentence"><strong>Added to your speech</strong><p id="l3ActionSentence">${e(l3ActionSentence(sp))}</p></div><details class="l3-action-info"><summary>What this action can do</summary><span class="l3-law-label">UN Charter \u00b7 ${e(x.law)}</span><p>${e(x.description)}</p></details>${x.group==='Non-military pressure'?'<p class="l3-action-caution">Check that your country would support this measure. It is your proposal, not an agreed decision.</p>':''}`:`<p class="l3-action-placeholder" role="status">Choose an action first.</p>`}
+function l3ActionPicker(sp){return `<section class="l3-action-picker" aria-label="Choose an authorised Council action"><details class="l3-country-fit"><summary>Does this fit ${e(L3.countries[l3CountryId()].name)}’s position?</summary><p>${e(L3_COUNTRY_ACTION_CUES[l3CountryId()]||'Check the country statement and your notes.')}</p><button type="button" class="button quiet small" data-action="l3-evidence-tab" data-tab="country">Read country statement</button></details><label for="l3ActionChoice"><strong>Choose a UN action that fits your country</strong></label><select id="l3ActionChoice" data-l3-action-choice required><option value="">Choose an action…</option>${l3ActionOptions(sp.actionByAppeal[sp.appeal])}</select><div id="l3ActionDetails" aria-live="polite">${l3ActionDetails(sp)}</div><details class="l3-law-details"><summary>What can the Council legally do?</summary><p>Peaceful steps are covered by the UN Charter. Non-military sanctions require the Council to determine a threat to peace, breach of peace or act of aggression. Substantive decisions generally need nine votes and no permanent member veto. Force is a separate last-resort power under Article 42 if non-military measures are inadequate; it is not included in this classroom shortlist.</p><p>Sources: <a href="https://www.un.org/about-us/un-charter/chapter-6" target="_blank" rel="noopener">UN Charter, Chapter VI</a> · <a href="https://www.un.org/about-us/un-charter/chapter-7" target="_blank" rel="noopener">Chapter VII</a> · <a href="https://main.un.org/securitycouncil/en/content/voting-system" target="_blank" rel="noopener">Voting system</a>.</p></details></section>`}
 function l3StarterGroup(starters,heading,disabled){return `${heading?`<p class="l3-starter-heading">${e(heading)}</p>`:''}<div class="starter-list starter-buttons">${starters.map(x=>`<button type="button" class="starter-chip" data-starter-text="${a(x)}" ${disabled?'disabled':''}>${e(x)}</button>`).join('')}</div>`}
-function l3PartMarkup(sp,ap,part,i){const [question,simple,example,starters,cues,scues,purpose]=L3_APPEAL_SCAFFOLDS[sp.appeal][i],sophia=isSophiaPath(),q=sophia?simple:question,value=sp.parts[sp.appeal][i],isAction=i===3,action=l3SelectedAction(sp),blocked=isAction&&!action,own=sp.appeal==='ethos'&&i===2,steps=sophia?scues:cues;return `<article class="acronym-part l3-structured-part" id="l3Part${i}" style="--appeal:${a(ap.colour)}"><div class="part-title"><h3 id="l3PartQuestion${i}">${e(part.letter)} — ${e(q)}</h3></div><div class="l3-sentence-plan" id="l3SentencePlan${i}">${steps.map((cue,j)=>`<div><span class="l3-cue-num">${j+1}</span><span>${e(cue)}</span></div>`).join('')}</div>${l3ModelMarkup(sp,i,example)}${own?`<details class="l3-credibility-tip"><summary>Help with your country’s credibility</summary><p>Use your country’s real experience, responsibility or commitment, <em>or</em> a trustworthy authority from the slides.</p><p>${e(L3_COUNTRY_CREDIBILITY[l3CountryId()]||'Check the country statement for a real responsibility or commitment.')}</p></details>`:''}${isAction?l3ActionPicker(sp):''}<details class="sentence-starter-panel"><summary>Optional sentence starters</summary><p class="starter-instruction">Choose one if it helps. Finish it in your own words.</p>${own?l3StarterGroup(starters.slice(0,4),'Your country · sentence 1: real experience or commitment',blocked)+l3StarterGroup(starters.slice(4,8),'Your country · sentence 2: why it earns trust',blocked)+l3StarterGroup(starters.slice(8,12),'Trusted source · sentence 1: their claim',blocked)+l3StarterGroup(starters.slice(12),'Trusted source · sentence 2: why they are credible',blocked):isAction?l3StarterGroup(starters,'Explain your choice · sentence 2',blocked):l3StarterGroup(starters.slice(0,5),'Sentence 1',blocked)+l3StarterGroup(starters.slice(5),'Sentence 2',blocked)}</details><label class="l3-part-answer"><strong>${isAction?'Explain your choice · sentence 2':'Your response · two sentences'}</strong><textarea data-l3-speech-part="${i}" aria-labelledby="l3PartQuestion${i}" aria-describedby="l3SentencePlan${i}" rows="3" ${blocked?'disabled':''} placeholder="${isAction?'Our delegation supports this action because…':'Write your two sentences here…'}">${e(value)}</textarea></label><p class="l3-model-warning" data-l3-model-warning="${i}" ${l3ContainsModel(value)?'':'hidden'}>Use the example’s structure, but write your own country-specific argument.</p></article>`}
+function l3PartMarkup(sp,ap,part,i){const [question,simple,example,starters,cues,scues]=L3_APPEAL_SCAFFOLDS[sp.appeal][i],q=isSophiaPath()?simple:question,value=sp.parts[sp.appeal][i],isAction=i===3,blocked=isAction&&!l3SelectedAction(sp),own=sp.appeal==='ethos'&&i===2,steps=isSophiaPath()?scues:cues;return `<article class="acronym-part l3-structured-part l3-focused-part" id="l3Part${i}" style="--appeal:${a(ap.colour)}"><div class="part-title"><h3 id="l3PartQuestion${i}">${e(part.letter)} \u2014 ${e(q)}</h3></div>${isAction?l3ActionPicker(sp):''}<label class="l3-part-answer"><strong>${isAction?'Write one sentence explaining your choice':'Write two sentences'}</strong><textarea data-l3-speech-part="${i}" aria-labelledby="l3PartQuestion${i}" rows="4" ${blocked?'disabled':''} placeholder="${isAction?'Explain why this action would help.':'Start writing your own response...'}">${e(value)}</textarea></label><p class="l3-model-warning" data-l3-model-warning="${i}" ${l3ContainsModel(value)?'':'hidden'}>Use your own country-specific wording.</p><div class="l3-writing-help"><details class="l3-example-help"><summary>Example and writing help</summary><div class="l3-sentence-plan" id="l3SentencePlan${i}">${steps.map((cue,j)=>`<div><span class="l3-cue-num">${j+1}</span><span>${e(cue)}</span></div>`).join('')}</div>${l3ModelMarkup(sp,i,example)}${own?`<p class="l3-own-help">${e(L3_COUNTRY_CREDIBILITY[l3CountryId()]||'Check your country statement for a real responsibility or commitment.')}</p>`:''}</details><details class="sentence-starter-panel"><summary>Optional sentence starters</summary>${own?l3StarterGroup(starters.slice(0,4),'Your country: what it has done or promised',blocked)+l3StarterGroup(starters.slice(4,8),'Your country: why that builds trust',blocked)+l3StarterGroup(starters.slice(8,12),'Trusted source: what they say',blocked)+l3StarterGroup(starters.slice(12),'Trusted source: why they know about this',blocked):isAction?l3StarterGroup(starters,'Explain why it helps',blocked):l3StarterGroup(starters.slice(0,5),'Sentence 1',blocked)+l3StarterGroup(starters.slice(5),'Sentence 2',blocked)}</details></div></article>`}
 function l3StageNav(sp,review){return `<div class="l3-stage-nav" role="group" aria-label="Writing stages"><button type="button" class="button quiet small ${review?'':'l3-active'}" data-action="l3-back-draft" aria-pressed="${!review}">1 · Draft</button><button type="button" class="button quiet small ${review?'l3-active':''}" data-action="l3-open-review" aria-pressed="${review}" ${l3DraftReady(sp)?'':'disabled'}>2 · Edit</button><span class="l3-stage-tip" id="l3StageTip">${review?'Read and improve your whole speech.':'Aim to leave 2 minutes to edit.'}</span></div>`}
-function l3ReviewMarkup(sp){const r=l3EditRecord(sp),ap=M.appeals[sp.appeal],stale=r.source!==l3CombinedSpeech(sp);l3StepClock(sp);return `<section class="l3-review-stage l3-free-review" id="l3ReviewStage"><div class="l3-edit-heading"><div><h2>Polish your speech</h2></div></div><p>Link your ideas and improve your wording. Keep your country’s position and action clear.</p>${stale?`<div class="l3-edit-conflict" role="status"><strong>Your scaffold has changed.</strong><p>Your edited speech is still saved. Keep it and make any needed changes here, or replace it with your updated four sections.</p><div class="inline-actions"><button type="button" class="button secondary small" data-action="l3-keep-edit">Keep edited speech</button><button type="button" class="button quiet small" data-action="l3-rebuild-edit">Use updated scaffold</button></div></div>`:''}<div class="l3-edit-key" aria-label="Colour key for the four original sections">${ap.parts.map((p,i)=>`<span class="l3-edit-colour-${i}">${e(p.letter)} · ${e(p.name)}</span>`).join('')}</div><label for="l3FinalSpeech" class="l3-edit-label">Your speech · edit any part</label><div class="l3-edit-field"><div id="l3EditHighlight" class="l3-edit-mirror" aria-hidden="true">${l3EditHighlight(r)}</div><textarea id="l3FinalSpeech" data-l3-final-speech aria-describedby="l3EditHelp" spellcheck="true" rows="10">${e(r.text)}</textarea></div><p id="l3EditHelp" class="l3-edit-help">Colours mark your original sections. Edit anywhere; changes save automatically.</p><p id="l3FinalEditWarning" class="l3-model-warning" role="status" ${l3ContainsModel(r.text)?'':'hidden'}>Use your own country-specific wording, not the practice model.</p><div class="l3-edit-actions"><button type="button" class="button quiet small" data-action="l3-back-draft">← Back to scaffold</button><button type="button" class="button primary" data-action="navigate" data-route="l3-present" data-l3-finalise ${l3ReviewComplete(sp)?'':'disabled'}>Finalise speech →</button></div></section>`}
-function l3WritingSections(sp){const ap=M.appeals[sp.appeal];if(!ap)return '';const review=l3IsReviewStage(sp),i=l3StepIndex(sp);return review?l3ReviewMarkup(sp):l3StepNav(sp)+`${l3PartMarkup(sp,ap,ap.parts[i],i)}${i===3?`<p class="l3-review-reminder" id="l3DraftStatus" role="status" ${l3DraftReady(sp)?'hidden':''}>${e(l3DraftMessage(sp))}</p>`:''}<details class="l3-step-preview"><summary>Read my draft so far</summary><textarea id="l3SpeechText" rows="5" readonly aria-label="Combined speech preview">${e(l3CombinedSpeech(sp))}</textarea></details>`}
-function l3DraftMessage(sp){if(!sp.appeal)return 'Choose your persuasive appeal.';if(l3IsReviewStage(sp)){const r=l3EditRecord(sp);if(r.source!==l3CombinedSpeech(sp))return 'Choose which draft to keep.';if(!clean(r.text))return 'Write your speech before finalising.';if(l3ContainsModel(r.text))return 'Use your own country-specific wording.';return ''}if(l3DraftHasModel(sp))return 'Rewrite the practice model in your own words before editing.';if(!l3SelectedAction(sp))return 'Choose a Council action.';const missing=M.appeals[sp.appeal].parts.slice(0,3).filter((_,i)=>!l3StepReady(sp,i)).map(p=>p.letter+' — '+p.name);if(missing.length)return 'Write two full sentences in: '+missing.join('; ')+'.';if(!l3StepReady(sp,3))return 'Write a full sentence explaining your chosen action.';return ''}
+function l3ReviewMarkup(sp){const r=l3EditRecord(sp),ap=M.appeals[sp.appeal],stale=r.source!==l3CombinedSpeech(sp);l3StepClock(sp);return `<section class="l3-review-stage l3-free-review" id="l3ReviewStage"><div class="l3-edit-heading"><div><h2>Polish your speech</h2></div></div><p>Read the whole speech. Join ideas, remove repetition and keep your request clear.</p>${stale?`<div class="l3-edit-conflict" role="status"><strong>Your scaffold has changed.</strong><p>Your edited speech is still saved. Keep it and make any needed changes here, or replace it with your updated four sections.</p><div class="inline-actions"><button type="button" class="button secondary small" data-action="l3-keep-edit">Keep edited speech</button><button type="button" class="button quiet small" data-action="l3-rebuild-edit">Use updated scaffold</button></div></div>`:''}<div class="l3-edit-key" aria-label="Colour key for the four original sections">${ap.parts.map((p,i)=>`<span class="l3-edit-colour-${i}">${e(p.letter)} · ${e(p.name)}</span>`).join('')}</div><label for="l3FinalSpeech" class="l3-edit-label">Your speech · edit any part</label><div class="l3-edit-field"><div id="l3EditHighlight" class="l3-edit-mirror" aria-hidden="true">${l3EditHighlight(r)}</div><textarea id="l3FinalSpeech" data-l3-final-speech aria-describedby="l3EditHelp" spellcheck="true" rows="10">${e(r.text)}</textarea></div><p id="l3EditHelp" class="l3-edit-help">Colours mark your original sections. Edit anywhere; changes save automatically.</p><p id="l3FinalEditWarning" class="l3-model-warning" role="status" ${l3ContainsModel(r.text)?'':'hidden'}>Use your own country-specific wording, not the practice model.</p><div class="l3-edit-actions"><button type="button" class="button quiet small" data-action="l3-back-draft">← Back to scaffold</button><button type="button" class="button primary" data-action="navigate" data-route="l3-present" data-l3-finalise ${l3ReviewComplete(sp)?'':'disabled'}>Finalise speech →</button></div></section>`}
+function l3WritingSections(sp){const ap=M.appeals[sp.appeal];if(!ap)return '';const review=l3IsReviewStage(sp),i=l3StepIndex(sp);return review?l3ReviewMarkup(sp):l3StepNav(sp)+`${l3PartMarkup(sp,ap,ap.parts[i],i)}${i===3?`<p class="l3-review-reminder" id="l3DraftStatus" role="status" ${l3DraftReady(sp)?'hidden':''}>${e(l3DraftMessage(sp))}</p>`:''}<details class="l3-step-preview"><summary>Read my speech so far</summary><textarea id="l3SpeechText" rows="5" readonly aria-label="Combined speech preview">${e(l3CombinedSpeech(sp))}</textarea></details>`}
+function l3DraftMessage(sp){if(!sp.appeal)return 'Choose your persuasive appeal.';if(l3IsReviewStage(sp)){const r=l3EditRecord(sp);if(r.source!==l3CombinedSpeech(sp))return 'Choose which draft to keep.';if(!clean(r.text))return 'Write your speech before finalising.';if(l3ContainsModel(r.text))return 'Use your own country-specific wording.';return ''}if(l3DraftHasModel(sp))return 'Rewrite the practice model in your own words before editing.';if(!l3SelectedAction(sp))return 'Choose a UN action.';const missing=M.appeals[sp.appeal].parts.slice(0,3).filter((_,i)=>!l3StepReady(sp,i)).map(p=>p.letter+' — '+p.name);if(missing.length)return 'Write two full sentences in: '+missing.join('; ')+'.';if(!l3StepReady(sp,3))return 'Write a full sentence explaining your chosen action.';return ''}
 function renderL3Speech(){const id=l3CountryId(),c=L3.countries[id];if(!c)return shell(`${taskHead('ACTIVITY 4 OF 5 · SPEECH WRITING','Choose your country first','Return to the country activity to choose your delegation.')}<section class="task-card"><button class="button primary" data-action="navigate" data-route="l3-country">Choose your country</button></section>`,{energy:'low'});const sp=l3SpeechDraft();return shell(`<div class="speech-workspace l2-speech-workspace l3-speech-workspace"><section class="task-card quiet l2-speech-writing l3-speech-writing" aria-label="Speech writing panel"><header class="l3-draft-head"><h1>${e(L3_SPEECH_QUESTION)}</h1></header><div class="l3-writing-scroll" tabindex="0" role="region" aria-label="Scroll the speech writing tools"><section class="context-pin"><img src="assets/flags/${a(id)}.svg" alt="Flag of ${a(c.name)}"><div><strong>${e(c.name)}</strong><span>${sp.appeal?e(M.appeals[sp.appeal].name+' · '+M.appeals[sp.appeal].acronym):'Write as your country’s delegate.'}</span></div></section><div class="l3-writing-controls ${sp.appeal?'has-appeal':''}">${sp.appeal?'<details class="l3-change-appeal"><summary>Change appeal</summary>':''}<section class="appeal-chooser modelun l3-appeal-chooser"><h2>Choose your appeal</h2>${Object.entries(M.appeals).map(([key,x])=>`<button type="button" class="appeal-card ${sp.appeal===key?'selected':''}" data-action="l3-writing-appeal" data-appeal="${a(key)}" aria-pressed="${sp.appeal===key}" style="--appeal:${a(x.colour)}"><strong>${e(x.name)}</strong><span>${e(x.acronym)} · ${e(x.short)}</span></button>`).join('')}</section>${sp.appeal?'</details>':''}</div>${sp.previousFreeform?`<details class="l3-previous-draft"><summary>Earlier free-written draft (saved)</summary><p>Use these ideas if helpful; write your own sections below.</p><textarea readonly rows="5" aria-label="Earlier saved draft">${e(sp.previousFreeform)}</textarea></details>`:''}<div id="l3WritingSections">${l3WritingSections(sp)}</div></div></section>${l3SpeechRail(c,sp)}</div><div class="l3-draft-footer"><div class="l3-time-warning" role="status" aria-live="polite" id="l3WritingWarning" hidden></div>${nav('l3-country','l3-present','Finalise & present',!l3Ready('l3-speech'),!l3Ready('l3-speech')?l3DraftMessage(sp):'')}</div>`,{energy:'low'})}
-function l3RefreshWriting(sp,target){const wrap=app.querySelector('#l3WritingSections'),panel=app.querySelector('.l3-writing-scroll');if(!wrap||!panel)return;const match=/^l3Part([0-3])$/.exec(target||'');if(match){sp.stepByAppeal[sp.appeal]=Number(match[1]);saveNow()}wrap.innerHTML=l3WritingSections(sp);ui.simpleQuestionIndex=0;enhanceQuestionUI();enhanceButtonIcons();l3UpdateWriting();l3UpdateMicroTimer();panel.scrollTop=0;const heading=wrap.querySelector(l3IsReviewStage(sp)?'.l3-review-stage h2':'.l3-structured-part h3');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}if(ui.activeGuide==='plain-talk')updatePlainTalkPanel()}
+function l3RefreshWriting(sp,target){const wrap=app.querySelector('#l3WritingSections'),panel=app.querySelector('.l3-writing-scroll');if(!wrap||!panel)return;const match=/^l3Part([0-3])$/.exec(target||'');if(match){const prior=l3StepIndex(sp);sp.stepByAppeal[sp.appeal]=Number(match[1]);if(prior!==Number(match[1]))l3ApplyFocus(sp,true);saveNow()}wrap.innerHTML=l3WritingSections(sp);l3RefreshEvidence(sp,'context');ui.simpleQuestionIndex=0;enhanceQuestionUI();enhanceButtonIcons();l3UpdateWriting();l3UpdateMicroTimer();panel.scrollTop=0;const heading=wrap.querySelector(l3IsReviewStage(sp)?'.l3-review-stage h2':'.l3-structured-part h3');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}if(ui.activeGuide==='plain-talk')updatePlainTalkPanel()}
 function l3UpdateActionUI(sp){const details=document.getElementById('l3ActionDetails'),active=!!l3SelectedAction(sp);if(details)details.innerHTML=l3ActionDetails(sp);const field=app.querySelector('[data-l3-speech-part="3"]');if(field)field.disabled=!active;app.querySelectorAll('#l3Part3 .starter-chip').forEach(b=>b.disabled=!active)}
 function l3UpdateWriting(){const sp=l3SpeechDraft(),text=l3DisplaySpeech(sp),preview=document.getElementById('l3SpeechText');if(preview)preview.value=text;app.querySelectorAll('[data-l3-speech-part]').forEach(el=>{const i=Number(el.dataset.l3SpeechPart),warning=app.querySelector(`[data-l3-model-warning="${i}"]`);if(warning)warning.hidden=!l3ContainsModel(el.value)});const ready=l3Ready('l3-speech'),draftReady=l3DraftReady(sp);app.querySelectorAll('[data-action="l3-open-review"]').forEach(b=>{b.disabled=!draftReady;if(b.hasAttribute('data-l3-early-edit'))b.hidden=!draftReady});app.querySelectorAll('.workspace-nav .nav-next button,[data-l3-finalise]').forEach(b=>b.disabled=!ready);const draftStatus=document.getElementById('l3DraftStatus');if(draftStatus){const message=l3DraftMessage(sp);draftStatus.textContent=message;draftStatus.hidden=!message}const warning=document.getElementById('l3FinalEditWarning');if(warning)warning.hidden=!l3ContainsModel(text);l3SyncEditor();const b=app.querySelector('.workspace-nav .nav-next button'),note=app.querySelector('.workspace-nav .nav-next .microcopy');if(note&&ready)note.remove();else if(b&&!ready){const msg=note||document.createElement('span');msg.className='microcopy';msg.textContent=l3DraftMessage(sp);if(!note)b.before(msg)}}
 
 function l3SpeakRemaining(){return state?.l3?.speakEndsAt?Math.max(0,Math.ceil((state.l3.speakEndsAt-Date.now())/1000)):60}
 function l3Finish(){if(!l3Ready('l3-present')){flash('Present and save three listening sheets first.');return}state.completed.l3.intro=true;state.completed.l3.present=true;state.completed.l3.complete=true;state.l3.lessonPdfDownloadedAt=new Date().toISOString();saveNow();downloadLessonPDF(3);navigate('l3-complete')}
 function l3Check(q,z){const answer=z.answers[q.id];if(answer===undefined)return;if(z.first[q.id]===undefined)z.first[q.id]=answer;z.checks[q.id]=String(answer)===String(q.answer);if(!z.checks[q.id])z.tries[q.id]=(z.tries[q.id]||0)+1}
-function l3Change(t){if(state?.route==='l3-speech'&&t.dataset.l3ActionChoice!==undefined){const sp=l3SpeechDraft();if(!M.appeals[sp.appeal]||t.value&&!L3_UNSC_ACTIONS[t.value])return true;const old=sp.actionByAppeal[sp.appeal]||'';if(t.value!==old){sp.actionByAppeal[sp.appeal]=t.value;l3ResetReview(sp);sp.text=l3CombinedSpeech(sp);saveNow();l3UpdateActionUI(sp);l3UpdateWriting();}return true}if(state?.route==='l3-speech'&&t.dataset.l3Slide!==undefined){const sp=l3SpeechDraft();if(!L3.evidenceSlides.some(x=>x.id===Number(t.value)))return true;sp.slide=Number(t.value);saveNow();l3RefreshEvidence(sp,'slide');return true}if(!state?.route?.startsWith('l3-'))return false;if(t.dataset.l3Answer!==undefined){const r=state.route,q=l3Questions(r).find(x=>x.id===t.dataset.l3Answer),z=l3Quiz(r);if(!q)return true;z.answers[q.id]=t.value;if(r==='l3-triad')l3Check(q,z);else if(z.submitted)delete z.checks[q.id];saveNow();const y=window.scrollY;render();window.scrollTo(0,y);const same=app.querySelector(`[data-l3-answer="${q.id}"][value="${t.value}"]`);same?.focus({preventScroll:true});return true}if(t.dataset.l3CountrySelect!==undefined){if(!L3.countries[t.value])return true;const d=l3Data();if(d.country&&d.country!==t.value&&Object.values(d.countryAnswers).some(clean)&&!confirm('Change country? Your existing country answers will be cleared.')){render();return true}d.country=t.value;d.countryAnswers={};d.countrySentences={};saveNow();render();return true}if(t.dataset.l3Note!==undefined){l3Input(t);return true}return false}
+function l3Change(t){if(state?.route==='l3-speech'&&t.dataset.l3ActionChoice!==undefined){const sp=l3SpeechDraft();if(!M.appeals[sp.appeal]||t.value&&!L3_UNSC_ACTIONS[t.value])return true;const old=sp.actionByAppeal[sp.appeal]||'';if(t.value!==old){sp.actionByAppeal[sp.appeal]=t.value;l3ResetReview(sp);sp.text=l3CombinedSpeech(sp);saveNow();l3UpdateActionUI(sp);l3UpdateWriting();if(sp.evidenceTab==='answers')l3RefreshEvidence(sp,'action');}return true}if(state?.route==='l3-speech'&&t.dataset.l3Slide!==undefined){const sp=l3SpeechDraft();if(!L3.evidenceSlides.some(x=>x.id===Number(t.value)))return true;sp.slide=Number(t.value);saveNow();l3RefreshEvidence(sp,'slide');return true}if(!state?.route?.startsWith('l3-'))return false;if(t.dataset.l3Answer!==undefined){const r=state.route,q=l3Questions(r).find(x=>x.id===t.dataset.l3Answer),z=l3Quiz(r);if(!q)return true;z.answers[q.id]=t.value;if(r==='l3-triad')l3Check(q,z);else if(z.submitted)delete z.checks[q.id];saveNow();const y=window.scrollY;render();window.scrollTo(0,y);const same=app.querySelector(`[data-l3-answer="${q.id}"][value="${t.value}"]`);same?.focus({preventScroll:true});return true}if(t.dataset.l3CountrySelect!==undefined){if(!L3.countries[t.value])return true;const d=l3Data();if(d.country&&d.country!==t.value&&Object.values(d.countryAnswers).some(clean)&&!confirm('Change country? Your existing country answers will be cleared.')){render();return true}d.country=t.value;d.countryAnswers={};d.countrySentences={};saveNow();render();return true}if(t.dataset.l3Note!==undefined){l3Input(t);return true}return false}
 function l3Input(t){if(state?.route==='l3-speech'&&t.dataset.l3QuestionCopy!==undefined){l3Data().questionCopy=t.value;saveNow();l3UpdateQuestionCopy();return true}if(state?.route==='l3-country'&&t.dataset.l3CountrySentence!==undefined){const i=Number(t.dataset.l3CountrySentence);if(i===2||i===4){l3Data().countrySentences[i]=t.value;saveNow();l3UpdateCountryGates()}return true}if(state?.route==='l3-speech'&&t.dataset.l3FinalSpeech!==undefined){const sp=l3SpeechDraft(),r=l3EditRecord(sp);if(!l3IsReviewStage(sp)||!r)return true;l3EditReplace(r,t.value);sp.text=r.text;saveNow();l3UpdateWriting();return true}if(state?.route==='l3-speech'&&t.dataset.l3SpeechPart!==undefined){const sp=l3SpeechDraft(),i=Number(t.dataset.l3SpeechPart);if(!M.appeals[sp.appeal]||i<0||i>3||!Number.isInteger(i))return true;if(i===3&&!l3SelectedAction(sp)){t.value=sp.parts[sp.appeal][i];return true}if(sp.parts[sp.appeal][i]!==t.value){sp.parts[sp.appeal][i]=t.value;l3ResetReview(sp);sp.text=l3CombinedSpeech(sp);saveNow()}l3UpdateWriting();return true}if(!state?.route?.startsWith('l3-')||t.dataset.l3Note===undefined)return false;if(t.dataset.l3Note==='2'){if(t.value&&!Object.prototype.hasOwnProperty.call(L3_UNSC_ACTIONS,t.value))return true;l3Data().countryAnswers[2]=t.value?L3_UNSC_ACTIONS[t.value].label:'';const details=document.getElementById('l3CountryActionDetails');if(details)details.innerHTML=l3CountryActionNote()}else l3Data().countryAnswers[t.dataset.l3Note]=t.value;saveNow();l3UpdateCountryGates();return true}
 function l3Click(b){if(!state?.route?.startsWith('l3-'))return false;const action=b.dataset.action;if(state.route==='l3-country'&&action==='navigate'&&b.dataset.route==='l3-speech'&&!l3Ready('l3-country')){flash('Complete all five questions in full sentences.');return true}if(state.route==='l3-speech'){
  if(action==='navigate'&&b.dataset.route==='l3-present'&&!l3Ready('l3-speech')){flash('Complete the four sections and final edit first.');return true}
  if(action==='l3-open-review'){const sp=l3SpeechDraft();if(!l3DraftReady(sp)){flash('Complete all four parts and choose an action before reviewing.');return true}l3OpenEdit(sp);saveNow();l3RefreshWriting(sp);return true}
- if(action==='l3-keep-edit'||action==='l3-rebuild-edit'){const sp=l3SpeechDraft();if(!l3IsReviewStage(sp))return true;const r=l3EditRecord(sp);if(action==='l3-rebuild-edit'){if(!confirm('Replace your edited speech with the updated scaffold?'))return true;l3NewEdit(sp)}else r.source=l3CombinedSpeech(sp);sp.text=l3EditRecord(sp).text;saveNow();l3RefreshWriting(sp);return true} if(action==='l3-back-draft'){const sp=l3SpeechDraft();sp.writingStage='draft';saveNow();l3RefreshWriting(sp,b.dataset.target);return true}
+ if(action==='l3-keep-edit'||action==='l3-rebuild-edit'){const sp=l3SpeechDraft();if(!l3IsReviewStage(sp))return true;const r=l3EditRecord(sp);if(action==='l3-rebuild-edit'){if(!confirm('Replace your edited speech with the updated scaffold?'))return true;l3NewEdit(sp)}else r.source=l3CombinedSpeech(sp);sp.text=l3EditRecord(sp).text;saveNow();l3RefreshWriting(sp);return true} if(action==='l3-back-draft'){const sp=l3SpeechDraft();sp.writingStage='draft';l3ApplyFocus(sp,true);saveNow();l3RefreshWriting(sp,b.dataset.target);return true}
+ if(action==='l3-focus-evidence'){const sp=l3SpeechDraft();l3ApplyFocus(sp,true);l3RefreshEvidence(sp,'context');app.querySelector('[data-action="l3-focus-evidence"]')?.focus({preventScroll:true});return true}
  if(action==='l3-evidence-tab'){const sp=l3SpeechDraft();if(!['answers','slides','country'].includes(b.dataset.tab))return true;sp.evidenceTab=b.dataset.tab;saveNow();l3RefreshEvidence(sp,'tab');return true}
  if(action==='l3-evidence-appeal'){const sp=l3SpeechDraft(),first=L3.evidenceSlides.find(x=>x.appeal===b.dataset.appeal);if(!first)return true;sp.slide=first.id;saveNow();l3RefreshEvidence(sp,'appeal');return true}
  if(action==='l3-evidence-slide'){const sp=l3SpeechDraft(),id=Number(b.dataset.slide);if(!L3.evidenceSlides.some(x=>x.id===id))return true;sp.slide=id;saveNow();l3RefreshEvidence(sp,'slide');return true}
  if(action==='l3-evidence-mode'){const sp=l3SpeechDraft();if(!['text','image'].includes(b.dataset.mode))return true;sp.evidenceMode=b.dataset.mode;saveNow();l3RefreshEvidence(sp,'mode');return true}
- }if(state.route==='l3-speech'&&action==='l3-writing-appeal'){const sp=l3SpeechDraft(),key=b.dataset.appeal;if(!M.appeals[key])return true;if(sp.appeal!==key){sp.appeal=key;sp.writingStage='draft';l3SeedAction(sp,key);sp.text=l3CombinedSpeech(sp);const preferred=L3.evidenceSlides.find(x=>x.appeal===key);if(preferred)sp.slide=preferred.id;saveNow();render();app.querySelector('.l3-writing-scroll')?.scrollTo(0,0);app.querySelector('.l3-step-header .l3-active')?.focus({preventScroll:true});}return true}if(state.route==='l3-speech'&&action==='l3-part-jump'){const sp=l3SpeechDraft();if(!/^l3Part[0-3]$/.test(b.dataset.target||'')||!M.appeals[sp.appeal])return true;sp.writingStage='draft';l3RefreshWriting(sp,b.dataset.target);return true}if(state.route==='l3-speech'&&action==='l3-ref-jump'){const rail=app.querySelector('.speech-source-scroll'),target=document.getElementById(b.dataset.target);if(rail&&target){rail.scrollTop+=target.getBoundingClientRect().top-rail.getBoundingClientRect().top;rail.focus({preventScroll:true})}return true}if(action==='l3-check-all'){const z=l3Quiz('l3-un'),qs=l3Questions('l3-un');if(qs.some(q=>z.answers[q.id]===undefined))return true;z.submitted=true;qs.forEach(q=>l3Check(q,z));saveNow();render();return true}if(action==='l3-help-answer'){const r=state.route,z=l3Quiz(r),q=l3Questions(r).find(x=>x.id===b.dataset.question);if(isSophiaPath()&&q&&z.tries[q.id]>=5){z.answers[q.id]=String(q.answer);z.checks[q.id]=true;z.revealed=z.revealed||{};z.revealed[q.id]=true;saveNow();render()}return true}if(action==='l3-size'){state.l3.speechSize=Math.max(16,Math.min(38,(Number(state.l3.speechSize)||20)+Number(b.dataset.delta)));saveNow();document.getElementById('l3SpeakText').style.fontSize=state.l3.speechSize+'px';return true}if(action==='l3-speak-start'||action==='l3-speak-reset'){state.l3.speakEndsAt=action==='l3-speak-start'?Date.now()+60000:0;saveNow();updateActivityTimerUI();return true}if(action==='l3-download-speech'){try{downloadBlob(X.generateSpeech(state,M,3),'Country_Speaking_Copy.pdf')}catch(err){console.error(err);flash('Could not save speaking copy.')}return true}return false}
+ }if(state.route==='l3-speech'&&action==='l3-writing-appeal'){const sp=l3SpeechDraft(),key=b.dataset.appeal;if(!M.appeals[key])return true;if(sp.appeal!==key){sp.appeal=key;sp.writingStage='draft';l3SeedAction(sp,key);sp.text=l3CombinedSpeech(sp);const preferred=L3.evidenceSlides.find(x=>x.appeal===key);if(preferred)sp.slide=preferred.id;l3SpeechDraft();l3ApplyFocus(sp);saveNow();render();app.querySelector('.l3-writing-scroll')?.scrollTo(0,0);app.querySelector('.l3-step-header .l3-active')?.focus({preventScroll:true});}return true}if(state.route==='l3-speech'&&action==='l3-part-jump'){const sp=l3SpeechDraft();if(!/^l3Part[0-3]$/.test(b.dataset.target||'')||!M.appeals[sp.appeal])return true;sp.writingStage='draft';l3RefreshWriting(sp,b.dataset.target);return true}if(state.route==='l3-speech'&&action==='l3-ref-jump'){const rail=app.querySelector('.speech-source-scroll'),target=document.getElementById(b.dataset.target);if(rail&&target){rail.scrollTop+=target.getBoundingClientRect().top-rail.getBoundingClientRect().top;rail.focus({preventScroll:true})}return true}if(action==='l3-check-all'){const z=l3Quiz('l3-un'),qs=l3Questions('l3-un');if(qs.some(q=>z.answers[q.id]===undefined))return true;z.submitted=true;qs.forEach(q=>l3Check(q,z));saveNow();render();return true}if(action==='l3-help-answer'){const r=state.route,z=l3Quiz(r),q=l3Questions(r).find(x=>x.id===b.dataset.question);if(isSophiaPath()&&q&&z.tries[q.id]>=5){z.answers[q.id]=String(q.answer);z.checks[q.id]=true;z.revealed=z.revealed||{};z.revealed[q.id]=true;saveNow();render()}return true}if(action==='l3-size'){state.l3.speechSize=Math.max(16,Math.min(38,(Number(state.l3.speechSize)||20)+Number(b.dataset.delta)));saveNow();document.getElementById('l3SpeakText').style.fontSize=state.l3.speechSize+'px';return true}if(action==='l3-speak-start'||action==='l3-speak-reset'){state.l3.speakEndsAt=action==='l3-speak-start'?Date.now()+60000:0;saveNow();updateActivityTimerUI();return true}if(action==='l3-download-speech'){try{downloadBlob(X.generateSpeech(state,M,3),'Country_Speaking_Copy.pdf')}catch(err){console.error(err);flash('Could not save speaking copy.')}return true}return false}
 
 function l3BlankListeningEntry(){return {speaker:'',country:'',appeal:'',evidence:'',why:'',saved:false,completedAt:''}}
 function l3ListenerFormReady(x){return !!(clean(x?.country)&&x.country!==l3CountryId()&&clean(x?.appeal)&&clean(x?.evidence)&&clean(x?.why))}
