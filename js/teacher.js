@@ -15,7 +15,7 @@ const TASKS=[
   {lesson:'Lesson 2 - Apply',route:'l2-analysis',section:'l2',key:'analysis',label:'Learn country position'},
   {lesson:'Lesson 2 - Apply',route:'l2-speech1',section:'l2',key:'speech1',label:'Draft Aristotle’s triad country speech'},
   {lesson:'Lesson 3 - Present & Listen',route:'l3-intro',section:'l3',key:'intro',label:'Lesson 3 introduction'},
-  ...[['triad','Triad practice'],['un','UN video follow-along'],['country','Country stance'],['speech','Draft country speech'],['present','Present and listen']].map(([key,label])=>({lesson:'Lesson 3 - Present & Listen',route:'l3-'+key,section:'l3',key,label}))
+  ...[['un','UN video follow-along'],['country','Country stance'],['speech','Draft country speech'],['present','Present and listen']].map(([key,label])=>({lesson:'Lesson 3 - Present & Listen',route:'l3-'+key,section:'l3',key,label}))
 ];
 const YEAR3_TASK_LABELS={
  'l1-intro':'Meet Lesson 1 goals',

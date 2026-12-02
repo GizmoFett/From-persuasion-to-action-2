@@ -156,7 +156,12 @@ function normalize(raw,profile){
   }
   out.l3={...d.l3,...(x.l3||{}),mode:['summary','choice','speaker','listener'].includes(x.l3?.mode)?x.l3.mode:'summary',presented:!!x.l3?.presented,activeListeningIndex:Number.isInteger(x.l3?.activeListeningIndex)?x.l3.activeListeningIndex:null,returnAfterSpeech:!!x.l3?.returnAfterSpeech,listening:Array.isArray(x.l3?.listening)?x.l3.listening.map(v=>{const speaker=String(v?.speaker||''),country=String(v?.country||''),appeal=String(v?.appeal||''),mainPosition=String(v?.mainPosition||''),priority=String(v?.priority||''),risk=String(v?.risk||''),action=String(v?.action||'');const legacyComplete=!!(country.trim()&&appeal.trim()&&mainPosition.trim()&&priority.trim()&&risk.trim()&&action.trim());return {speaker,country,appeal,mainPosition,priority,risk,action,evidence:String(v?.evidence||''),why:String(v?.why||''),saved:typeof v?.saved==='boolean'?v.saved:legacyComplete,completedAt:String(v?.completedAt||'')}}):[]};
   if(out.route==='l2-speech2'||out.route==='l2-proposals')out.route='l2-speech1';
-  if(out.route==='l3-practice')out.route='l3-triad';
+  // The retired Triad practice is no longer part of Lesson 3. Keep historical answers, but resume at the UN quiz.
+  const retiredL3Routes=['l3-practice','l3-triad'];
+  if(retiredL3Routes.includes(out.route)){out.route='l3-un';out.completed.l3.intro=true;}
+  if(retiredL3Routes.includes(out.ui.resumeRoute))out.ui.resumeRoute='l3-un';
+  out.teacher.skippedRoutes=out.teacher.skippedRoutes.filter(r=>!retiredL3Routes.includes(r));
+  for(const r of retiredL3Routes)delete out.timers[r];
   if(['l3-challenge','l3-notebook','l3-agenda','l3-reflection'].includes(out.route))out.route='l3-intro';
   // Tidy up fields from a retired negotiation-simulation version of Lesson 3
   // and the old Proposal-planning step, in case this is loading a save from
