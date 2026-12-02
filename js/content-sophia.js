@@ -382,64 +382,8 @@ const y3Pace=(lesson,parts)=>`<section class="task-card quiet y3-pace" aria-labe
 const y3Step=(ctx,i,total,label='Question')=>ctx.stepBar(i,total,label);
 const y3NameImage=name=>`assets/people/${({'Stella':'stella','Erica Stanford':'erica-stanford','Emily':'emily','Kirsty':'kirsty'})[name]||'stella'}.svg`;
 
-// Read-to-me can use bundled offline audio. Browser speech is a fallback for
-// dynamically edited sentences; no web connection or third-party service is used.
-let y3Audio = null;
-let y3AudioToken = 0;
-function y3StopAudio(){
- y3AudioToken++;
- try{ if(y3Audio){y3Audio.pause();y3Audio.currentTime=0;} }catch(_){}
- y3Audio=null;
- try{ if('speechSynthesis' in window)window.speechSynthesis.cancel(); }catch(_){}
- for(const b of document.querySelectorAll('button[data-sophia-action="read-aloud"]')){
-  b.classList.remove('y3-reading-now');b.setAttribute('aria-pressed','false');
- }
-}
-function y3ReadButton(label,scope='source',audioKey=''){
- return `<button type="button" class="button quiet y3-read-button" data-sophia-action="read-aloud" data-read-scope="${e(scope)}" data-audio-key="${e(audioKey)}" aria-pressed="false" aria-label="${e(label)}">🔊 ${e(label)}</button>`;
-}
-function y3GetReadText(btn){
- const scope=btn.dataset.readScope;
- if(scope==='question')return btn.closest('.question-card')?.querySelector('legend')?.innerText||'';
- if(scope==='speech-line')return document.querySelector('.y3-speech-line-text')?.textContent||'';
- if(scope==='listener')return document.querySelector('.y3-listen-instructions')?.textContent||'';
- const rail=btn.closest('.reference-rail, .reading-panel, .y3-speech-reader');
- if(!rail)return btn.closest('section')?.innerText||'';
- const parts=[...rail.querySelectorAll('.reference-reading .source-text, .reference-reading p, .speaker-reading-head + p.source-text')];
- return (parts.length?parts.map(x=>x.textContent).join('. '):rail.innerText)||'';
-}
-function y3PlayReading(btn,services){
- const active=btn.classList.contains('y3-reading-now');
- y3StopAudio();if(active)return;
- const content=y3GetReadText(btn).trim();
- const key=(btn.dataset.audioKey||'').replace(/[^a-z0-9_-]/gi,'');
- if(!content&&!key){services.flash('There is no reading on this page yet.');return;}
- const token=++y3AudioToken;
- const done=()=>{if(token!==y3AudioToken)return;btn.classList.remove('y3-reading-now');btn.setAttribute('aria-pressed','false');};
- const speakBrowser=()=>{
-  if(token!==y3AudioToken)return;
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
-   services.flash('Reading audio is not available on this device. You can still read the words or ask for help.');done();return;
-  }
-  try{
-   const utterance=new SpeechSynthesisUtterance(content);
-   utterance.lang='en-NZ';utterance.rate=.84;utterance.pitch=1;
-   const voices=window.speechSynthesis.getVoices();
-   utterance.voice=voices.find(v=>/^en-NZ$/i.test(v.lang))||voices.find(v=>/^en-AU$/i.test(v.lang))||voices.find(v=>/^en-GB$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
-   utterance.onend=done;utterance.onerror=done;window.speechSynthesis.speak(utterance);
-  }catch(_){services.flash('The voice reader could not start on this device.');done();}
- };
- btn.classList.add('y3-reading-now');btn.setAttribute('aria-pressed','true');
- if(key){
-  const a=new Audio(`assets/audio/sophia/${key}.mp3`);y3Audio=a;
-  a.addEventListener('ended',done,{once:true});
-  a.addEventListener('error',()=>{if(token===y3AudioToken)speakBrowser();},{once:true});
-  const result=a.play();if(result?.catch)result.catch(()=>{if(token===y3AudioToken)speakBrowser();});
- }else speakBrowser();
-}
-
 function y3Portrait(name){return `<span class="speaker-portrait"><img src="${e(y3NameImage(name))}" alt="Illustration of ${e(name)}" loading="lazy"></span>`;}
-const y3Source=(title,content,audioKey='')=>`<aside class="reference-rail source-reference sectioned-reference persistent-reference"><div class="reference-window-title"><span>REFERENCE</span><strong>${e(title)}</strong></div><div class="y3-reading-tools">${y3ReadButton('Read this information','source',audioKey)}<small>Tap again to stop</small></div>${content}</aside>`;
+const y3Source=(title,content)=>`<aside class="reference-rail source-reference sectioned-reference persistent-reference"><div class="reference-window-title"><span>REFERENCE</span><strong>${e(title)}</strong></div>${content}</aside>`;
 const y3ReferenceSection=(caption,content)=>`<section class="reference-section reference-reading"><div class="reference-section-label">${e(caption)}</div>${content}</section>`;
 function y3PersonSource(name,title='READING FOR THIS QUESTION'){
  const q=Q['l1-reading'].find(q=>q.id===name),p=PERSPECTIVES[name];
@@ -467,7 +411,7 @@ function y3IssueSource(routeIndex){const section=routeIndex>=3?'council':'world'
 }
 function y3CountrySource(id,M,title='COUNTRY READING · KEEP THIS BESIDE YOUR WORK'){
  const c=COUNTRY[id],co=M.countries[id];if(!c||!co)return y3Source('Choose a country first','<p>Go back and choose the country given by your teacher.</p>');
- return `<aside class="reference-rail source-reference sectioned-reference persistent-reference y3-country-reference"><div class="reference-window-title"><span>DELEGATE FILE</span><strong>${e(title)}</strong></div><div class="y3-reading-tools">${y3ReadButton('Read my country','source',`reading-country-${id}`)}</div><section class="reference-section reference-identity"><div class="country-heading"><img src="${e(co.flag||`assets/flags/${id}.svg`)}" alt="Flag of ${e(co.name)}"><div><div class="reference-section-label">YOUR DELEGATION</div><h2>${e(co.name)}</h2></div></div></section>${[
+ return `<aside class="reference-rail source-reference sectioned-reference persistent-reference y3-country-reference"><div class="reference-window-title"><span>DELEGATE FILE</span><strong>${e(title)}</strong></div><section class="reference-section reference-identity"><div class="country-heading"><img src="${e(co.flag||`assets/flags/${id}.svg`)}" alt="Flag of ${e(co.name)}"><div><div class="reference-section-label">YOUR DELEGATION</div><h2>${e(co.name)}</h2></div></div></section>${[
  ['WHAT DOES THE COUNTRY THINK?',c.thinks],['WHY DOES IT THINK THAT?',c.why],['WHAT DOES IT WANT?',`It wants ${c.wants}.`],['WHAT DOES IT ASK THE COUNCIL TO DO?',c.action],['ANOTHER IMPORTANT IDEA',c.detail],['ONE MORE PART OF THEIR VIEW',c.other]
  ].map(([k,t])=>y3ReferenceSection(k,`<p class="source-text compact-source">${e(t)}</p>`)).join('')}<section class="reference-section reference-source-note"><div class="reference-section-label">SOURCE NOTE</div><p>Child-friendly summary of the supplied country position. These are not the delegate's exact words.</p></section></aside>`;
 }
@@ -502,13 +446,13 @@ function y3QuestionCard(state,ctx,route,questions,opts={}){
  const answered=!!record.ok,selected=Number.isInteger(record.pick)?record.pick:record.last;
  const source=opts.source?opts.source(q,idx):y3Source('Read this before answering',y3ReferenceSection('YOUR READING',`<p class="source-text compact-source">${e(q.teach)}</p>`),`reading-${route}-${q.id}`);
  const title=opts.title||ROUTES[route].title,kicker=opts.kicker||`ACTIVITY ${ROUTES[route].number} · READ AND THINK`;
- const stepInstruction=answered?'Well done. Press Next question to carry on.':record.last!==undefined?'You had a try. Use the hint and pick another answer.':Number.isInteger(selected)?'Now press Check my thinking.':'First read or listen, then choose one answer.';
+ const stepInstruction=answered?'Well done. Press Next question to carry on.':record.last!==undefined?'You had a try. Use the hint and pick another answer.':Number.isInteger(selected)?'Now press Check my thinking.':'First read the information, then choose one answer.';
  const intro=`<p class="microcopy y3-question-hint"><strong>Do this now:</strong> ${e(stepInstruction)}</p>`;
- const task=`<section class="task-card medium-energy sequential-assessment">${opts.strip?opts.strip(idx):''}${y3Step(ctx,idx,total)}<div class="question-section-pill"><strong>READ · THINK · CHOOSE · CHECK</strong></div><fieldset class="question-card single-question"><legend><span>Question ${idx+1} of ${total}</span>${e(q.ask)}</legend>${intro}<div class="y3-reading-tools">${y3ReadButton('Read this question','question',`question-${route}${route==='l2-analysis'?'-'+s.l2.country:''}-${q.id.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`)}</div>${y3ChoiceMarkup(route,q,record)}<div class="y3-check-answer">${y3Button(answered?(record.revealed?'✓ Answer explained':'✓ Answer checked'):'Check my thinking','check-answer',`data-question-route="${e(route)}" data-question-id="${e(q.id)}" ${answered||!Number.isInteger(selected)?'disabled':''}`)}<span class="microcopy">${record.revealed?'The answer and reason are shown below.':answered?'Now you can move on.':'Think first. You get five chances to work it out.'}</span></div>${y3ThoughtFeedback(record,q)}${record.last!==undefined&&!answered?`<div class="y3-help-box"><button type="button" class="button secondary" data-sophia-action="help-choice" data-question-route="${e(route)}" data-question-id="${e(q.id)}">💡 Help me choose</button>${record.helpLevel?`<p role="status" class="y3-help-result">${record.helpLevel===1?'Look back at the reading. Listen to it if you want. Say what it is mostly about.':`Read the choices again. If you see a crossed-out answer, you can leave it out.`}</p>`:''}</div>`:''}<details class="y3-thinking-clue"><summary>Need a thinking clue?</summary><p>What does the question ask? Find the person, problem or key idea in the reading. Which choice fits the whole idea best?</p><p>Try saying, “I chose this because the reading says…” before you press Check.</p></details></fieldset><div class="sequential-actions">${y3Button('← Previous','previous',`data-question-route="${e(route)}" ${idx===0?'disabled':''}`,'quiet')}<span class="check-zone">${questions.filter(x=>s.quiz[route]?.[x.id]?.ok).length} of ${total} finished</span>${y3Button(idx===total-1?'Finish this activity →':'Next question →','quiz-next',`data-question-route="${e(route)}" ${answered?'':'disabled'}`)}</div></section>`;
+ const task=`<section class="task-card medium-energy sequential-assessment">${opts.strip?opts.strip(idx):''}${y3Step(ctx,idx,total)}<div class="question-section-pill"><strong>READ · THINK · CHOOSE · CHECK</strong></div><fieldset class="question-card single-question"><legend><span>Question ${idx+1} of ${total}</span>${e(q.ask)}</legend>${intro}${y3ChoiceMarkup(route,q,record)}<div class="y3-check-answer">${y3Button(answered?(record.revealed?'✓ Answer explained':'✓ Answer checked'):'Check my thinking','check-answer',`data-question-route="${e(route)}" data-question-id="${e(q.id)}" ${answered||!Number.isInteger(selected)?'disabled':''}`)}<span class="microcopy">${record.revealed?'The answer and reason are shown below.':answered?'Now you can move on.':'Think first. You get five chances to work it out.'}</span></div>${y3ThoughtFeedback(record,q)}${record.last!==undefined&&!answered?`<div class="y3-help-box"><button type="button" class="button secondary" data-sophia-action="help-choice" data-question-route="${e(route)}" data-question-id="${e(q.id)}">💡 Help me choose</button>${record.helpLevel?`<p role="status" class="y3-help-result">${record.helpLevel===1?'Look back at the reading. Listen to it if you want. Say what it is mostly about.':`Read the choices again. If you see a crossed-out answer, you can leave it out.`}</p>`:''}</div>`:''}<details class="y3-thinking-clue"><summary>Need a thinking clue?</summary><p>What does the question ask? Find the person, problem or key idea in the reading. Which choice fits the whole idea best?</p><p>Try saying, “I chose this because the reading says…” before you press Check.</p></details></fieldset><div class="sequential-actions">${y3Button('← Previous','previous',`data-question-route="${e(route)}" ${idx===0?'disabled':''}`,'quiet')}<span class="check-zone">${questions.filter(x=>s.quiz[route]?.[x.id]?.ok).length} of ${total} finished</span>${y3Button(idx===total-1?'Finish this activity →':'Next question →','quiz-next',`data-question-route="${e(route)}" ${answered?'':'disabled'}`)}</div></section>`;
  let work;
  if(route==='l1-reading'){
   const tabs=questions.map((x,i)=>`<button type="button" class="source-tab ${idx===i?'selected':''}" data-sophia-action="reading-tab" data-reading-index="${i}"><span class="source-tab-person"><img src="${e(y3NameImage(x.id))}" alt="Illustration of ${e(x.id)}"><b>${i+1}. ${e(x.id)}</b></span><small>${s.quiz[route]?.[x.id]?.ok?'✓ Answered':'Read together'}</small></button>`).join('');
-  work=`<div class="reading-layout"><aside class="source-tabs" aria-label="Choose a perspective">${tabs}</aside><div class="y3-reading-body"><article class="reading-panel"><p class="eyebrow">READING · ${idx+1} OF ${total}</p><div class="speaker-reading-head">${y3Portrait(q.id)}<div><h2>${e(q.id)}'s view</h2><p class="speaker-note">Read and find what matters to this person.</p></div></div><p class="source-text">${e(q.teach)}</p><div class="y3-reading-tools">${y3ReadButton('Read this story','source',`reading-l1-reading-${q.id.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`)}</div><p class="microcopy">You will need to use this idea in a new situation below.</p></article>${task}</div></div>`;
+  work=`<div class="reading-layout"><aside class="source-tabs" aria-label="Choose a perspective">${tabs}</aside><div class="y3-reading-body"><article class="reading-panel"><p class="eyebrow">READING · ${idx+1} OF ${total}</p><div class="speaker-reading-head">${y3Portrait(q.id)}<div><h2>${e(q.id)}'s view</h2><p class="speaker-note">Read and find what matters to this person.</p></div></div><p class="source-text">${e(q.teach)}</p><p class="microcopy">You will need to use this idea in a new situation below.</p></article>${task}</div></div>`;
  }else{work=`<div class="analysis-layout">${source}${task}</div>`;}
  return ctx.shell(`${ctx.taskHead(kicker,title,opts.instructions||'Read the information beside the question. Then use it to make a choice.')}${work}${y3Nav(opts.back||'home',null)}`,{energy:'medium'});
 }
@@ -656,7 +600,7 @@ function y3ListenerChoiceSet(title,key,work){
 function y3ListeningDialog(state,ctx,work){
  const ready=y3ListenerReady(work),count=y3ListenerProgress(work);
  const countryOptions=`<select data-sophia-field="l3.country" aria-label="Choose the speaker's country"><option value="">Choose a country...</option><option value="not-sure" ${work.country==='not-sure'?'selected':''}>I am not sure yet</option>${Object.entries(ctx.M.countries).map(([id,c])=>`<option value="${e(id)}" ${work.country===id?'selected':''}>${e(c.name)}</option>`).join('')}</select>`;
- return `<div class="l3-listener-overlay" role="presentation"><section class="l3-listener-dialog y3-listening-dialog" role="dialog" aria-modal="true" aria-labelledby="l3ListenTitle" aria-describedby="y3ListenHelp"><header class="l3-dialog-head"><div><p class="eyebrow">FOLLOW-ALONG WORKSHEET</p><h2 id="l3ListenTitle">Listen to this speaker</h2><p id="y3ListenHelp" class="y3-listen-instructions">Listen to the speech. Choose a country, then tap one answer for each question. You do not have to write anything.</p><div class="y3-reading-tools">${y3ReadButton('Read my instructions','listener','instructions-listening')}</div></div>${y3Button('Show me how','paige-listener','aria-label="Ask Paige how to complete this worksheet"','quiet')}${y3Button('×','cancel-listener','aria-label="Close worksheet"','quiet')}</header><div class="l3-speed-note"><span aria-hidden="true">◷</span><div><strong>Listen while the speaker is talking.</strong><small>If you are unsure, you can choose “I am not sure yet”.</small></div></div><div class="l3-listener-meta y3-listen-country-row"><label><strong>Step 1 · Which country are they speaking for?</strong>${countryOptions}</label><div class="y3-listen-name"><strong>Speaker: ${e(work.speaker||'Someone in my class')}</strong><details><summary>Know their name? Add it here (optional)</summary><input type="text" data-sophia-field="l3.speaker" value="${e(work.speaker)}" placeholder="Speaker name (optional)" maxlength="200"></details></div></div><div class="y3-listen-questions"><div class="y3-listen-heading"><h2>Step 2 · Tap one answer in each group</h2><span class="y3-listen-progress" aria-live="polite">${count} of 4 choices made</span></div>${y3ListenerChoiceSet('What do they think?', 'opinion',work)}${y3ListenerChoiceSet('What do they want the UN to do?', 'want',work)}${y3ListenerChoiceSet('Why do they want that?', 'why',work)}</div><footer class="l3-dialog-actions">${y3Button(work.saved?'Close':'Go back','cancel-listener','','secondary')}${y3Button(work.saved?'Save my changes':'Save this worksheet','save-listener',ready?'':'disabled')}</footer><p class="l3-required-note ${ready?'ready':''}" role="status">${ready?'Your choices are ready. Press Save this worksheet.':`${count} of 4 choices made. Choose a country and one answer for each question.`}</p></section></div>`;
+ return `<div class="l3-listener-overlay" role="presentation"><section class="l3-listener-dialog y3-listening-dialog" role="dialog" aria-modal="true" aria-labelledby="l3ListenTitle" aria-describedby="y3ListenHelp"><header class="l3-dialog-head"><div><p class="eyebrow">FOLLOW-ALONG WORKSHEET</p><h2 id="l3ListenTitle">Listen to this speaker</h2><p id="y3ListenHelp" class="y3-listen-instructions">Listen to the speech. Choose a country, then tap one answer for each question. You do not have to write anything.</p></div>${y3Button('Show me how','paige-listener','aria-label="Ask Paige how to complete this worksheet"','quiet')}${y3Button('×','cancel-listener','aria-label="Close worksheet"','quiet')}</header><div class="l3-speed-note"><span aria-hidden="true">◷</span><div><strong>Listen while the speaker is talking.</strong><small>If you are unsure, you can choose “I am not sure yet”.</small></div></div><div class="l3-listener-meta y3-listen-country-row"><label><strong>Step 1 · Which country are they speaking for?</strong>${countryOptions}</label><div class="y3-listen-name"><strong>Speaker: ${e(work.speaker||'Someone in my class')}</strong><details><summary>Know their name? Add it here (optional)</summary><input type="text" data-sophia-field="l3.speaker" value="${e(work.speaker)}" placeholder="Speaker name (optional)" maxlength="200"></details></div></div><div class="y3-listen-questions"><div class="y3-listen-heading"><h2>Step 2 · Tap one answer in each group</h2><span class="y3-listen-progress" aria-live="polite">${count} of 4 choices made</span></div>${y3ListenerChoiceSet('What do they think?', 'opinion',work)}${y3ListenerChoiceSet('What do they want the UN to do?', 'want',work)}${y3ListenerChoiceSet('Why do they want that?', 'why',work)}</div><footer class="l3-dialog-actions">${y3Button(work.saved?'Close':'Go back','cancel-listener','','secondary')}${y3Button(work.saved?'Save my changes':'Save this worksheet','save-listener',ready?'':'disabled')}</footer><p class="l3-required-note ${ready?'ready':''}" role="status">${ready?'Your choices are ready. Press Save this worksheet.':`${count} of 4 choices made. Choose a country and one answer for each question.`}</p></section></div>`;
 }
 
 function renderLesson3(state,ctx){const s=ensure(state),l=s.l3,saved=l.worksheets.map((w,i)=>({w,i})).filter(({w})=>w.saved);
@@ -664,7 +608,7 @@ function renderLesson3(state,ctx){const s=ensure(state),l=s.l3,saved=l.worksheet
  if(l.mode==='speaker'){
   const lines=speech2(s,ctx.M).split(/\n\s*\n/).map(v=>value(v)).filter(Boolean);
   const index=Math.max(0,Math.min(lines.length-1,Number(l.speechLine)||0));
-  return ctx.shell(`${ctx.hero({eyebrow:'LESSON 3 · I AM SPEAKING',title:'Give your country speech',lead:'Read one part at a time. Press Next line when you are ready.',character:'notebook'})}<section class="l3-speaker-screen"><div class="l3-speaker-status"><span class="l3-minute-badge">MY TURN</span><div><p class="eyebrow">YOUR SPEAKING TURN</p><h2>${e(state.student.name)} · ${e(countryName(s.l2.country,ctx.M))}</h2><p>You can read, listen, or ask someone to read with you.</p></div></div>${l2Ready(s)?`<div class="l3-speaking-copy y3-speech-reader"><p class="eyebrow">YOUR SPEAKING COPY</p><div class="y3-speech-presenter" aria-label="Your speech, one sentence at a time"><p class="y3-speech-count">Line ${index+1} of ${lines.length}</p><div class="y3-speech-line-text" role="status" aria-live="polite" tabindex="-1">${e(lines[index])}</div><div class="y3-reading-tools">${y3ReadButton('Read this line to me','speech-line',`speaking-country-${s.l2.country}-${index}`)}</div><nav class="y3-speech-line-actions" aria-label="Speech line controls">${y3Button('← Previous line','speech-line-prev',index===0?'disabled':'','secondary')}${y3Button(index===lines.length-1?'Last line ✓':'Next line →','speech-line-next',index===lines.length-1?'disabled':'')}</nav></div><details class="y3-speech-full" ${l.showFull?'open':''}><summary>See my whole speech</summary><p class="source-text prewrap">${e(speech2(s,ctx.M))}</p></details></div><div class="inline-actions l3-speaker-actions">${y3Button('← Back to role choice','role-choice','','secondary')}${y3Button('Download speaking copy','speech-pdf','','secondary')}${y3Button('I finished my speech ✓','speaker-done')}</div>`:`<div class="l3-speaking-copy"><p>You have not finished arranging your country speech yet. You can build it with cards now.</p>${y3Button('Build my speech in Lesson 2 →','write-country-speech')}</div><div class="inline-actions">${y3Button('← Back to role choice','role-choice','','secondary')}</div>`}</section>`,{energy:'high'});
+  return ctx.shell(`${ctx.hero({eyebrow:'LESSON 3 · I AM SPEAKING',title:'Give your country speech',lead:'Read one part at a time. Press Next line when you are ready.',character:'notebook'})}<section class="l3-speaker-screen"><div class="l3-speaker-status"><span class="l3-minute-badge">MY TURN</span><div><p class="eyebrow">YOUR SPEAKING TURN</p><h2>${e(state.student.name)} · ${e(countryName(s.l2.country,ctx.M))}</h2><p>You can read, listen, or ask someone to read with you.</p></div></div>${l2Ready(s)?`<div class="l3-speaking-copy y3-speech-reader"><p class="eyebrow">YOUR SPEAKING COPY</p><div class="y3-speech-presenter" aria-label="Your speech, one sentence at a time"><p class="y3-speech-count">Line ${index+1} of ${lines.length}</p><div class="y3-speech-line-text" role="status" aria-live="polite" tabindex="-1">${e(lines[index])}</div><nav class="y3-speech-line-actions" aria-label="Speech line controls">${y3Button('← Previous line','speech-line-prev',index===0?'disabled':'','secondary')}${y3Button(index===lines.length-1?'Last line ✓':'Next line →','speech-line-next',index===lines.length-1?'disabled':'')}</nav></div><details class="y3-speech-full" ${l.showFull?'open':''}><summary>See my whole speech</summary><p class="source-text prewrap">${e(speech2(s,ctx.M))}</p></details></div><div class="inline-actions l3-speaker-actions">${y3Button('← Back to role choice','role-choice','','secondary')}${y3Button('Download speaking copy','speech-pdf','','secondary')}${y3Button('I finished my speech ✓','speaker-done')}</div>`:`<div class="l3-speaking-copy"><p>You have not finished arranging your country speech yet. You can build it with cards now.</p>${y3Button('Build my speech in Lesson 2 →','write-country-speech')}</div><div class="inline-actions">${y3Button('← Back to role choice','role-choice','','secondary')}</div>`}</section>`,{energy:'high'});
  }
 
  const count=saved.length;const cards=count?`<section class="l3-saved-analyses"><div class="l3-section-heading"><div><p class="eyebrow">COMPLETED FOLLOW-ALONG WORKSHEETS</p><h2>${count} saved</h2></div><span class="l3-progress-pill complete">${count} complete</span></div><div class="l3-analysis-list">${saved.map(({w,i},n)=>`<article class="l3-analysis-summary"><div><span>${n+1}</span><div><strong>${e(w.speaker)} · ${e(countryName(w.country,ctx.M))}</strong><small>${e(w.opinion)}</small></div></div>${y3Button('Open','edit-listener',`data-sheet="${i}"`,'quiet small')}</article>`).join('')}</div></section>`:'';
@@ -735,14 +679,13 @@ const update=(state,fn)=>{const s=ensure(state);fn(s);return s;};
 function handleClick(b,state,services){
  const s=ensure(state),act=b.dataset.sophiaAction;if(!act)return false;
  const {go,render,save,flash,downloadLesson,downloadSpeech,downloadUnit,print}=services;
- const refresh=()=>{y3StopAudio();save();render();};
+ const refresh=()=>{save();render();};
  switch(act){
- case 'read-aloud':{y3PlayReading(b,{flash});return true;}
  case 'help-choice':{
   const route=b.dataset.questionRoute,id=b.dataset.questionId,r=s.quiz[route]?.[id];
   if(r&&!r.ok&&r.last!==undefined){r.helpLevel=Math.min(2,(Number(r.helpLevel)||0)+1);refresh();}return true;
  }
- case 'go':{y3StopAudio();
+ case 'go':{
   const target=b.dataset.route||'home',mappings={'l1-video':['l1','intro'],'l2-issue':['l2','intro']};
   if(mappings[target])state.completed[mappings[target][0]][mappings[target][1]]=true;
   if(target==='l1-defence'&&s.l1.perspective&&s.l1.reason===PERSPECTIVES[s.l1.perspective]?.easy)state.completed.l1.perspective=true;
@@ -910,16 +853,16 @@ function handleClick(b,state,services){
  }
  case 'flow-done':{s.l2.flowRead=true;refresh();return true;}
  case 'complete-l2':{if(!l2Ready(s)||!Object.values(s.l2.review).every(Boolean)){flash('Finish your speech and checks.');return true;}state.completed.l2.complete=true;state.completed.l2.speech1=true;save();go('l2-complete');return true;}
- case 'begin-l3':{y3StopAudio();state.completed.l3.intro=true;s.l3.mode='choice';refresh();return true;}
- case 'role-speaker':{y3StopAudio();s.l3.mode='speaker';refresh();return true;}
+ case 'begin-l3':{state.completed.l3.intro=true;s.l3.mode='choice';refresh();return true;}
+ case 'role-speaker':{s.l3.mode='speaker';refresh();return true;}
  case 'role-listener':{s.l3.worksheets.push({speaker:`Speaker ${s.l3.worksheets.filter(w=>w.saved).length+1}`,country:'',opinion:'',want:'',why:'',saved:false,completedAt:''});s.l3.current=s.l3.worksheets.length-1;s.l3.mode='listener';refresh();return true;}
- case 'role-choice':{y3StopAudio();s.l3.mode='choice';s.l3.current=null;refresh();return true;}
+ case 'role-choice':{s.l3.mode='choice';s.l3.current=null;refresh();return true;}
  case 'l3-summary':{s.l3.mode='summary';refresh();return true;}
  case 'write-country-speech':{s.l3.returnToSpeech=true;save();go('l2-speech1');return true;}
- case 'speech-line-next':{s.l3.speechLine=Math.min((speech2(s,window.ModelUNContent).split(/\n\s*\n/).filter(Boolean).length)-1,(Number(s.l3.speechLine)||0)+1);y3StopAudio();refresh();return true;}
- case 'speech-line-prev':{s.l3.speechLine=Math.max(0,(Number(s.l3.speechLine)||0)-1);y3StopAudio();refresh();return true;}
+ case 'speech-line-next':{s.l3.speechLine=Math.min((speech2(s,window.ModelUNContent).split(/\n\s*\n/).filter(Boolean).length)-1,(Number(s.l3.speechLine)||0)+1);refresh();return true;}
+ case 'speech-line-prev':{s.l3.speechLine=Math.max(0,(Number(s.l3.speechLine)||0)-1);refresh();return true;}
  case 'speech-show-all':{s.l3.showFull=!s.l3.showFull;refresh();return true;}
- case 'speaker-done':{y3StopAudio();s.l3.speakingDone=true;s.l3.mode='choice';refresh();flash('Well done! Your speaking turn is saved.');return true;}
+ case 'speaker-done':{s.l3.speakingDone=true;s.l3.mode='choice';refresh();flash('Well done! Your speaking turn is saved.');return true;}
  case 'listener-choice':{
   const w=s.l3.worksheets[s.l3.current],key=b.dataset.listenKey,v=b.dataset.listenValue;
   if(!w||!Y3_LISTEN_CHOICES[key]||!value(v))return true;
@@ -927,7 +870,7 @@ function handleClick(b,state,services){
   const group=b.closest('.y3-listen-question');for(const option of group.querySelectorAll('.y3-listen-card')){const selected=option.dataset.listenValue===v;option.classList.toggle('selected',selected);option.setAttribute('aria-pressed',String(selected));}
   save();y3ListenerSync(w);return true;
  }
- case 'cancel-listener':{y3StopAudio();const i=s.l3.current;if(Number.isInteger(i)&&!s.l3.worksheets[i]?.saved)s.l3.worksheets.splice(i,1);s.l3.current=null;s.l3.mode='choice';refresh();return true;}
+ case 'cancel-listener':{const i=s.l3.current;if(Number.isInteger(i)&&!s.l3.worksheets[i]?.saved)s.l3.worksheets.splice(i,1);s.l3.current=null;s.l3.mode='choice';refresh();return true;}
  case 'save-listener':{const w=s.l3.worksheets[s.l3.current];if(!y3ListenerReady(w)){flash('Choose a country and tap one answer in each group.');return true;}w.speaker=value(w.speaker)||`Speaker ${s.l3.current+1}`;w.saved=true;w.completedAt=w.completedAt||new Date().toISOString();s.l3.current=null;s.l3.mode='choice';refresh();flash('Listening sheet saved. Start a new blank sheet for the next speaker.');return true;}
  case 'edit-listener':{const i=Number(b.dataset.sheet);if(!s.l3.worksheets[i]?.saved)return true;s.l3.current=i;s.l3.mode='listener';refresh();return true;}
  case 'complete-l3':{state.completed.l3.intro=true;state.completed.l3.complete=true;save();go('l3-complete');return true;}

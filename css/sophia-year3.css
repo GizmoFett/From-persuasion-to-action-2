@@ -193,12 +193,6 @@ body[data-sophia="year3"] .l2-review-preview{white-space:pre-wrap!important;}
 }
 
 /* Inclusion-focused adjustments: the same classroom styling, without lower-level badges. */
-body[data-sophia="year3"] .y3-reading-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0;padding:4px 0;min-width:0;}
-body[data-sophia="year3"] .y3-reading-tools small{color:#456478;font-size:.88rem;}
-body[data-sophia="year3"] .y3-read-button{min-height:45px;min-width:0;max-width:100%;white-space:normal!important;text-align:center;font-size:1rem;padding:10px 14px;border:1.5px solid #86acbf;border-radius:9px;background:#f2f8fb;color:#214b66;overflow-wrap:anywhere;}
-body[data-sophia="year3"] .y3-read-button:hover{background:#e7f2fa;border-color:#517f9e;}
-body[data-sophia="year3"] .y3-read-button.y3-reading-now{background:#d5edfa;border:2px solid #3b759a;}
-body[data-sophia="year3"] .y3-read-button:focus-visible{outline:3px solid #317b9d;outline-offset:3px;}
 body[data-sophia="year3"] .y3-help-box{padding:12px 14px;margin-top:15px;border-radius:11px;border:1px solid #b6d5e2;background:#edf7fc;color:#25435a;}
 body[data-sophia="year3"] .y3-help-box .button{min-height:46px;font-size:1rem;}
 body[data-sophia="year3"] .y3-help-result{font-size:1rem;line-height:1.7;margin:12px 0 0;overflow-wrap:anywhere;}
