@@ -1065,14 +1065,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "What shared duty connects your delegation to the Council?",
    "What duty do we share?",
-   "As the representative of Harbourland, I address this Council with respect for the views of every delegation. We share a responsibility to protect peace, even when our nations disagree.",
+   "President, I speak for Harbourland with respect for every delegation here. Although our countries may disagree, we share a duty to protect international peace.",
    [
-    "As the representative of our nation, I …",
-    "Our delegation addresses this Council with …",
-    "On behalf of our nation, I …",
-    "We share a responsibility to …",
-    "All members of this Council have a duty to …",
-    "Despite our differences, we must …"
+    "As the representative of our nation, I address this Council with …",
+    "President, I speak on behalf of …",
+    "With respect for the other delegations, I represent …",
+    "Whatever our differences, we share a duty to …",
+    "As Council members, we all have a responsibility to …",
+    "We may disagree, but we must all work towards …"
    ],
    [
     "Introduce yourself respectfully as your country’s delegate.",
@@ -1087,14 +1087,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "What is your country’s position on the attacks?",
    "What does your country think about the attacks?",
-   "Our delegation opposes Iran’s attacks on its neighbours. We believe that no nation should violate another country’s independence or target civilians.",
+   "Our delegation condemns Iran’s attacks on its neighbours. We believe that all sides must follow the rules of war that protect civilians.",
    [
-    "Our nation condemns …",
-    "Our country believes that …",
-    "Our delegation’s position is that …",
-    "We consider these attacks unacceptable because …",
-    "We believe every nation must respect …",
-    "In our view, these actions conflict with …"
+    "Our delegation condemns …",
+    "Our nation’s position on these attacks is that …",
+    "While our country opposes …",
+    "We base this position on the principle that …",
+    "Under international law, every nation must …",
+    "We judge these actions by the rule that …"
    ],
    [
     "State your country’s view of the attacks, including any important qualification.",
@@ -1109,16 +1109,16 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "Whose experience or authority makes your claim trustworthy?",
    "Who can the Council trust on this issue?",
-   "Red Cross President Mirjana Spoljaric reminds us that following the rules of war is an obligation. Her humanitarian role makes her advice on protecting civilians worth listening to.",
+   "Red Cross President Mirjana Spoljaric has made clear that following the rules of war is not optional. As the head of a humanitarian organisation, she is a credible voice on protecting civilians.",
    [
     "Our country has taken responsibility for …",
-    "Our delegation’s real experience of …",
-    "Our country has committed to …",
-    "This makes our delegation a credible voice because …",
-    "The Red Cross President has stated that …",
-    "The UN Secretary-General has reminded us that …",
-    "The experience of [name or organisation] matters because …",
-    "This source deserves our trust because …"
+    "Our nation has shown its commitment to …",
+    "This experience makes our delegation a credible voice because …",
+    "The Council can trust our commitment because …",
+    "The Red Cross President has made clear that …",
+    "[Name and role of trusted source] has explained that …",
+    "Their role makes them a reliable voice on this issue because …",
+    "The authority of this source matters here because …"
    ],
    [
     "Give a real action, experience or commitment from your country, OR name a trusted source and their claim.",
@@ -1133,14 +1133,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "How would your chosen action put that trusted principle into practice?",
    "How would your action put the rule into practice?",
-   "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because talks could establish commitments to respect neighbouring countries’ borders and protect civilians.",
+   "We urge the Security Council to recommend peace negotiations. Our delegation supports talks because they could lead to clear commitments to spare civilians and essential services.",
    [
-    "Our delegation supports this action because …",
-    "Through this action, the Council could uphold …",
-    "This would put our principle into practice by …",
-    "This is a responsible step because …",
-    "The advice of [source] supports this approach because …",
-    "This would help the Council fulfil its duty by …"
+    "Our delegation supports this action because it could help parties meet their duty to …",
+    "This action could help uphold our principle by …",
+    "Through this step, the Council could encourage parties to …",
+    "We support this response as a way to encourage respect for …",
+    "This action could put the advice of [source] into practice by …",
+    "Such a response would demonstrate the Council’s commitment to …"
    ],
    [
     "Confirm a lawful action that fits your country.",
@@ -1157,14 +1157,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "How can you make the Council care about the people affected?",
    "How can you help the Council care?",
-   "Harbourland is deeply concerned for families living through Iran’s attacks on neighbouring countries. Imagine a parent wondering whether their child will return home safely.",
+   "Harbourland stands with families living in fear during Iran’s attacks on neighbouring countries. Imagine the worry of a parent who cannot promise their children a safe tomorrow.",
    [
-    "Our nation is deeply concerned for …",
-    "Our delegation stands with …",
-    "We are troubled by the suffering of …",
-    "Imagine the uncertainty of …",
-    "Picture what it would feel like to …",
-    "Think of a parent who …"
+    "Our nation stands with families who …",
+    "Our delegation is deeply concerned for …",
+    "We share the distress of people facing …",
+    "Imagine the fear of …",
+    "Picture the worry a parent might feel when …",
+    "Think how frightening it must be to …"
    ],
    [
     "Name the people your country is concerned about.",
@@ -1179,14 +1179,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "What real event shows what people are going through?",
    "What really happened to people?",
-   "The UN human rights chief reported damage to water systems, airports, ports and energy facilities in the Gulf and Jordan. Damage to water systems puts essential daily supplies at risk.",
+   "The UN human rights chief reported damage to water systems in the Gulf and Jordan. For affected families, even filling a glass with safe drinking water could become difficult.",
    [
-    "The UN human rights chief reported …",
+    "The UN human rights chief reported that …",
     "According to [source], …",
-    "One real example is …",
-    "This means people may struggle to …",
-    "As a result, families may find it harder to …",
-    "For the people affected, this means …"
+    "In a report by [source], …",
+    "For the people affected, this could mean …",
+    "Families may now find it harder to …",
+    "People who rely on these services may struggle to …"
    ],
    [
     "Describe one real event or situation and name its source.",
@@ -1201,14 +1201,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "What human value is at stake?",
    "What should every person be able to have?",
-   "Every person deserves access to the basic necessities of life. Our nation believes that protecting those needs should come before political differences.",
+   "Every child deserves a life of dignity, regardless of where they live. Our delegation believes their basic needs must matter more than political disagreements.",
    [
     "Every person deserves …",
-    "No family should have to …",
+    "No child should be denied …",
     "People have a right to …",
-    "Our nation believes this value must come before …",
-    "We cannot overlook this need because …",
-    "Our delegation believes the Council has a duty to …"
+    "Our nation believes this need must come before …",
+    "To our delegation, protecting this right matters because …",
+    "Our country believes that human dignity requires …"
    ],
    [
     "Name a human need or value threatened by the event.",
@@ -1223,14 +1223,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "How could your chosen action help those people?",
    "How could your action help people?",
-   "We urge the Security Council to call for the protection of civilians. Our delegation supports this step to help prevent further damage to the services families depend on.",
+   "We urge the Security Council to call for the protection of civilians. Our delegation supports this action because it could press the parties to spare the water systems families rely on.",
    [
-    "Our country supports this step because it could …",
-    "This action could help families by …",
-    "By taking this step, the Council could …",
-    "This would help protect people from …",
-    "We support this action to reduce …",
-    "This step could give affected people a chance to …"
+    "Our delegation supports this action because it could help protect …",
+    "Such a step could help families by …",
+    "By taking this step, the Council could reduce suffering by …",
+    "This action could protect people from further …",
+    "We support this response to give affected families a chance to …",
+    "Taking this step could make daily life safer by …"
    ],
    [
     "Confirm a lawful action that fits your country.",
@@ -1247,14 +1247,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "What problem does your country want to solve?",
    "What problem worries your country?",
-   "Harbourland opposes Iran’s attacks because the conflict threatens international energy supplies. Our concern is that continued disruption could make everyday goods more expensive.",
+   "Harbourland opposes Iran’s attacks on neighbouring countries. We are concerned that disruption to Gulf oil supplies could raise the cost of everyday goods worldwide.",
    [
-    "Our nation’s position is that …",
-    "Our delegation is concerned about …",
-    "Our country opposes …",
-    "The problem we need to address is …",
-    "The risk our country wants to reduce is …",
-    "If the conflict continues, the main concern is …"
+    "Our nation opposes …",
+    "Our country’s position on these attacks is that …",
+    "Our delegation believes these attacks …",
+    "The specific problem we want to address is …",
+    "Our chief concern is the risk of …",
+    "The disruption we need to reduce is …"
    ],
    [
     "State your country’s position on the attacks.",
@@ -1269,14 +1269,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "What evidence shows the size or seriousness of the problem?",
    "What fact or figure shows how serious it is?",
-   "The International Energy Agency reported that Gulf oil production had fallen by at least 10 million barrels per day by 12 March. The same report linked these cuts to shipping disruption and limited storage.",
+   "The International Energy Agency reported that Gulf oil production fell by at least 10 million barrels per day by 12 March. The report linked some of this reduction to shipping disruption and a lack of storage space.",
    [
     "The International Energy Agency reported that …",
+    "Figures published by [source] show that …",
     "According to [source], …",
-    "The figures from [source] show …",
-    "This figure refers to …",
-    "The scale of this change is …",
-    "This estimate suggests that …"
+    "These figures measure …",
+    "The report links this change to …",
+    "This projection depends on …"
    ],
    [
     "Give one relevant fact or figure, with its source.",
@@ -1291,14 +1291,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "How does this evidence explain the problem?",
    "How can this lead to the problem?",
-   "When less oil is available, fuel prices may rise. More expensive fuel can increase transport costs, which can push up the price of goods.",
+   "When less oil reaches the market, fuel prices may rise. Higher fuel costs can increase transport costs, which businesses may pass on to customers.",
    [
-    "When … happens, … can follow.",
-    "If … continues, then …",
-    "A likely consequence of this change is …",
-    "This can then lead to …",
-    "That effect matters because …",
-    "As a result, the problem can become worse when …"
+    "One likely effect of this change is …",
+    "If this trend continues, …",
+    "When supplies or services are disrupted, …",
+    "This in turn could lead to …",
+    "That effect could worsen the problem by …",
+    "As a result, the cost or availability of …"
    ],
    [
     "Explain one likely effect of the evidence you gave.",
@@ -1313,14 +1313,14 @@ const L3_APPEAL_SCAFFOLDS={
   [
    "How could your chosen action reduce the problem?",
    "How could your action solve the problem?",
-   "We urge the Security Council to call for a ceasefire. Our country supports this step because stopping further attacks could help limit disruption to energy supplies.",
+   "We urge the Security Council to call for a ceasefire. Our delegation supports this action because reducing further attacks could allow shipping and oil production to recover, easing pressure on prices.",
    [
-    "Our country supports this step because …",
-    "This could reduce the problem by …",
-    "If the Council takes this step, it could help …",
+    "Our delegation supports this action because it could reduce …",
+    "By addressing the cause of this problem, the Council could …",
+    "If this action succeeds, it could help …",
     "This is a logical response because …",
-    "This action could limit further …",
-    "By addressing the cause, this could …"
+    "This step could limit the risk of further …",
+    "Such a response could help reduce the impact on …"
    ],
    [
     "Confirm a lawful action that fits your country.",
@@ -1409,8 +1409,8 @@ const L3_COUNTRY_CREDIBILITY={
  "pakistan": "Your statement identifies Iran as Pakistan’s neighbour and calls for protection of all affected countries. Explain why that stated relationship or commitment is relevant.",
  "panama": "Your statement calls for smaller and larger countries to have their independence respected equally. Explain how that consistent principle supports trust."
 };
-const L3_LEGACY_MODELS=["As Harbourland’s delegate, I have a duty to speak honestly about this conflict. We will apply the same standards to our own country and to others.", "Our delegation opposes Iran’s attacks on its neighbours. We base our position on the duty of every country to respect international law.", "Red Cross President Mirjana Spoljaric has stressed that the rules of war must be followed. Her role in a humanitarian organisation gives her advice authority on protecting civilians.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because it gives all parties a chance to meet their responsibilities under international law.", "Harbourland is deeply concerned about people living through Iran’s attacks on its neighbours. Imagine the fear of a parent who cannot be sure their child is safe.", "The UN human rights chief described damage to services such as water systems and airports in the Gulf and Jordan. Imagine families trying to meet their basic needs when these services are disrupted.", "No family should have to suffer because of a war they did not choose. Our delegation believes that protecting innocent lives must come before political disagreements.", "We urge the Security Council to call for the protection of civilians. Our country supports this action because families deserve safety and the chance to rebuild their lives.", "Harbourland opposes Iran’s attacks because disruption to energy supplies can affect countries far from the conflict. The Council must consider how reduced production affects trade.", "The International Energy Agency reported that Gulf oil production had fallen by at least ten million barrels per day by 12 March. This indicates a major reduction in available supply.", "When less oil is available, fuel prices may rise. This can raise transport costs for households and businesses, which is why our delegation wants to limit further disruption.", "We urge the Security Council to call for a ceasefire. Our country supports this step because ending the fighting could reduce the risk of further damage to energy supplies.","As Harbourland’s delegate, I owe this Council an honest account of our position. We must follow the same rules we ask others to respect.", "Our delegation condemns Iran’s attacks on its neighbours. We base that judgement on respect for international law, not on which countries are our friends.", "Red Cross President Mirjana Spoljaric says that following the rules of war is an obligation. Her humanitarian role gives her advice authority on protecting people during war.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because a fair agreement must hold every party to those same rules.", "Harbourland is deeply concerned for families facing Iran’s attacks on neighbouring countries. Imagine fearing for your children’s safety every time you hear an alarm.", "The UN human rights chief reported damage to water systems, airports, ports and energy facilities in the Gulf and Jordan. Think of the families who depend on those services each day.", "No parent should have to fear for their children because of a war they did not choose. Our delegation believes their safety must be at the heart of our response.", "We urge the Security Council to call for the protection of civilians. Our country supports this action because families deserve to feel safe again.", "Harbourland opposes Iran’s attacks because disruption to energy supplies reaches far beyond the Gulf. Reduced production can affect countries that are not involved in the fighting.", "The International Energy Agency reported that Gulf oil production had been cut by at least 10 million barrels a day by 12 March. That means less oil is available to buyers.", "When supplies fall, prices may rise, making transport and goods more expensive. Continued fighting could increase these costs for households and businesses worldwide.", "We urge the Security Council to call for a ceasefire. Our country supports this action because stopping further attacks could limit disruption to energy supplies."];
-const L3_OWN_ETHOS_MODEL='Our delegation commits to judging all parties by the same rules, including our own partners. By accepting the same standards ourselves, we give the Council a reason to trust our judgement.';
+const L3_LEGACY_MODELS=["As Harbourland’s delegate, I have a duty to speak honestly about this conflict. We will apply the same standards to our own country and to others.", "Our delegation opposes Iran’s attacks on its neighbours. We base our position on the duty of every country to respect international law.", "Red Cross President Mirjana Spoljaric has stressed that the rules of war must be followed. Her role in a humanitarian organisation gives her advice authority on protecting civilians.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because it gives all parties a chance to meet their responsibilities under international law.", "Harbourland is deeply concerned about people living through Iran’s attacks on its neighbours. Imagine the fear of a parent who cannot be sure their child is safe.", "The UN human rights chief described damage to services such as water systems and airports in the Gulf and Jordan. Imagine families trying to meet their basic needs when these services are disrupted.", "No family should have to suffer because of a war they did not choose. Our delegation believes that protecting innocent lives must come before political disagreements.", "We urge the Security Council to call for the protection of civilians. Our country supports this action because families deserve safety and the chance to rebuild their lives.", "Harbourland opposes Iran’s attacks because disruption to energy supplies can affect countries far from the conflict. The Council must consider how reduced production affects trade.", "The International Energy Agency reported that Gulf oil production had fallen by at least ten million barrels per day by 12 March. This indicates a major reduction in available supply.", "When less oil is available, fuel prices may rise. This can raise transport costs for households and businesses, which is why our delegation wants to limit further disruption.", "We urge the Security Council to call for a ceasefire. Our country supports this step because ending the fighting could reduce the risk of further damage to energy supplies.", "As Harbourland’s delegate, I owe this Council an honest account of our position. We must follow the same rules we ask others to respect.", "Our delegation condemns Iran’s attacks on its neighbours. We base that judgement on respect for international law, not on which countries are our friends.", "Red Cross President Mirjana Spoljaric says that following the rules of war is an obligation. Her humanitarian role gives her advice authority on protecting people during war.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because a fair agreement must hold every party to those same rules.", "Harbourland is deeply concerned for families facing Iran’s attacks on neighbouring countries. Imagine fearing for your children’s safety every time you hear an alarm.", "Think of the families who depend on those services each day.", "No parent should have to fear for their children because of a war they did not choose. Our delegation believes their safety must be at the heart of our response.", "We urge the Security Council to call for the protection of civilians. Our country supports this action because families deserve to feel safe again.", "Harbourland opposes Iran’s attacks because disruption to energy supplies reaches far beyond the Gulf. Reduced production can affect countries that are not involved in the fighting.", "The International Energy Agency reported that Gulf oil production had been cut by at least 10 million barrels a day by 12 March. That means less oil is available to buyers.", "When supplies fall, prices may rise, making transport and goods more expensive. Continued fighting could increase these costs for households and businesses worldwide.", "We urge the Security Council to call for a ceasefire. Our country supports this action because stopping further attacks could limit disruption to energy supplies.", "As the representative of Harbourland, I address this Council with respect for the views of every delegation. We share a responsibility to protect peace, even when our nations disagree.", "Our delegation opposes Iran’s attacks on its neighbours. We believe that no nation should violate another country’s independence or target civilians.", "Red Cross President Mirjana Spoljaric reminds us that following the rules of war is an obligation. Her humanitarian role makes her advice on protecting civilians worth listening to.", "We urge the Security Council to recommend peace negotiations. Our delegation supports this step because talks could establish commitments to respect neighbouring countries’ borders and protect civilians.", "Harbourland is deeply concerned for families living through Iran’s attacks on neighbouring countries. Imagine a parent wondering whether their child will return home safely.", "Damage to water systems puts essential daily supplies at risk.", "Every person deserves access to the basic necessities of life. Our nation believes that protecting those needs should come before political differences.", "We urge the Security Council to call for the protection of civilians. Our delegation supports this step to help prevent further damage to the services families depend on.", "Harbourland opposes Iran’s attacks because the conflict threatens international energy supplies. Our concern is that continued disruption could make everyday goods more expensive.", "The International Energy Agency reported that Gulf oil production had fallen by at least 10 million barrels per day by 12 March. The same report linked these cuts to shipping disruption and limited storage.", "When less oil is available, fuel prices may rise. More expensive fuel can increase transport costs, which can push up the price of goods.", "We urge the Security Council to call for a ceasefire. Our country supports this step because stopping further attacks could help limit disruption to energy supplies.", "Our delegation commits to judging all parties by the same rules, including our own partners. By accepting the same standards ourselves, we give the Council a reason to trust our judgement."];
+const L3_OWN_ETHOS_MODEL='Our delegation commits to challenging violations of these rules even when our allies are responsible. That willingness to hold our own partners accountable gives the Council a reason to trust our judgement.';
 function l3SpeechDraft(){const d=l3Data(),id=l3CountryId();d.speechDrafts=d.speechDrafts||{};const sp=d.speechDrafts[id]||(d.speechDrafts[id]={text:'',appeal:'',slide:1});let changed=false;if(!sp.parts){if(clean(sp.text))sp.previousFreeform=sp.text;sp.parts={ethos:['','','',''],pathos:['','','',''],logos:['','','','']};changed=true}for(const k of Object.keys(M.appeals)){const old=Array.isArray(sp.parts[k])?sp.parts[k]:[];if(old.length!==4||old.some(x=>typeof x!=='string')){sp.parts[k]=Array.from({length:4},(_,i)=>typeof old[i]==='string'?old[i]:'');changed=true}}if(!M.appeals[sp.appeal])sp.appeal='';if(!sp.actionByAppeal||typeof sp.actionByAppeal!=='object'){sp.actionByAppeal={};changed=true}if(l3SeedAction(sp,sp.appeal)){sp.text=l3CombinedSpeech(sp);changed=true}if(!sp.reviewByAppeal||typeof sp.reviewByAppeal!=='object'){sp.reviewByAppeal={};changed=true}if(!['answers','slides','country'].includes(sp.evidenceTab)){sp.evidenceTab='answers';changed=true}if(!['text','image'].includes(sp.evidenceMode)){sp.evidenceMode='text';changed=true}if(!L3.evidenceSlides.some(x=>x.id===Number(sp.slide))){sp.slide=L3.evidenceSlides.find(x=>x.appeal===sp.appeal)?.id||1;changed=true}if(!sp.stepByAppeal||typeof sp.stepByAppeal!=='object'||Array.isArray(sp.stepByAppeal)){sp.stepByAppeal={};changed=true}if(sp.appeal&&!Number.isInteger(sp.stepByAppeal[sp.appeal])){const next=[0,1,2,3].find(i=>!l3StepReady(sp,i));sp.stepByAppeal[sp.appeal]=next??3;changed=true}if(changed)saveNow();return sp}
 function l3SelectedAction(sp){return L3_UNSC_ACTIONS[sp?.actionByAppeal?.[sp.appeal]]||null}
 function l3ActionSentence(sp){const action=l3SelectedAction(sp);return action?`We urge the Security Council to ${action.clause}.`:''}
