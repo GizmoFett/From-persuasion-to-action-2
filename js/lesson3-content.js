@@ -202,8 +202,8 @@ window.FPTALesson3Content={
       "Which Council action fits your country?"
     ],
     [
-      "Which complete sentence from the speech supports your country’s position?",
-      "Choose one complete sentence that supports your country."
+      "Which words from the speech support your country’s position?",
+      "Find words in the speech that support your country."
     ],
     [
       "Which persuasive appeal could support this position, and why?",
