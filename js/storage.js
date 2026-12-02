@@ -35,7 +35,7 @@ function defaultState(profile){return {
   completed:{
     l1:{intro:false,video:false,reading:false,compare:false,perspective:false,defence:false,complete:false},
     l2:{intro:false,issue:false,country:false,analysis:false,speech1:false,complete:false},
-    l3:{intro:false,triad:false,un:false,country:false,present:false,complete:false}
+    l3:{intro:false,triad:false,un:false,country:false,speech:false,present:false,complete:false}
   },
   l1:{
     videoAnswers:{},videoFirstAttempt:{},videoChecks:{},videoCorrections:{},videoCorrectionChecks:{},videoIndex:0,videoRedoIndex:0,videoScore:0,videoWrongIds:[],videoSubmitted:false,videoPhase:'answer',videoChecked:false,readingVisited:{},
