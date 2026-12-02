@@ -1,0 +1,327 @@
+/* Additional Year 10 speech coaching UI; Sophia uses her unchanged activity layout. */
+.speech-pacing {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px;margin:12px 0 20px;border:1px solid #c9dadf;border-radius:18px;background:#f4f9fa;color:#193b43}
+.speech-pacing-intro {grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.speech-pacing-intro p,.speech-pacing p {margin:3px 0 0;font-size:.88rem;line-height:1.45}
+.speech-pacing-cell {min-width:0;border:1px solid #d2e1e5;border-radius:14px;padding:12px;background:#fff}
+.speech-pacing-cell.current {border:2px solid #236f80;background:#f7fdfe}
+.speech-pacing-cell .speech-pacing-label {display:block;font-weight:750;line-height:1.25}
+.speech-pacing-clock {font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;display:block;margin:6px 0}
+.speech-pacing-cell small{display:block;line-height:1.5;color:#38545a}
+.speech-pacing-track {height:7px;border-radius:30px;overflow:hidden;background:#e4ecee;margin-top:9px}
+.speech-pacing-track span {display:block;height:100%;background:#39889a;transition:width .25s linear}
+.speech-pacing-note {grid-column:1/-1;border-top:1px solid #d2e1e5;padding-top:9px;font-weight:600;font-size:.92rem}
+.speech-review-journey {margin:14px 0 22px}
+.speech-review-instructions{padding:14px;background:#f3f8fa;border:1px solid #d1e3e8;border-radius:12px;line-height:1.6}
+.speech-proof-layout {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;align-items:start}
+.speech-proof-draft,.speech-proof-step{min-width:0;border:1px solid #d3e0e4;border-radius:16px;background:#fff;padding:18px}
+.speech-proof-draft h2,.speech-proof-step h2{font-size:1.18rem;margin:0 0 7px;line-height:1.35}
+.speech-proof-sentences{display:grid;gap:8px;max-height:56vh;overflow-y:auto;margin:12px 0;padding:4px}
+.speech-proof-sentence{display:block;text-align:left;width:100%;border-radius:12px;border:1px solid #cad9df;background:#fff;padding:11px 13px;color:#203d45;line-height:1.6;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer}
+.speech-proof-sentence[aria-pressed="true"]{border:2px solid #1c7081;background:#eefbff;box-shadow:0 0 0 2px #b8e3ec}
+.speech-proof-sentence:focus-visible,.speech-proof-reason:focus-visible{outline:3px solid #296fce;outline-offset:3px}
+.speech-proof-sentence .speech-proof-part{display:block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#53717a;margin-bottom:4px}
+.speech-proof-choices {display:grid;gap:10px;margin:13px 0}
+.speech-proof-choices .button,.speech-proof-actions .button{white-space:normal;min-height:46px;line-height:1.4;text-align:center}
+.speech-proof-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.speech-proof-edit {display:grid;gap:10px;margin:14px 0}
+.speech-proof-edit label{font-weight:700;display:grid;gap:7px;line-height:1.4}
+.speech-proof-edit textarea{display:block;min-height:135px;width:100%;padding:12px;border:1px solid #aebfc5;border-radius:10px;font:inherit;line-height:1.6;resize:vertical;color:#172e36;background:#fff}
+.speech-proof-reason{display:block;width:100%;background:#fff;border:1px solid #c7d7dc;border-radius:10px;padding:10px 12px;text-align:left;color:#22383d;font:inherit;line-height:1.45;cursor:pointer}
+.speech-proof-reason[aria-pressed="true"]{background:#eef8fb;border:2px solid #27778a}
+.speech-before-after{margin-top:20px;border:1px solid #cadde2;border-radius:14px;padding:18px;background:#fafcfc}
+.speech-before-after-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.speech-before-after-grid > div {min-width:0;border:1px solid #dce6e8;border-radius:12px;padding:13px;background:#fff}
+.speech-before-after p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.speech-review-added{background:#d9f3e5;border-radius:2px;padding:0 2px}
+.speech-proof-source{margin-top:14px}
+.speech-proof-source summary{cursor:pointer;font-weight:750}
+@media(max-width:800px){.speech-proof-layout{grid-template-columns:minmax(0,1fr)}.speech-proof-sentences{max-height:none}.speech-pacing{grid-template-columns:1fr}.speech-pacing-intro,.speech-pacing-note{grid-column:1}.speech-before-after-grid{grid-template-columns:1fr}}
+
+/* 2026-11-19: Clearly stated speech question and one-step-at-a-time review.
+   Scoped to standard Year 10 speech stages; Sophia keeps her own layout. */
+.speech-assignment {
+  margin: 12px 0 18px;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 2px solid #78aeb8;
+  border-left: 6px solid #256d81;
+  border-radius: 16px;
+  background: #f0f8fa;
+  color: #173943;
+  min-width: 0;
+}
+.speech-assignment-eyebrow {
+  margin: 0 0 9px;
+  color: #255c6b;
+  font-size: .76rem;
+  letter-spacing: .065em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.speech-assignment h2 {
+  margin: 0 0 11px;
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  line-height: 1.34;
+  color: #123c4a;
+  overflow-wrap: anywhere;
+}
+.speech-assignment-context {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.speech-review-wrapper {margin: 0 0 15px;min-width:0}
+.speech-review-question {
+  border: 2px solid #7cb0bc;
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 24px);
+  background: #eff8fb;
+  color: #183f4d;
+  margin-bottom: 17px;
+}
+.speech-review-question-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 15px;
+  margin-bottom: 12px;
+}
+.speech-review-counter {
+  display: inline-block;
+  font-weight: 850;
+  font-size: .77rem;
+  letter-spacing: .055em;
+  color: #255f70;
+}
+.speech-review-count {
+  font-size: .83rem;
+  font-weight: 700;
+  color: #365d68;
+}
+.speech-review-question h2 {
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.35;
+  margin: 0 0 11px;
+  color: #173d4a;
+}
+.speech-review-question .speech-review-question-text {
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  font-weight: 650;
+  line-height: 1.55;
+  margin: 0 0 15px;
+  color: #153f50;
+}
+.speech-review-question-progress {
+  background: #cfe2e8;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.speech-review-question-progress span {
+  display: block;
+  height: 100%;
+  background: #287c8b;
+  border-radius: inherit;
+  transition: width .2s;
+}
+.speech-review-work-layout {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  gap: 18px;
+  align-items: start;
+}
+.speech-review-work-layout > .speech-proof-draft,
+.speech-review-work-layout > .speech-proof-step {
+  padding: clamp(16px, 2vw, 23px);
+  border: 1px solid #c9dce2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(25, 69, 79, .045);
+  min-width: 0;
+}
+.speech-review-action-panel {background: #fafdfe !important}
+.speech-review-panel-head {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #dfebef;
+}
+.speech-review-panel-label {
+  display: block;
+  font-weight: 850;
+  color: #357083;
+  font-size: .76rem;
+  letter-spacing: .065em;
+  margin-bottom: 7px;
+}
+.speech-review-panel-head h3 {
+  font-size: 1.14rem;
+  font-weight: 800;
+  color: #173942;
+  line-height: 1.4;
+  margin: 0 0 5px;
+}
+.speech-review-panel-head p {
+  margin: 0;
+  color: #385b65;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.speech-review-work-layout .speech-proof-sentences {
+  margin: 0;
+  padding: 3px 5px 3px 2px;
+  gap: 9px;
+  max-height: min(57vh, 650px);
+}
+.speech-review-work-layout .speech-proof-sentence {
+  min-height: 50px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #d1dfe4;
+}
+.speech-review-work-layout .speech-proof-sentence[aria-pressed="true"] {
+  background: #e8f6fb;
+  border: 2px solid #206a81;
+}
+.speech-review-selected-quote {
+  margin: 0 0 14px;
+  border-left: 4px solid #438ca0;
+  border-radius: 8px;
+  background: #edf7f9;
+  padding: 12px 14px;
+  line-height: 1.65;
+  font-size: .97rem;
+  color: #1b4250;
+  overflow-wrap: anywhere;
+}
+.speech-review-selected-quote span {
+  display:block;
+  font-size:.75rem;
+  text-transform:uppercase;
+  font-weight:800;
+  letter-spacing:.04em;
+  margin-bottom:7px;
+  color: #356575;
+}
+.speech-review-criterion {
+  border: 1px solid #d5e5e9;
+  background: #f4f9fa;
+  padding: 13px 15px;
+  border-radius: 12px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  color: #25434b;
+}
+.speech-review-criterion strong{display:block;margin-bottom:5px}
+.speech-review-criterion p{margin:0}
+.speech-review-controls .speech-proof-choices {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin: 0;
+}
+.speech-review-controls button {
+  min-height: 46px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.speech-review-missing {margin-top: 5px; width: 100%}
+.speech-review-improve-tip {
+  border-left: 4px solid #3f8396;
+  background: #f1f8fa;
+  padding: 11px 13px;
+  border-radius: 10px;
+  margin-bottom: 13px;
+  color: #21454f;
+  line-height: 1.6;
+}
+.speech-review-improve-tip p{margin:4px 0 0}
+.speech-review-controls .speech-proof-edit {margin: 12px 0; gap: 12px}
+.speech-review-controls .speech-proof-edit select {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b4cbd1;
+  border-radius: 10px;
+  font: inherit;
+}
+.speech-review-edit-status {
+  margin: 0;
+  font-weight: 650;
+  color: #3f6170;
+  font-size: .87rem;
+}
+.speech-review-extra-help,
+.speech-review-comparison {
+  border: 1px solid #d6e5ea;
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+.speech-review-extra-help {padding: 11px 13px; margin: 12px 0}
+.speech-review-extra-help summary,
+.speech-review-comparison summary {
+  cursor: pointer;
+  color: #285d70;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.speech-review-extra-help p{line-height:1.55;margin:9px 0 0}
+.speech-review-save{width:100%; margin-top: 4px}
+.speech-review-saved {
+  border-left: 4px solid #3f8668;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #eff8f1;
+  color: #255a40;
+  margin-bottom: 12px;
+}
+.speech-review-saved p{margin:5px 0 0;line-height:1.5}
+.speech-review-bottom {
+  border: 1px solid #d6e6ea;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 10px 16px 15px;
+  background: #f7fbfc;
+  margin: -2px 0 15px;
+}
+.speech-review-bottom .speech-proof-actions {margin: 0; display:flex}
+.speech-review-needs-change {
+  border-left: 4px solid #b37e29;
+  background: #fff7e8;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+  line-height:1.55;
+}
+.speech-review-needs-change p{margin: 6px 0 10px}
+.speech-review-comparison {padding: 15px 18px; margin: 17px 0 20px}
+.speech-review-comparison > summary {font-size: 1rem;list-style-position: inside}
+.speech-review-comparison > p {color:#475c64;margin:10px 0}
+.speech-review-comparison .speech-before-after-grid {margin-top: 13px}
+@media (max-width: 900px) {
+ .speech-review-work-layout {grid-template-columns:minmax(0,1fr)}
+ .speech-review-work-layout .speech-proof-sentences{max-height: min(43vh,480px)}
+ .speech-review-work-layout .speech-proof-step{margin-top: 0}
+}
+@media (max-width: 600px) {
+ .speech-assignment {padding: 15px 14px}
+ .speech-review-question {padding: 16px 15px}
+ .speech-review-work-layout .speech-proof-sentences{max-height: min(37vh,380px)}
+ .speech-review-work-layout .speech-proof-step,
+ .speech-review-work-layout .speech-proof-draft {padding: 14px}
+ .speech-review-bottom .speech-proof-actions {gap: 8px; flex-wrap: wrap}
+ .speech-review-bottom .speech-proof-actions button {flex:1 1 165px}
+}
+/* On a narrow screen, keep both pacing clocks visible without pushing the
+   actual speech question entirely below the first viewport. */
+@media (max-width: 600px) {
+  .speech-pacing {grid-template-columns: repeat(2, minmax(0, 1fr));gap: 8px;padding: 10px;margin: 7px 0 12px}
+  .speech-pacing-intro {grid-column: 1 / -1;gap: 4px;margin: 0}
+  .speech-pacing-intro strong {font-size: .85rem;line-height: 1.35}
+  .speech-pacing-intro p,.speech-pacing-note {display: none}
+  .speech-pacing-cell {padding: 9px;border-radius: 10px}
+  .speech-pacing-cell .speech-pacing-label {font-size: .79rem;line-height: 1.3}
+  .speech-pacing-clock {font-size: 1.23rem;line-height:1.15;margin: 7px 0}
+  .speech-pacing-cell small {font-size: .73rem;line-height: 1.3}
+  .speech-pacing-track {margin-top: 7px}
+}

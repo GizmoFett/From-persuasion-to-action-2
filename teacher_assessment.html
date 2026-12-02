@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Speech Assessment</title><style>body{font-family:Arial,Verdana,sans-serif;background:#f4f7fb;color:#172236;margin:0;line-height:1.45}main{max-width:1050px;margin:auto;padding:24px 18px 60px}.hero,.panel{background:white;border:1px solid #ccd6e2;border-radius:18px;padding:20px;margin-bottom:18px}.hero{background:#183a63;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:700}input,textarea{width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:2px solid #c7d1de;border-radius:10px;font:inherit}.criterion{border:1px solid #ccd6e2;border-radius:14px;margin:14px 0;overflow:hidden}.criterion h3{margin:0;padding:13px;background:#eef3f8}.levels{display:grid;grid-template-columns:repeat(4,1fr)}.level{padding:12px;border-right:1px solid #dde3eb;cursor:pointer}.level:last-child{border:0}.level:has(input:checked){background:#eaf6ef;box-shadow:inset 0 0 0 3px #488d68}.level input{width:auto}.score{font-size:2rem;font-weight:900}.actions{display:flex;gap:10px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:#183a63;color:white}.secondary{background:#e5edf5;color:#183a63}.note{background:#fff7df;border-left:5px solid #d99822;padding:12px;border-radius:10px}@media(max-width:760px){.grid,.levels{grid-template-columns:1fr}.level{border-right:0;border-bottom:1px solid #dde3eb}}@media print{body{background:white}.actions{display:none}.panel,.hero{break-inside:avoid}}</style><link rel="stylesheet" href="css/wtl-standalone.css">
+  <link rel="stylesheet" href="css/wtl-second-pass.css"></head><body><main><section class="hero"><p>TEACHER ASSESSMENT · LESSON 3</p><h1>Final Country Speech</h1><p>Mark the presentation. Students use a follow-along worksheet to record the speaker, country, main appeal, an example and a short explanation.</p></section><section class="panel"><div class="grid"><label>Student<input id="student"></label><label>Country<input id="country"></label></div><p class="note"><strong>Fair marking:</strong> assess oral delivery only. Do not penalise reading from a prepared speech, accent, disability, spelling or a different accessible way of engaging the audience.</p></section><section class="panel"><div class="score" id="score">0 / 20</div><div id="rubric"></div></section><section class="panel"><div class="grid"><label>Strength<textarea id="strength" rows="4"></textarea></label><label>Next step<textarea id="next" rows="4"></textarea></label></div><div class="actions"><button class="primary" id="download">⇩ Download mark</button><button class="secondary" onclick="window.print()">⎙ Print / Save as PDF</button><button class="secondary" id="clear">↺ Clear</button></div></section></main><script>
+/* Standalone teacher-only assessment. No student data is sent anywhere. */
+(() => {
+  'use strict';
+
+  // Rubric text and the original 4-to-1 mark descriptions are unchanged.
+  const MATRIX = [
+  [
+    "Voice and clarity",
+    "Clear and audible throughout; words are easy to understand.",
+    "Mostly clear and audible, with minor lapses.",
+    "Sometimes unclear or too quiet; some ideas are hard to hear.",
+    "Often hard to hear or understand."
+  ],
+  [
+    "Pace and fluency",
+    "Controlled pace and purposeful pauses make ideas easy to follow.",
+    "Generally suitable pace; occasional rushes or hesitations.",
+    "Uneven pace or frequent hesitations interrupt understanding.",
+    "Pace or pauses frequently prevent the audience following ideas."
+  ],
+  [
+    "Audience engagement",
+    "Purposeful eye contact, gestures, expression or another accessible engagement method connects with listeners.",
+    "Uses an appropriate engagement method regularly.",
+    "Some attempts to connect with listeners, but inconsistent.",
+    "Little evidence of engagement through an accessible method."
+  ],
+  [
+    "Persuasive delivery",
+    "Tone and emphasis deliberately strengthen the message.",
+    "Tone and emphasis usually support the message.",
+    "Some effective tone or emphasis, but inconsistent.",
+    "Tone and emphasis rarely support the message."
+  ],
+  [
+    "Professionalism",
+    "Consistently stays in role and addresses delegates appropriately and respectfully.",
+    "Usually stays in role and addresses delegates respectfully.",
+    "Sometimes loses role or appropriate diplomatic tone.",
+    "Rarely stays in role or uses appropriate diplomatic language."
+  ]
+];
+
+  // Explicit references avoid the fragile browser behaviour of exposing
+  // elements with IDs as global JavaScript variables (e.g. window.clear).
+  const rubric = document.getElementById('rubric');
+  const scoreDisplay = document.getElementById('score');
+  const studentInput = document.getElementById('student');
+  const countryInput = document.getElementById('country');
+  const strengthInput = document.getElementById('strength');
+  const nextInput = document.getElementById('next');
+  const downloadButton = document.getElementById('download');
+  const clearButton = document.getElementById('clear');
+
+  rubric.innerHTML = MATRIX.map((criterion, index) => `
+    <article class="criterion">
+      <h3>${index + 1}. ${criterion[0]}</h3>
+      <div class="levels">
+        ${[4, 3, 2, 1].map(mark => `
+          <label class="level">
+            <input type="radio" name="c${index}" value="${mark}">
+            <strong>${mark}</strong><br>${criterion[5 - mark]}
+          </label>`).join('')}
+      </div>
+    </article>`).join('');
+
+  function readAssessment() {
+    const scores = MATRIX.map((_, index) =>
+      Number(document.querySelector(`input[name="c${index}"]:checked`)?.value || 0));
+    return {
+      student: studentInput.value.trim(),
+      country: countryInput.value.trim(),
+      scores,
+      strength: strengthInput.value.trim(),
+      next: nextInput.value.trim()
+    };
+  }
+
+  function updateScore() {
+    const total = readAssessment().scores.reduce((sum, mark) => sum + mark, 0);
+    scoreDisplay.textContent = `${total} / 20`;
+  }
+
+  function downloadAssessment() {
+    const assessment = readAssessment();
+    if (!assessment.student || !assessment.scores.every(Boolean)) {
+      alert('Add the student name and choose a score for all five criteria.');
+      return;
+    }
+
+    const total = assessment.scores.reduce((sum, mark) => sum + mark, 0);
+    const lines = [
+      'Teacher Final Speech Assessment',
+      `Student: ${assessment.student}`,
+      `Country: ${assessment.country || 'Not entered'}`,
+      `Total: ${total} / 20`,
+      '',
+      ...MATRIX.map((criterion, i) => `${criterion[0]}: ${assessment.scores[i]} / 4`),
+      '',
+      `Strength: ${assessment.strength || 'Not entered'}`,
+      `Next step: ${assessment.next || 'Not entered'}`
+    ];
+    const blob = new Blob([lines.join('\n')], {type: 'text/plain'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `Teacher_Speech_Mark_${assessment.student.replace(/[^a-z0-9]+/gi, '_')}.txt`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  function clearAssessment() {
+    if (!confirm('Clear this marking sheet?')) return;
+    document.querySelectorAll('input').forEach(field => {
+      if (field.type === 'radio') field.checked = false;
+      else field.value = '';
+    });
+    document.querySelectorAll('textarea').forEach(field => { field.value = ''; });
+    updateScore();
+  }
+
+  document.addEventListener('change', updateScore);
+  downloadButton.addEventListener('click', downloadAssessment);
+  clearButton.addEventListener('click', clearAssessment);
+})();
+</script></body></html>

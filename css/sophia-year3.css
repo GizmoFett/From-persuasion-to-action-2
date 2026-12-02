@@ -1,0 +1,253 @@
+/* Sophia's Year 3 pathway uses the existing Year 10 component classes and layout.
+   Only these small adaptations are necessary for shorter Year 3 readings. */
+body[data-sophia="year3"] .y3-reading-body{min-width:0;display:grid;gap:16px;align-content:start}
+body[data-sophia="year3"] .y3-reading-body .task-card{min-width:0}
+body[data-sophia="year3"] .y3-role-field{display:flex;flex-direction:column;gap:9px;min-width:210px}
+body[data-sophia="year3"] .y3-role-field select{width:100%;min-height:45px;padding:9px}
+body[data-sophia="year3"] .y3-question-hint{margin:8px 0 16px}
+body[data-sophia="year3"] .y3-all-readings{margin:12px 0;padding:12px;background:#f5fafc;border:1px solid #d1e2e7;border-radius:8px}
+body[data-sophia="year3"] .y3-all-readings summary{cursor:pointer;font-weight:700}
+body[data-sophia="year3"] .y3-all-readings p{font-size:.92rem}
+body[data-sophia="year3"] .sophia-speech-preview{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+body[data-sophia="year3"] .source-reference .reference-reading .source-text{font-size:1.03rem}
+body[data-sophia="year3"] .sophia-classroom{margin:14px 0;padding:16px 18px;background:#e9f5fd;border-left:4px solid #3589b5;border-radius:9px;color:#21465b}
+body[data-sophia="year3"] .sophia-classroom strong{display:block;font-size:1rem;margin-bottom:4px}
+body[data-sophia="year3"] .sophia-classroom p{margin:4px 0;font-size:1rem}
+body[data-sophia="year3"] .journey-message .sophia-classroom{font-size:.88rem;padding:9px}
+body[data-sophia="year3"] .activity4-workspace .y3-country-reference{position:relative;top:auto;max-height:none}
+body[data-sophia="year3"] .l3-listener-dialog .l3-plan-rebuild label{display:grid;gap:6px;margin-top:12px}
+body[data-sophia="year3"] .l3-listener-dialog .l3-plan-rebuild input{width:100%}
+body[data-sophia="year3"] .l3-listener-dialog .l3-dialog-head button{min-width:42px;font-size:1.2rem}
+@media(max-width:780px){body[data-sophia="year3"] .y3-reading-body{gap:12px}body[data-sophia="year3"] .activity4-workspace{grid-template-columns:1fr}}
+/* 2026 Sophia Year 3: use the original activity panels, colours and speech workspace,
+   with keyboard/touch friendly moveable cards inside those same components. */
+body[data-sophia="year3"] .y3-pace{margin:16px 0 20px;padding:16px 22px}
+body[data-sophia="year3"] .y3-pace h2{margin:6px 0;font-size:1.18rem}
+body[data-sophia="year3"] .y3-pace p{margin:5px 0 12px}
+body[data-sophia="year3"] .y3-pace .framework-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+body[data-sophia="year3"] .y3-pace .framework-strip span{display:grid;gap:3px;min-width:105px}
+body[data-sophia="year3"] .y3-pace .framework-strip small{font-size:.88rem;font-weight:500}
+body[data-sophia="year3"] .y3-speech-main{min-width:0;display:grid;gap:16px;align-content:start}
+body[data-sophia="year3"] .y3-card-builder{min-width:0;display:grid;gap:13px;align-content:start}
+body[data-sophia="year3"] .y3-build-instruction{border-left:4px solid #3b799e;padding:10px 14px;background:#eff6fa;border-radius:6px}
+body[data-sophia="year3"] .y3-build-instruction strong{font-size:1.06rem}
+body[data-sophia="year3"] .y3-build-instruction p{margin:4px 0 0;font-size:.95rem}
+body[data-sophia="year3"] .y3-card-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+body[data-sophia="year3"] .y3-move-card{min-width:0;min-height:100px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;white-space:normal;cursor:grab;padding:13px 14px;line-height:1.35}
+body[data-sophia="year3"] .y3-move-card:active{cursor:grabbing}
+body[data-sophia="year3"] .y3-move-card > span:not(.y3-card-letter){font-size:1rem;text-align:left;overflow-wrap:anywhere}
+body[data-sophia="year3"] .y3-move-card small{color:inherit;opacity:.78;margin-top:auto;font-size:.78rem}
+body[data-sophia="year3"] .y3-move-card.y3-used{border-style:dashed}
+body[data-sophia="year3"] .y3-move-card.selected{outline:3px solid #2878a9;outline-offset:2px}
+body[data-sophia="year3"] .y3-card-letter{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#d7eaf4;color:#234e68;font-weight:800;width:26px;height:26px;flex:none}
+body[data-sophia="year3"] .y3-speech-order{display:grid;gap:12px}
+body[data-sophia="year3"] .y3-drop-slot{margin:0;min-width:0;padding:12px 14px}
+body[data-sophia="year3"] .y3-slot-target{display:block;width:100%;min-height:64px;text-align:left;cursor:pointer;white-space:normal;line-height:1.5;padding:13px 15px;border:2px dashed #91b5c8;border-radius:9px;background:#f4f8fa;color:#304f63;font:inherit;margin:9px 0 4px;overflow-wrap:anywhere}
+body[data-sophia="year3"] .y3-slot-target.y3-filled{background:#fff;border-style:solid;border-color:#88afbf}
+body[data-sophia="year3"] .y3-slot-target:hover,body[data-sophia="year3"] .y3-slot-target:focus-visible{outline:3px solid #2878a9;outline-offset:1px}
+body[data-sophia="year3"] .y3-invalid .y3-slot-target{border-color:#c47758;background:#fff5ee}
+body[data-sophia="year3"] .y3-valid .y3-slot-target{border-color:#69a68c;background:#effbf3}
+body[data-sophia="year3"] .y3-order-hint{color:#97542d;font-weight:600;font-size:.93rem;margin:7px 0}
+body[data-sophia="year3"] .y3-success{color:#216b52;font-weight:700}
+body[data-sophia="year3"] .y3-build-progress{height:9px;border-radius:8px;background:#e1e9ee;overflow:hidden}
+body[data-sophia="year3"] .y3-build-progress span{display:block;background:#3c91a8;height:100%;transition:width .2s ease}
+body[data-sophia="year3"] .y3-build-check{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body[data-sophia="year3"] .y3-practise,body[data-sophia="year3"] .y3-practice-panel{margin-top:18px}
+body[data-sophia="year3"] .y3-sort-work{display:grid;gap:15px;min-width:0}
+body[data-sophia="year3"] .y3-sort-bins{display:grid;gap:10px}
+body[data-sophia="year3"] .y3-sort-bin{width:100%;display:block;text-align:left;border:2px solid #b5d0dd;border-radius:10px;background:#f7fafc;padding:14px 16px;cursor:pointer;color:#264a61;min-height:90px}
+body[data-sophia="year3"] .y3-sort-bin:hover,body[data-sophia="year3"] .y3-sort-bin:focus-visible{outline:2px solid #2878a9;outline-offset:2px}
+body[data-sophia="year3"] .y3-sort-bin>strong,body[data-sophia="year3"] .y3-sort-bin>span{display:block}
+body[data-sophia="year3"] .y3-sort-bin>span{font-size:.88rem;margin:3px 0}
+body[data-sophia="year3"] .y3-bin-items{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;color:#697f8a;font-size:.92rem}
+body[data-sophia="year3"] .y3-bin-piece{background:#e8f1f6;border:1px solid #bed5e2;border-radius:8px;padding:7px 10px;color:#284c60}
+body[data-sophia="year3"] .y3-bin-wrong{background:#fff0e9;border-color:#d7a083}
+body[data-sophia="year3"] .y3-reason-choice{width:100%;cursor:pointer;text-align:left;display:flex;align-items:center}
+body[data-sophia="year3"] .y3-reason-choice span{display:flex;align-items:center;gap:12px}
+body[data-sophia="year3"] .y3-reason-choice.selected{outline:2px solid #2878a9;outline-offset:1px}
+body[data-sophia="year3"] .y3-practice-panel p{max-width:65ch}
+@media(max-width:780px){body[data-sophia="year3"] .y3-card-bank{grid-template-columns:1fr}body[data-sophia="year3"] .y3-build-instruction{padding:10px}body[data-sophia="year3"] .y3-pace .framework-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body[data-sophia="year3"] .y3-pace .framework-strip>b{display:none}}
+@media(prefers-reduced-motion:reduce){body[data-sophia="year3"] .y3-build-progress span{transition:none}}
+/* THINK-FIRST: reuse the existing choice panels while delaying answer checks.
+   All selectors are scoped to Sophia so the Year 10 appearance is unchanged. */
+body[data-sophia="year3"] .y3-check-answer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 10px}
+body[data-sophia="year3"] .y3-check-answer .button{min-height:44px}
+body[data-sophia="year3"] .y3-check-answer .microcopy{font-size:.88rem;max-width:30ch}
+body[data-sophia="year3"] .y3-thinking-clue{margin-top:15px;padding:11px 14px;border:1px solid #c7dce8;border-radius:8px;background:#f5f9fb}
+body[data-sophia="year3"] .y3-thinking-clue summary{cursor:pointer;color:#255e7c;font-weight:700;list-style-position:inside}
+body[data-sophia="year3"] .y3-thinking-clue p{font-size:.94rem;line-height:1.55;margin:8px 0 0}
+body[data-sophia="year3"] .y3-wait-for-plan{border-left:4px solid #7babc0}
+body[data-sophia="year3"] .y3-wait-for-plan p{line-height:1.6}
+body[data-sophia="year3"] .y3-question-hint{font-weight:550}
+
+/* Sophia-only readability and feedback pass. Do not change the Year 10 theme. */
+body[data-sophia="year3"] .main-content,
+body[data-sophia="year3"] .analysis-layout,
+body[data-sophia="year3"] .reading-layout,
+body[data-sophia="year3"] .speech-workspace,
+body[data-sophia="year3"] .activity4-workspace,
+body[data-sophia="year3"] .l2-review-layout,
+body[data-sophia="year3"] .y3-speech-main,
+body[data-sophia="year3"] .question-card,
+body[data-sophia="year3"] .reference-rail,
+body[data-sophia="year3"] .reading-panel{min-width:0;max-width:100%;}
+body[data-sophia="year3"] .source-text,
+body[data-sophia="year3"] .compact-source,
+body[data-sophia="year3"] .reference-section,
+body[data-sophia="year3"] .reference-window-title,
+body[data-sophia="year3"] .question-card legend,
+body[data-sophia="year3"] .task-head,
+body[data-sophia="year3"] .l2-review-preview,
+body[data-sophia="year3"] .sophia-speech-preview,
+body[data-sophia="year3"] .l3-speaking-copy,
+body[data-sophia="year3"] .l3-analysis-summary small{white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:normal;hyphens:auto;}
+/* A side-panel that silently clips readings is worse than a longer page. */
+body[data-sophia="year3"] .analysis-layout>.persistent-reference,
+body[data-sophia="year3"] .speech-workspace>.source-reference,
+body[data-sophia="year3"] .speech-workspace>.speech-source-rail,
+body[data-sophia="year3"] .activity4-workspace>.y3-country-reference,
+body[data-sophia="year3"] .country-source-reference,
+body[data-sophia="year3"] .l2-review-preview,
+body[data-sophia="year3"] .sophia-speech-preview{position:relative!important;top:auto!important;max-height:none!important;height:auto!important;overflow:visible!important;}
+body[data-sophia="year3"] .reference-rail p,
+body[data-sophia="year3"] .source-text,
+body[data-sophia="year3"] .reading-panel p,
+body[data-sophia="year3"] .question-card,
+body[data-sophia="year3"] .y3-build-instruction p{line-height:1.72;}
+body[data-sophia="year3"] .source-text,
+body[data-sophia="year3"] .reading-panel .source-text{font-size:1.04rem;}
+body[data-sophia="year3"] .choice-list{min-width:0;}
+body[data-sophia="year3"] .choice,
+body[data-sophia="year3"] .y3-reason-choice,
+body[data-sophia="year3"] .appeal-card,
+body[data-sophia="year3"] .country-card,
+body[data-sophia="year3"] .source-tab,
+body[data-sophia="year3"] .button,
+body[data-sophia="year3"] .y3-slot-target,
+body[data-sophia="year3"] .y3-bin-piece,
+body[data-sophia="year3"] .y3-sort-bin{white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.5;min-width:0;}
+body[data-sophia="year3"] .choice,
+body[data-sophia="year3"] .y3-reason-choice{min-height:56px;height:auto!important;align-items:flex-start;}
+body[data-sophia="year3"] .choice>span,
+body[data-sophia="year3"] .y3-reason-choice>span,
+body[data-sophia="year3"] .appeal-card>span{min-width:0;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .y3-question-hint{font-size:1rem;font-weight:500;line-height:1.65;margin:14px 0 18px;color:#304c60;}
+body[data-sophia="year3"] .y3-check-answer .microcopy{max-width:none;line-height:1.5;}
+body[data-sophia="year3"] .y3-build-instruction{padding:15px 18px;}
+body[data-sophia="year3"] .y3-move-card{min-height:110px;height:auto!important;overflow:visible!important;}
+body[data-sophia="year3"] .y3-move-card>span:not(.y3-card-letter){font-size:1.04rem;line-height:1.58;}
+body[data-sophia="year3"] .y3-drop-slot{overflow:visible!important;}
+body[data-sophia="year3"] .y3-slot-target{height:auto!important;min-height:78px;}
+body[data-sophia="year3"] .answer-verdict,
+body[data-sophia="year3"] .y3-inline-feedback,
+body[data-sophia="year3"] .y3-order-hint,
+body[data-sophia="year3"] .l3-required-note{box-sizing:border-box;max-width:100%;max-height:none!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere;text-overflow:clip!important;line-height:1.68;font-size:1rem;}
+body[data-sophia="year3"] .answer-verdict{display:flex;align-items:flex-start;gap:12px;padding:17px 18px;margin:16px 0;border:2px solid #c4d6de;border-radius:12px;background:#f4f9fb;color:#243f51;}
+body[data-sophia="year3"] .answer-verdict>div{min-width:0;flex:1;}
+body[data-sophia="year3"] .answer-verdict p{margin:8px 0 0;font-size:1rem;line-height:1.7;color:inherit;}
+body[data-sophia="year3"] .answer-verdict strong{font-size:1.04rem;}
+body[data-sophia="year3"] .answer-verdict.fail{background:#fff8ef;border-color:#cfa884;color:#673e20;}
+body[data-sophia="year3"] .answer-verdict.pass{background:#effaf5;border-color:#8abca6;color:#275d4c;}
+body[data-sophia="year3"] .y3-feedback-reveal{background:#ecf6ff!important;border:2px solid #5d8db7!important;color:#1f4566!important;border-radius:12px;padding:16px 18px;}
+body[data-sophia="year3"] .y3-feedback-reveal p{margin:8px 0;}
+body[data-sophia="year3"] .y3-inline-feedback{display:block;margin:15px 0;padding:15px 17px;border:1px solid #bed8de;border-left:5px solid #477e95;border-radius:9px;background:#f5faff;color:#294a5e;}
+body[data-sophia="year3"] .y3-inline-feedback.y3-order-hint{background:#fff7ef;border-color:#dfb699;color:#784b2b;}
+body[data-sophia="year3"] .y3-correct-revealed{background:#eaf5ff!important;border:2px solid #5d8db7!important;}
+body[data-sophia="year3"] .y3-correct-label{display:inline;font-size:.9rem;color:#194c76;}
+body[data-sophia="year3"] .y3-thinking-clue{max-width:100%;overflow:visible;}
+body[data-sophia="year3"] .y3-thinking-clue summary{min-height:42px;line-height:1.5;}
+body[data-sophia="year3"] .l3-analysis-summary small{max-width:none!important;}
+body[data-sophia="year3"] .l3-listener-dialog{width:min(900px,100%);max-height:min(94vh,100dvh);overflow-y:auto;overflow-x:hidden;}
+body[data-sophia="year3"] .l3-listener-dialog input,
+body[data-sophia="year3"] .l3-listener-dialog select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;}
+body[data-sophia="year3"] .l3-listener-dialog label{min-width:0;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .l3-dialog-actions{flex-wrap:wrap;}
+body[data-sophia="year3"] .l3-required-note{text-align:left;margin-top:13px;}
+body[data-sophia="year3"] .workspace-nav{position:relative!important;bottom:auto!important;z-index:auto!important;align-items:center;flex-wrap:wrap;}
+body[data-sophia="year3"] .nav-next{min-width:0;flex-wrap:wrap;}
+body[data-sophia="year3"] .nav-next .microcopy{display:block!important;max-width:38ch;text-align:left;}
+body[data-sophia="year3"] .l2-review-preview{white-space:pre-wrap!important;}
+@media(max-width:900px){
+ body[data-sophia="year3"] .analysis-layout,
+ body[data-sophia="year3"] .reading-layout,
+ body[data-sophia="year3"] .speech-workspace,
+ body[data-sophia="year3"] .activity4-workspace,
+ body[data-sophia="year3"] .l2-review-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px;}
+ body[data-sophia="year3"] .source-tabs{max-height:none!important;height:auto!important;overflow:visible!important;}
+ body[data-sophia="year3"] .reference-rail{width:100%!important;}
+}
+@media(max-width:600px){
+ body[data-sophia="year3"] .main-content{width:calc(100% - 20px)!important;max-width:100%;}
+ body[data-sophia="year3"] .task-card{padding:18px 14px!important;}
+ body[data-sophia="year3"] .question-card{padding:12px 10px!important;}
+ body[data-sophia="year3"] .task-head h1{font-size:clamp(1.5rem,7vw,2rem);}
+ body[data-sophia="year3"] .y3-card-bank{grid-template-columns:minmax(0,1fr)!important;}
+ body[data-sophia="year3"] .l3-listener-overlay{padding:6px!important;align-items:start;}
+ body[data-sophia="year3"] .l3-listener-dialog{width:100%;max-height:calc(100dvh - 12px);padding:0 12px 16px;}
+ body[data-sophia="year3"] .l3-dialog-head{align-items:center;gap:8px;}
+ body[data-sophia="year3"] .l3-dialog-head h2{font-size:1.25rem;}
+ body[data-sophia="year3"] .l3-dialog-actions .button{flex:1 1 180px;}
+ body[data-sophia="year3"] .workspace-nav .button{font-size:1rem!important;padding:12px 15px!important;}
+ body[data-sophia="year3"] .y3-sort-bin{min-height:75px;}
+ body[data-sophia="year3"] .answer-verdict{padding:14px 12px;gap:8px;}
+}
+
+/* Inclusion-focused adjustments: the same classroom styling, without lower-level badges. */
+body[data-sophia="year3"] .y3-reading-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0;padding:4px 0;min-width:0;}
+body[data-sophia="year3"] .y3-reading-tools small{color:#456478;font-size:.88rem;}
+body[data-sophia="year3"] .y3-read-button{min-height:45px;min-width:0;max-width:100%;white-space:normal!important;text-align:center;font-size:1rem;padding:10px 14px;border:1.5px solid #86acbf;border-radius:9px;background:#f2f8fb;color:#214b66;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .y3-read-button:hover{background:#e7f2fa;border-color:#517f9e;}
+body[data-sophia="year3"] .y3-read-button.y3-reading-now{background:#d5edfa;border:2px solid #3b759a;}
+body[data-sophia="year3"] .y3-read-button:focus-visible{outline:3px solid #317b9d;outline-offset:3px;}
+body[data-sophia="year3"] .y3-help-box{padding:12px 14px;margin-top:15px;border-radius:11px;border:1px solid #b6d5e2;background:#edf7fc;color:#25435a;}
+body[data-sophia="year3"] .y3-help-box .button{min-height:46px;font-size:1rem;}
+body[data-sophia="year3"] .y3-help-result{font-size:1rem;line-height:1.7;margin:12px 0 0;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .y3-option-eliminated{opacity:.52;border-style:dashed!important;}
+body[data-sophia="year3"] .y3-option-eliminated>span{text-decoration:line-through;}
+body[data-sophia="year3"] .y3-listening-dialog{max-width:880px;padding-bottom:24px;scrollbar-gutter:stable;}
+body[data-sophia="year3"] .y3-listen-country-row{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+body[data-sophia="year3"] .y3-listen-country-row label{display:grid;gap:8px;font-size:1.02rem;}
+body[data-sophia="year3"] .y3-listen-name{min-width:0;background:#f5f9fb;padding:12px;border-radius:10px;}
+body[data-sophia="year3"] .y3-listen-name>strong{display:block;color:#294960;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .y3-listen-name details{font-size:.94rem;margin-top:6px;}
+body[data-sophia="year3"] .y3-listen-name summary{cursor:pointer;line-height:1.55;color:#295d77;}
+body[data-sophia="year3"] .y3-listen-name input{display:block;width:100%;max-width:100%;box-sizing:border-box;}
+body[data-sophia="year3"] .y3-listen-questions{display:grid;gap:16px;padding:4px 0;}
+body[data-sophia="year3"] .y3-listen-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #dce6ee;}
+body[data-sophia="year3"] .y3-listen-heading h2{font-size:1.15rem;line-height:1.5;margin:0;}
+body[data-sophia="year3"] .y3-listen-progress{display:inline-block;border-radius:999px;padding:7px 12px;background:#ecf5f9;color:#28526b;font-weight:700;}
+body[data-sophia="year3"] .y3-listen-question{min-width:0;margin:0;padding:16px 18px;border:1px solid #d9e5ec;border-radius:13px;background:#fcfdff;}
+body[data-sophia="year3"] .y3-listen-question h3{margin:0 0 12px;color:#264357;font-size:1.12rem;line-height:1.5;}
+body[data-sophia="year3"] .y3-listen-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+body[data-sophia="year3"] .y3-listen-card{min-height:72px;min-width:0;display:flex;align-items:center;gap:12px;border:2px solid #c9dce6;border-radius:10px;padding:12px 14px;background:#fff;color:#273f50;cursor:pointer;text-align:left;font:inherit;line-height:1.5;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .y3-listen-card>span{font-size:1.6rem;line-height:1.1;flex:none;}
+body[data-sophia="year3"] .y3-listen-card>strong{font-size:1rem;font-weight:650;min-width:0;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .y3-listen-card:hover{border-color:#5591b0;background:#f1f8fc;}
+body[data-sophia="year3"] .y3-listen-card.selected{border-color:#287494;background:#e6f5fa;box-shadow:inset 0 0 0 1px #287494;}
+body[data-sophia="year3"] .y3-listen-card.selected::after{content:'✓';font-weight:900;align-self:center;margin-left:auto;color:#236e51;}
+body[data-sophia="year3"] .y3-listen-card:focus-visible{outline:3px solid #236a98;outline-offset:3px;}
+body[data-sophia="year3"] .y3-listening-dialog .l3-dialog-actions{position:sticky;bottom:0;z-index:3;background:#fff;padding:14px 0 8px;border-top:2px solid #e2ebee;}
+body[data-sophia="year3"] .y3-listening-dialog .l3-dialog-actions .button{min-height:50px;white-space:normal;}
+body[data-sophia="year3"] .y3-speech-reader{max-width:100%;}
+body[data-sophia="year3"] .y3-speech-presenter{padding:18px 20px;border:2px solid #bfd8e6;border-radius:16px;background:#f5fbff;}
+body[data-sophia="year3"] .y3-speech-count{margin:0 0 12px;color:#376782;font-weight:750;font-size:.98rem;}
+body[data-sophia="year3"] .y3-speech-line-text{font-size:clamp(1.4rem,3.2vw,2.05rem);font-weight:700;line-height:1.62;overflow-wrap:anywhere;min-height:5.2rem;color:#213e54;white-space:normal;}
+body[data-sophia="year3"] .y3-speech-line-actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 0;}
+body[data-sophia="year3"] .y3-speech-line-actions .button{min-height:49px;flex:1 1 150px;white-space:normal;}
+body[data-sophia="year3"] .y3-speech-full{margin:18px 0 0;padding:12px 14px;border:1px solid #d4e5ee;border-radius:10px;}
+body[data-sophia="year3"] .y3-speech-full summary{cursor:pointer;font-weight:750;color:#2b617b;min-height:36px;}
+body[data-sophia="year3"] .y3-speech-full .source-text{white-space:pre-wrap;overflow-wrap:anywhere;}
+@media(max-width:710px){
+ body[data-sophia="year3"] .y3-listen-country-row{grid-template-columns:1fr;}
+ body[data-sophia="year3"] .y3-listen-question{padding:14px 12px;}
+ body[data-sophia="year3"] .y3-listen-options{grid-template-columns:1fr;}
+ body[data-sophia="year3"] .y3-listen-card{min-height:60px;}
+ body[data-sophia="year3"] .y3-speech-presenter{padding:16px 12px;}
+ body[data-sophia="year3"] .y3-speech-line-text{font-size:1.45rem;line-height:1.6;}
+}
+
+/* Keep "Open" worksheet actions readable at narrow phone widths. */
+body[data-sophia="year3"] .l3-analysis-summary{gap:10px;min-width:0;}
+body[data-sophia="year3"] .l3-analysis-summary>div{min-width:0;flex:1;}
+body[data-sophia="year3"] .l3-analysis-summary>div>div{min-width:0;overflow-wrap:anywhere;}
+body[data-sophia="year3"] .l3-analysis-summary .button{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;flex:0 0 auto;min-width:76px;padding:10px 12px;}

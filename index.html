@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#163a45">
+  <title>From Persuasion to Action</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/wtl-redesign.css">
+  <link rel="stylesheet" href="css/wtl-second-pass.css">
+  <link rel="stylesheet" href="css/sophia-year3.css">
+<link rel="stylesheet" href="css/support-upgrade.css">
+<link rel="stylesheet" href="css/video-followalong.css">
+  <link rel="stylesheet" href="css/speech-review.css">
+  <link rel="stylesheet" href="css/lesson3.css">
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to learning content</a>
+<div id="app" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="readingRuler" class="reading-ruler" aria-hidden="true" hidden></div>
+
+
+<div id="tourLayer" class="tour-layer" hidden>
+  <div class="tour-backdrop" aria-hidden="true"></div>
+  <div class="tour-highlight" aria-hidden="true"></div>
+  <div class="tour-flyer">
+    <div class="tour-character" aria-hidden="true"><img src="assets/support-characters/paige-pointer.png" width="92" height="108" alt=""></div>
+    <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourDescription" tabindex="-1">
+      <header class="tour-simple-header">
+        <div><span class="tour-label">PAIGE POINTER SHOWS YOU AROUND</span><span id="tourStepCount" class="tour-count">STEP 1 OF 4</span></div>
+        <button type="button" class="tour-close" data-tour-control="close" aria-label="Close tour">×</button>
+      </header>
+      <h2 id="tourTitle">Welcome</h2>
+      <p id="tourDescription">I will show you how this workspace works.</p>
+      <footer class="tour-foot"><button type="button" class="tour-back" data-tour-control="back">← Previous</button><button type="button" class="tour-next" data-tour-control="next">Next →</button></footer>
+    </section>
+  </div>
+</div>
+
+<dialog id="helpDialog" class="dialog">
+  <div class="dialog-head"><div><p class="eyebrow">OPTIONAL SUPPORT</p><h2>Help</h2></div><button class="icon-button" type="button" data-close-dialog="helpDialog" aria-label="Close help">×</button></div>
+  <div class="dialog-body">
+    <div class="help-grid guide-help-grid">
+      <article><img src="assets/support-characters/paige-pointer.png" alt="Paige Pointer"><h3>Paige Pointer</h3><strong>Page guide</strong><p>Shows you around the page and points out where to work.</p></article>
+      <article><img src="assets/support-characters/nate-taker.png" alt="Nate Taker"><h3>Nate Taker</h3><strong>Notebook</strong><p>Gives you a saved scratchpad for ideas, reminders and useful notes.</p></article>
+      <article><img src="assets/support-characters/dixie-nary.png" alt="Dixie Nary"><h3>Dixie Nary</h3><strong>Word finder</strong><p>Looks up unfamiliar words and explains how they are being used.</p></article>
+      <article><img src="assets/support-characters/clarence-fies.png" alt="Clarence Fies"><h3>Clarence Fies</h3><strong>Question helper</strong><p>Restates your current question in simpler language and explains what to do.</p></article>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="settingsDialog" class="dialog settings-dialog">
+  <div class="dialog-head"><div><p class="eyebrow">ACCESSIBILITY, FOCUS & DISPLAY</p><h2>Settings</h2></div><button class="icon-button" type="button" data-close-dialog="settingsDialog" aria-label="Close settings">×</button></div>
+  <div class="dialog-body settings-grid">
+    <div class="settings-intro"><strong>Choose what helps you read and focus.</strong></div>
+    <fieldset class="settings-group settings-presets"><legend>Support presets</legend><div class="segmented preset-buttons"><button type="button" data-support-preset="default">Standard</button><button type="button" data-support-preset="dyslexia">Dyslexia-friendly reading</button><button type="button" data-support-preset="focus">Focus support</button><button type="button" data-support-preset="low-sensory">Low sensory</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Text size</legend><div class="segmented"><button type="button" data-text-size="normal">Normal</button><button type="button" data-text-size="large">Large</button><button type="button" data-text-size="xl">Extra large</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Font style</legend><div class="segmented"><button type="button" data-pref-choice="fontStyle" data-pref-value="system">System sans</button><button type="button" data-pref-choice="fontStyle" data-pref-value="verdana">Verdana</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Colour theme</legend><div class="segmented wrap"><button type="button" data-pref-choice="theme" data-pref-value="default">Ocean</button><button type="button" data-pref-choice="theme" data-pref-value="warm">Warm paper</button><button type="button" data-pref-choice="theme" data-pref-value="softblue">Soft blue</button><button type="button" data-pref-choice="theme" data-pref-value="calm">Calm</button><button type="button" data-pref-choice="theme" data-pref-value="contrast">High contrast</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Reading spacing</legend><div class="segmented"><button type="button" data-pref-choice="readingSpacing" data-pref-value="standard">Standard</button><button type="button" data-pref-choice="readingSpacing" data-pref-value="relaxed">Relaxed</button><button type="button" data-pref-choice="readingSpacing" data-pref-value="extra">Extra</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Letter & word spacing</legend><div class="segmented"><button type="button" data-pref-choice="textSpacing" data-pref-value="standard">Standard</button><button type="button" data-pref-choice="textSpacing" data-pref-value="open">Open</button><button type="button" data-pref-choice="textSpacing" data-pref-value="maximum">Maximum</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Workspace width</legend><div class="segmented"><button type="button" data-pref-choice="contentWidth" data-pref-value="focused">Focused</button><button type="button" data-pref-choice="contentWidth" data-pref-value="wide">Wide</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Guide size</legend><div class="segmented"><button type="button" data-pref-choice="guideSize" data-pref-value="standard">Standard</button><button type="button" data-pref-choice="guideSize" data-pref-value="large">Large</button></div></fieldset>
+    <fieldset class="settings-group"><legend>Support level</legend><div class="segmented wrap"><button type="button" data-pref-choice="supportLevel" data-pref-value="minimal">Minimal</button><button type="button" data-pref-choice="supportLevel" data-pref-value="standard">Standard</button><button type="button" data-pref-choice="supportLevel" data-pref-value="more">More support</button></div><p class="microcopy">Changes how much hint and sentence-starter help is shown by default. You can still open any hint yourself at any level.</p></fieldset>
+    <div class="settings-switches">
+      <label class="switch-row"><input id="effectsToggle" type="checkbox" data-pref="effects"> <span><strong>Visual effects</strong></span></label>
+      <label class="switch-row"><input id="focusHighlightsToggle" type="checkbox" data-pref="focusHighlights"> <span><strong>Active-field highlight</strong></span></label>
+      <label class="switch-row"><input id="focusModeToggle" type="checkbox" data-pref="focusMode"> <span><strong>Focus workspace</strong></span></label>
+      <label class="switch-row"><input id="readingRulerToggle" type="checkbox" data-pref="readingRuler"> <span><strong>Reading ruler</strong></span></label>
+      <label class="switch-row"><input id="projectorToggle" type="checkbox" data-pref="projector"> <span><strong>Projector view</strong></span></label>
+    </div>
+    <div class="settings-footer"><button class="button quiet" type="button" data-settings-reset>Reset display settings</button></div>
+  </div>
+</dialog>
+
+<dialog id="filesDialog" class="dialog">
+  <div class="dialog-head"><div><p class="eyebrow">LEARNER FILES</p><h2>Backup, portfolio and local data</h2></div><button class="icon-button" type="button" data-close-dialog="filesDialog" aria-label="Close files">×</button></div>
+  <div class="dialog-body">
+    <div class="file-actions">
+      <button class="button primary" type="button" data-action="download-pdf">Download unit portfolio PDF</button>
+      <button class="button secondary" type="button" data-action="print-portfolio">Print / Save as PDF</button>
+      <button class="button secondary" type="button" data-action="download-backup">Download complete unit backup (.json)</button>
+      <button class="button secondary" type="button" data-action="restore-backup">Open a unit backup</button>
+      <input id="backupInput" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div class="privacy-card"><strong>Local classroom profile only.</strong><p>Your name and work are stored in this browser profile. This is not secure school authentication. Anyone using the same browser profile may be able to access local work, and clearing browser data can remove it. Use backups if you need to move devices.</p></div>
+    <div class="danger-zone"><button class="button quiet" type="button" data-action="switch-learner">Switch learner</button><button class="button danger" type="button" data-action="reset-work">Reset this learner's unit work</button></div>
+  </div>
+</dialog>
+
+
+<dialog id="teacherDialog" class="dialog teacher-dialog" aria-label="Teacher controls"></dialog>
+
+<dialog id="briefingDialog" class="dialog briefing-dialog">
+  <div class="dialog-head"><div><p class="eyebrow">DELEGATE BRIEFING FOLDER</p><h2 id="briefingTitle">Your carried-forward work</h2></div><button class="icon-button" type="button" data-close-dialog="briefingDialog" aria-label="Close delegate briefing">×</button></div>
+  <div id="briefingContent" class="dialog-body"></div>
+</dialog>
+
+<section id="printRoot" class="print-root" aria-hidden="true"></section>
+
+<!-- Load data and helpers first; app.js is the event controller and loads last. -->
+<script src="js/content-persuasion.js"></script>
+<script src="js/content-modelun.js"></script>
+<script src="js/activity4-dictionary.js"></script>
+<script src="js/dixie-expanded-words.js"></script>
+<script src="js/dixie-audited-words.js"></script>
+<script src="js/dixie-complete-words.js"></script>
+<script src="js/dixie-interface-words.js"></script>
+<script src="js/claire-support.js"></script>
+<script src="js/learning-path.js"></script>
+<script src="js/audio-bundle-1.js"></script>
+<script src="js/audio-bundle-2.js"></script>
+<script src="js/audio-bundle-3.js"></script>
+<script src="js/audio-bundle-4.js"></script>
+<script src="js/content-sophia.js"></script>
+<script src="js/speech-review-core.js"></script>
+<script src="js/lesson3-audio.js"></script>
+<script src="js/lesson3.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/export.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/clarence-wording.js"></script>
+<script src="js/support-ux.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

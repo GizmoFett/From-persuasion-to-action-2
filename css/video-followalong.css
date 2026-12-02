@@ -1,0 +1,23 @@
+/* Standard Year 10 video follow-along only. Sophia's path is unchanged. */
+.video-follow-page{max-width:1040px;margin:0 auto;padding:clamp(16px,3vw,32px)!important;overflow:visible!important}
+.video-follow-intro{padding:16px 18px;background:#edf8fc;border:1px solid #bedde8;border-radius:14px;margin-bottom:21px}
+.video-follow-intro strong{font-size:1.12rem;color:#12465d}
+.video-follow-intro p{margin:5px 0 0;line-height:1.55}
+.video-follow-section{margin:18px 0 24px;display:block}
+.video-follow-section h3{font-size:1.22rem;color:#173c52;margin:0 0 14px;padding:0 0 8px;border-bottom:2px solid #a5d6e6}
+.video-follow-question{box-sizing:border-box;display:block!important;width:100%;min-width:0;max-height:none!important;overflow:visible!important;border:1px solid #cbdde8!important;border-radius:16px;background:#fff;margin:0 0 16px;padding:19px 20px 18px!important}
+.video-follow-question legend{display:block;box-sizing:border-box;max-width:100%;padding:0 8px!important;font-size:1.02rem;line-height:1.5;color:#19374a;white-space:normal;overflow:visible}
+.video-follow-question legend span{display:inline-block;margin-right:9px;padding:2px 9px;background:#def4f7;border-radius:7px;color:#145269;font-size:.84rem;font-weight:750}
+.video-follow-question .choice-list{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.video-follow-question .choice{min-width:0;max-width:100%;height:auto!important;min-height:52px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.video-follow-question .choice span{white-space:normal;overflow-wrap:anywhere}
+.video-follow-question .choice:has(input:focus-visible){outline:3px solid #157c98;outline-offset:2px}
+.video-follow-submit{border-top:2px solid #b2d9e7;margin-top:24px;padding:20px 6px 4px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.video-follow-submit .video-follow-progress{color:#244c61;font-weight:650}
+.video-follow-submit button{min-width:210px;white-space:normal}
+#mainContent .clarence-question-wording{scroll-margin-top:clamp(100px,17vh,180px)}
+@media (max-width:620px){.video-follow-page{padding:13px!important}.video-follow-question{padding:16px 12px!important}.video-follow-question legend{font-size:.99rem}.video-follow-submit button{width:100%}}
+@media (prefers-reduced-motion:reduce){.video-follow-page{scroll-behavior:auto}}
+
+/* Clarence's completion notice sits beside the existing submission control. */
+.video-follow-submit .clarence-all-answered{width:100%;margin:0;color:#124b60;font-weight:700;line-height:1.5;}

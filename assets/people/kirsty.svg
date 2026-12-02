@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="t d">
+<title id="t">Illustrative portrait</title><desc id="d">An illustrative speaker portrait used as a visual role marker. It is not intended to be a photographic likeness of the person in the source text.</desc>
+<rect width="220" height="220" rx="28" fill="#fff6e8"/><circle cx="110" cy="88" r="49" fill="#efc2a0" stroke="#18323d" stroke-width="6"/>
+<path d="M63 83c4-34 25-58 49-58 30 0 52 23 53 61-13-11-27-18-43-18-21 0-39 5-59 15z" fill="#7f5938" stroke="#18323d" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="94" cy="91" r="4" fill="#18323d"/><circle cx="126" cy="91" r="4" fill="#18323d"/><path d="M96 111c9 8 19 8 28 0" fill="none" stroke="#18323d" stroke-width="5" stroke-linecap="round"/>
+<path d="M44 219c4-49 29-78 66-78s62 29 66 78" fill="#c77a3b" stroke="#18323d" stroke-width="6"/><path d="M83 148c10 14 44 14 54 0" fill="none" stroke="#18323d" stroke-width="5" stroke-linecap="round"/>
+<circle cx="183" cy="36" r="19" fill="#ffd66b" stroke="#18323d" stroke-width="5"/><path d="M183 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#18323d"/>
+</svg>

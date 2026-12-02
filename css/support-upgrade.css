@@ -1,0 +1,34 @@
+/* Accessible learning support for both curricula. Existing lesson styles stay intact. */
+#mainContent .clarence-question-wording{display:inline;position:relative;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color .25s ease;}
+#mainContent .clarence-question-wording.clarence-done{background:rgba(33,165,168,.09);text-decoration:underline;text-decoration-color:#0f9298;text-underline-offset:3px;}
+#mainContent .clarence-question-wording.clarence-dissolve{animation:clarenceScatter .51s ease-in forwards;}
+#mainContent .clarence-question-wording.clarence-reform{animation:clarenceReform .68s cubic-bezier(.16,.8,.2,1) both;}
+#mainContent .clarence-question-wording.clarence-dissolve::before,
+#mainContent .clarence-question-wording.clarence-reform::before{content:'\2726 \00b7 \2727 \00b7 \2726';position:absolute;top:-.6em;left:15%;font-size:.85em;color:#2c8faf;pointer-events:none;z-index:3;animation:clarenceSpark .6s ease-out forwards;white-space:nowrap;}
+#mainContent .clarence-question-wording.clarence-reform::before{animation-direction:reverse;}
+@keyframes clarenceScatter{0%{opacity:1;filter:blur(0);transform:translateY(0);clip-path:inset(0 0 0 0)}24%{opacity:1;filter:blur(.6px);clip-path:polygon(0 0,90% 0,98% 30%,65% 42%,100% 70%,75% 100%,0 100%)}58%{opacity:.55;filter:blur(2px);transform:translate(-3px,-2px);clip-path:polygon(10% 10%,70% 0,100% 50%,55% 80%,0 100%)}100%{opacity:0;filter:blur(7px);transform:translate(12px,-9px) scale(.96);clip-path:inset(45% 40% 40% 45%)}}
+@keyframes clarenceReform{0%{opacity:0;filter:blur(8px);transform:translate(-11px,7px) scale(.97)}45%{opacity:.75;filter:blur(2px);transform:translate(1px,-1px)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes clarenceSpark{0%{opacity:0;transform:translate(0,0) scale(.5)}35%{opacity:1}100%{opacity:0;transform:translate(29px,-17px) scale(1.5)}}
+.clarence-feedback-bubble{position:fixed;z-index:2500;max-height:min(420px,75vh);overflow:auto;background:#fff;border:2px solid #42aebb;border-radius:17px;padding:14px 15px;box-shadow:0 14px 36px rgba(0,43,63,.28);font-size:.94rem;line-height:1.45;color:#17334d;}
+.clarence-feedback-bubble .clarence-bubble-head{display:flex;align-items:center;gap:10px;}
+.clarence-feedback-bubble .clarence-bubble-head img{width:53px;height:53px;object-fit:contain;flex:none;}
+.clarence-feedback-bubble .clarence-bubble-head strong{font-size:1rem;}
+.clarence-feedback-bubble p{margin:3px 0 0;}
+.clarence-feedback-bubble .clarence-bubble-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px;}
+.clarence-feedback-bubble button{cursor:pointer;min-height:42px;padding:8px 11px;border-radius:9px;background:#def7f7;border:1px solid #7abfc8;font-weight:750;color:#174b57;}
+.clarence-feedback-bubble button:first-child{background:#176f86;color:#fff;border-color:#176f86;}
+.clarence-feedback-bubble button:focus-visible{outline:3px solid #e0a02b;outline-offset:3px;}
+.clarence-feedback-bubble .clarence-original{margin-top:2px;font-size:.82rem;background:#fff;color:#475569;border-color:#cbd5e1;}
+body.dixie-word-picking #mainContent :is(p,li,legend,h1,h2,h3,h4,blockquote,small,figcaption,span):not([role="button"]):not(.sophia-button){cursor:help;}
+body.dixie-word-picking #mainContent :is(p,li,legend,h1,h2,h3):not([role="button"]):hover{text-decoration-color:rgba(223,132,25,.6);}
+body:has(.l3-listener-overlay) .tour-layer:not([hidden]){z-index:1600;}
+body[data-sophia="year3"] .l3-listener-dialog .l3-dialog-head button[data-sophia-action="paige-listener"]{min-height:43px;border:1px solid #71bfc8;background:#e6f9fa;color:#175b68;font-weight:800;border-radius:11px;padding:7px 10px;}
+@media (prefers-reduced-motion:reduce){
+ #mainContent .clarence-question-wording.clarence-dissolve,#mainContent .clarence-question-wording.clarence-reform{animation:none!important;filter:none!important;transform:none!important;opacity:1!important;clip-path:none!important;}
+ #mainContent .clarence-question-wording::before{display:none!important;}
+}
+@media (max-width:600px){.clarence-feedback-bubble{font-size:1rem;padding:12px;}.clarence-feedback-bubble .clarence-bubble-actions button{flex:1 1 125px}}
+body.dixie-word-picking #mainContent .source-text:hover,body.dixie-word-picking #mainContent .reading-panel:hover{outline:1px dashed rgba(223,132,25,.35);outline-offset:3px;}
+
+.l3-dialog-support{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;}
+.l3-dialog-support [data-action="paige-listener"]{min-height:42px;white-space:nowrap;}
