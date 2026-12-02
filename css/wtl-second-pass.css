@@ -1018,7 +1018,7 @@ body.focus-mode .lesson-backdrop-characters{display:none}
 /* =========================================================
    Lesson 2 Activity 4 - evidence-first three-panel workspace
    ========================================================= */
-body[data-route="l2-analysis"] .main-content{
+body:is([data-route="l2-analysis"],[data-route="l3-country"]) .main-content{
   width:min(1510px,calc(100% - 132px));
 }
 .activity4-reading-brief{
@@ -1070,9 +1070,9 @@ body[data-route="l2-analysis"] .main-content{
 @media(min-width:1001px){
   /* Activity 4 uses native independent scrolling. Keeping this native is
      important for mouse wheels, trackpads and keyboard/scrollbar input. */
-  body[data-route="l2-analysis"] .activity4-country-reading,
-  body[data-route="l2-analysis"] .activity4-question-panel,
-  body[data-route="l2-analysis"] .activity4-unsc-reference{
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-country-reading,
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-question-panel,
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-unsc-reference{
     position:relative!important;
     top:auto!important;
     align-self:stretch!important;
@@ -1086,7 +1086,7 @@ body[data-route="l2-analysis"] .main-content{
     scroll-behavior:auto;
     -webkit-overflow-scrolling:touch;
   }
-  body[data-route="l2-analysis"] .activity4-workspace{
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-workspace{
     align-items:stretch;
   }
 }
@@ -1165,14 +1165,14 @@ body[data-route="l2-analysis"] .main-content{
 .activity4-unsc-reference .reference-cannot .reference-section-label{color:#9a5047}
 
 @media(max-width:1279px) and (min-width:1001px){
-  body[data-route="l2-analysis"] .main-content{width:min(1180px,calc(100% - 120px))}
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .main-content{width:min(1180px,calc(100% - 120px))}
   .activity4-workspace{grid-template-columns:minmax(390px,1.08fr) minmax(340px,.92fr)}
   .activity4-country-reading{grid-column:1;grid-row:1 / span 2;height:clamp(520px,72vh,760px);max-height:none}
   .activity4-question-panel{grid-column:2;grid-row:1;height:clamp(500px,64vh,680px);max-height:none}
   .activity4-unsc-reference{grid-column:2;grid-row:2;max-height:440px}
 }
 @media(max-width:1000px){
-  body[data-route="l2-analysis"] .main-content{width:min(100% - 96px,760px)}
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .main-content{width:min(100% - 96px,760px)}
   .activity4-workspace{grid-template-columns:1fr}
   .activity4-country-reading,.activity4-unsc-reference{position:relative;top:auto;max-height:none;overflow:visible}
   .activity4-country-reading{order:1}
@@ -1180,7 +1180,7 @@ body[data-route="l2-analysis"] .main-content{
   .activity4-question-panel{order:3}
 }
 @media(max-width:700px){
-  body[data-route="l2-analysis"] .main-content{width:calc(100% - 80px)}
+  body:is([data-route="l2-analysis"],[data-route="l3-country"]) .main-content{width:calc(100% - 80px)}
   .activity4-reading-brief{grid-template-columns:1fr;padding:14px}
   .activity4-brief-icon{width:42px;height:42px}
   .activity4-brief-steps{display:grid;grid-template-columns:1fr}
@@ -1430,21 +1430,21 @@ body[data-route="l3-intro"] .main-content{width:min(1180px,calc(100% - 112px))}
 /* Lesson 2: restore parallel country-source + written-answer panels on small laptops.
    The previous <=1000px rule stacked the three panels prematurely. */
 @media (min-width:800px) and (max-width:1000px){
- body[data-route="l2-analysis"] .main-content{width:calc(100% - 72px)}
- body[data-route="l2-analysis"] .activity4-workspace{
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .main-content{width:calc(100% - 72px)}
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-workspace{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   align-items:stretch;gap:14px;
  }
- body[data-route="l2-analysis"] .activity4-country-reading,
- body[data-route="l2-analysis"] .activity4-question-panel{
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-country-reading,
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-question-panel{
   position:relative!important;top:auto!important;align-self:stretch!important;
   height:clamp(540px,74vh,760px)!important;max-height:none!important;
   min-width:0;overflow-y:auto!important;overflow-x:hidden!important;
   scrollbar-gutter:stable;overscroll-behavior:contain;
  }
- body[data-route="l2-analysis"] .activity4-country-reading{grid-column:1;grid-row:1;order:0}
- body[data-route="l2-analysis"] .activity4-question-panel{grid-column:2;grid-row:1;order:0}
- body[data-route="l2-analysis"] .activity4-unsc-reference{
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-country-reading{grid-column:1;grid-row:1;order:0}
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-question-panel{grid-column:2;grid-row:1;order:0}
+ body:is([data-route="l2-analysis"],[data-route="l3-country"]) .activity4-unsc-reference{
   grid-column:1/-1;grid-row:2;order:0;
   position:relative!important;top:auto!important;
   height:clamp(290px,40vh,420px)!important;max-height:none!important;
@@ -1661,3 +1661,7 @@ body:has(.video-quick-quiz) .workspace-nav {
 .perspective-task-help-content p:last-child{margin-bottom:0}
 .perspective-task-help-content ul{margin:6px 0 0;padding-left:22px;line-height:1.55}
 .perspective-task-help-content li+li{margin-top:4px}
+
+/* Lesson 3: same independently scrolling reading and question panels, with no third rail. */
+@media(min-width:800px){body[data-route="l3-country"] .activity4-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}body[data-route="l3-country"] .activity4-country-reading,body[data-route="l3-country"] .activity4-question-panel{grid-row:1;min-width:0}}
+@media(max-width:799px){body[data-route="l3-country"] .activity4-workspace{grid-template-columns:minmax(0,1fr)}body[data-route="l3-country"] .activity4-question-panel{height:auto;max-height:none;overflow:visible}}

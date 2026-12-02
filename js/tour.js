@@ -79,18 +79,6 @@ function sophiaSteps(r){
  return [...start,...questions,...cards,...lesson3];
 }
 function getSteps(r){
- if(r.startsWith('l3-')&&!document.querySelector('.activity-start-slide')){
-  const m={
-  'l3-intro':[item('.l3-overview','Five activities','Begin the practice, then move through each of the five activities.')],
-  'l3-triad':[item('.video-follow-question','Choose the dominant appeal','Choose ethos, pathos or logos. Read the feedback and retry a wrong answer.'),item('.l3-nav','Keep moving','Continue once you have corrected the questions.')],
-  'l3-un':[item('.l3-video-info','Follow the video','Questions are available now; your teacher will play the video. Open the reading alternative if needed.'),item('.video-follow-question','Answer as you listen','Choose answers on this page, then select Check My Answers. Correct missed questions.')],
-  'l3-country':[item('.l3-reading,.l3-country-heading','Read your country position','Read the statement in role. Select the country your teacher assigned if needed.'),item('.l3-field','Collect evidence','Write or select five short answers for your speech.')],
-  'l3-edit':[item('.l3-four','Improve one argument','Use position, reason, action and persuasion as guidance.'),item('#l3Draft','Edit your saved speech','Your original is preserved. Paste a draft here if needed.'),item('.l3-support-grid','Open support when needed','Previous answers, source-labelled evidence, starters and notes are available in these panels.')],
-  'l3-present':[item('.l3-modes','Choose your role','Switch between speaking and listening without losing notes.'),item('.l3-present','Present or analyse','Speak when called. In listening mode, record at least three other speeches. Add short examples and reasons.')],
-  'l3-complete':[item('.task-card','Keep your work','Download your worksheet, speaking copy or portfolio.')]
-  };if(m[r])return m[r];
- }
-
  if(renderContext?.isSophia)return sophiaSteps(r);
  if(document.querySelector('.activity-start-slide'))return [
   item('.activity-start-slide','Know your next activity','The activity name and time are displayed here. Your teacher uses this timing to keep the class together.'),
@@ -99,11 +87,15 @@ function getSteps(r){
  ];
  if(document.querySelector('.l3-listener-dialog'))return [
   item('.l3-dialog-head','Listen and take brief notes','Read the speaker and country first. Use short words or phrases while your classmate speaks.'),
-  item('.l3-listener-meta','Record who is speaking','Enter the speaker name and choose the country they represent.'),
+  item('.l3-listener-meta','Record who is speaking','Choose the country they represent. A speaker name is optional.'),
   item('.l3-appeal-picker','Choose the main persuasive appeal','Decide whether the speaker mainly uses trust (ethos), feelings (pathos), or facts and reasons (logos).'),
-  item('.l3-plan-rebuild','Rebuild the speaker’s plan','Use four short answers for the position, priority, problem or benefit, and proposed Council action.'),
-  item('.l3-dialog-actions','Save your listening sheet','Save your notes and return to the speaking/listening choice. The next worksheet starts blank.')
+  item('.l3-plan-rebuild','Rebuild the speaker’s plan','Record a phrase or fact you heard and explain why it shows the appeal.'),
+  item('.l3-dialog-actions','Save your listening sheet','Save your notes and return to the speaking/listening choice. You can also save an unfinished draft and reopen it.')
  ];
+ if(r==='l3-intro')return [item('.scene-hero','Lesson 3','Read the goals.'),item('.transfer-board','Four activities','Follow the four activities in order.'),item('.workspace-nav','Start','Open the first timed activity.')];
+ if(r==='l3-triad'||r==='l3-un')return [item('.task-head','Read the instructions',r==='l3-triad'?'Identify the main appeal.':'Listen to the video and select each answer.'),item('.video-follow-question','Choose an answer',r==='l3-triad'?'Read the feedback after each choice.':'You can change any choice before checking.'),item('.video-follow-submit','Review answers','Correct mistakes before continuing.'),item('.workspace-nav','Continue','When ready, move on.')];
+ if(r==='l3-country')return [item('.activity4-country-reading','Read your assigned country','Scroll the full statement or use Read to me.'),item('.activity4-question-panel','Your answers','Scroll independently and record five short answers.'),item('.workspace-nav','Continue','Move to the live presentations when ready.')];
+ if(r==='l3-present')return [item('.l3-role-card,.l3-speaker-screen','Choose speaking or listening','Use your prepared speech or record a listening sheet.'),item('.l3-speaker-actions,.l3-role-grid','Your turn','Speak for one minute or record an appeal, example and reason.'),item('.l3-completion,.l3-speaker-status','Finish','Present and save three listening sheets.')];
  const map={
   home:[item('.journey-map-screen','See the whole learning journey','The unit map shows the three connected lessons: Notice, Apply and Present.'),item('.journey-node.node-1','Begin with persuasion','Lesson 1 teaches the framework you will reuse later.'),item('.journey-node.node-2','Carry the framework into Model UN','Lesson 2 changes the speaker from a person to a country but keeps the same reasoning process.'),item('.journey-node.node-3','Finish with the assessed speech','Lesson 3 uses your saved Lesson 2 speech draft for the teacher-marked presentation, then asks you to identify ethos, pathos and logos in other speeches.'),item('.journey-launcher','Resume saved work','Use this button to return to the most relevant saved point in your unit.')],
   'l1-intro':[item('.scene-hero','Meet the Persuasion Lab mission','This introduction explains why you are analysing arguments before writing your own.'),item('.framework-strip','Learn this reusable framework','These questions become the thinking routine for both people and countries.'),item('.lesson-goals','Notice what carries forward','These are the capabilities you need before moving into Model UN.')],

@@ -1,45 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Speech Assessment</title><style>body{font-family:Arial,Verdana,sans-serif;background:#f4f7fb;color:#172236;margin:0;line-height:1.45}main{max-width:1050px;margin:auto;padding:24px 18px 60px}.hero,.panel{background:white;border:1px solid #ccd6e2;border-radius:18px;padding:20px;margin-bottom:18px}.hero{background:#183a63;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:700}input,textarea{width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:2px solid #c7d1de;border-radius:10px;font:inherit}.criterion{border:1px solid #ccd6e2;border-radius:14px;margin:14px 0;overflow:hidden}.criterion h3{margin:0;padding:13px;background:#eef3f8}.levels{display:grid;grid-template-columns:repeat(4,1fr)}.level{padding:12px;border-right:1px solid #dde3eb;cursor:pointer}.level:last-child{border:0}.level:has(input:checked){background:#eaf6ef;box-shadow:inset 0 0 0 3px #488d68}.level input{width:auto}.score{font-size:2rem;font-weight:900}.actions{display:flex;gap:10px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:#183a63;color:white}.secondary{background:#e5edf5;color:#183a63}.note{background:#fff7df;border-left:5px solid #d99822;padding:12px;border-radius:10px}@media(max-width:760px){.grid,.levels{grid-template-columns:1fr}.level{border-right:0;border-bottom:1px solid #dde3eb}}@media print{body{background:white}.actions{display:none}.panel,.hero{break-inside:avoid}}</style><link rel="stylesheet" href="css/wtl-standalone.css">
-  <link rel="stylesheet" href="css/wtl-second-pass.css"></head><body><main><section class="hero"><p>TEACHER ASSESSMENT · LESSON 3</p><h1>Final Country Speech</h1><p>Mark the presentation. Students use a follow-along worksheet to record the speaker, country, main appeal, an example and a short explanation.</p></section><section class="panel"><div class="grid"><label>Student<input id="student"></label><label>Country<input id="country"></label></div><p class="note"><strong>Fair marking:</strong> assess oral delivery only. Do not penalise reading from a prepared speech, accent, disability, spelling or a different accessible way of engaging the audience.</p></section><section class="panel"><div class="score" id="score">0 / 20</div><div id="rubric"></div></section><section class="panel"><div class="grid"><label>Strength<textarea id="strength" rows="4"></textarea></label><label>Next step<textarea id="next" rows="4"></textarea></label></div><div class="actions"><button class="primary" id="download">⇩ Download mark</button><button class="secondary" onclick="window.print()">⎙ Print / Save as PDF</button><button class="secondary" id="clear">↺ Clear</button></div></section></main><script>
+  <link rel="stylesheet" href="css/wtl-second-pass.css"></head><body><main><section class="hero"><p>TEACHER ASSESSMENT · LESSON 3</p><h1>Final Country Speech</h1><p>Mark the presentation. Students use a follow-along worksheet to record the speaker, country, main appeal, specific evidence and reason.</p></section><section class="panel"><div class="grid"><label>Student<input id="student"></label><label>Country<input id="country"></label></div><p class="note"><strong>Fair marking:</strong> assess oral delivery, not accent, disability, spelling, memorisation or whether you agree with the country. Students may read a prepared copy; accept accessible engagement cues.</p></section><section class="panel"><div class="score" id="score">0 / 20</div><div id="rubric"></div></section><section class="panel"><div class="grid"><label>Strength<textarea id="strength" rows="4"></textarea></label><label>Next step<textarea id="next" rows="4"></textarea></label></div><div class="actions"><button class="primary" id="download">⇩ Download mark</button><button class="secondary" onclick="window.print()">⎙ Print / Save as PDF</button><button class="secondary" id="clear">↺ Clear</button></div></section></main><script>
 /* Standalone teacher-only assessment. No student data is sent anywhere. */
 (() => {
   'use strict';
 
-  // Rubric text and the original 4-to-1 mark descriptions are unchanged.
+  // Five oral-delivery criteria from the revised lesson plan.
   const MATRIX = [
   [
     "Voice and clarity",
-    "Clear and audible throughout; words are easy to understand.",
-    "Mostly clear and audible, with minor lapses.",
-    "Sometimes unclear or too quiet; some ideas are hard to hear.",
-    "Often hard to hear or understand."
+    "Consistently clear and audible.",
+    "Mostly clear and audible.",
+    "Sometimes unclear or quiet.",
+    "Frequently difficult to hear or understand."
   ],
   [
     "Pace and fluency",
-    "Controlled pace and purposeful pauses make ideas easy to follow.",
-    "Generally suitable pace; occasional rushes or hesitations.",
-    "Uneven pace or frequent hesitations interrupt understanding.",
-    "Pace or pauses frequently prevent the audience following ideas."
+    "Controlled pace and effective pauses make ideas easy to follow.",
+    "Generally suitable pace and some effective pauses.",
+    "Uneven pace or limited pauses sometimes interrupt meaning.",
+    "Pace or pauses frequently make ideas difficult to follow."
   ],
   [
     "Audience engagement",
-    "Purposeful eye contact, gestures, expression or another accessible engagement method connects with listeners.",
-    "Uses an appropriate engagement method regularly.",
-    "Some attempts to connect with listeners, but inconsistent.",
-    "Little evidence of engagement through an accessible method."
+    "Uses appropriate eye contact, gestures, expression or accessible alternatives effectively.",
+    "Uses suitable engagement cues regularly.",
+    "Uses some engagement cues with limited effect.",
+    "Uses few effective engagement cues yet."
   ],
   [
     "Persuasive delivery",
-    "Tone and emphasis deliberately strengthen the message.",
-    "Tone and emphasis usually support the message.",
-    "Some effective tone or emphasis, but inconsistent.",
+    "Tone and emphasis consistently strengthen the message.",
+    "Tone and emphasis generally support the message.",
+    "Some attempts at tone or emphasis support the message.",
     "Tone and emphasis rarely support the message."
   ],
   [
     "Professionalism",
-    "Consistently stays in role and addresses delegates appropriately and respectfully.",
-    "Usually stays in role and addresses delegates respectfully.",
-    "Sometimes loses role or appropriate diplomatic tone.",
-    "Rarely stays in role or uses appropriate diplomatic language."
+    "Consistently stays in role and addresses delegates appropriately.",
+    "Generally stays in role and uses appropriate diplomatic language.",
+    "Sometimes slips out of role or uses unsuitable language.",
+    "Frequently loses the diplomatic role or audience awareness."
   ]
 ];
 

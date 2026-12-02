@@ -11,6 +11,9 @@ function addGuideNotes(out,state,prefix,title){const notes=state.ui?.guideNotes|
 // Sophia-only exports use her actual Year 3 activities and question wording.
 // The original Year 10 report and PDF functions remain unchanged below.
 const isYear3=state=>window.FPTALearningPath.forName(state?.student?.name)==='year3';
+function l3Records(state,m){const data=window.FPTALesson3Content;if(!data)return [];const d=state.l3?.learning||{},year3=isYear3(state),out=[];const id=(year3?state.sophia?.l2?.country:state.l2?.country)||d.country;out.push(['Country',m.countries[id]?.name||'Not selected']);for(const [route,qs] of Object.entries(data.quizzes)){const z=d.quizzes?.[route]||{},title=route==='l3-triad'?'Triad practice':'UN video check';const first=qs.filter(q=>String(z.first?.[q.id])===String(q.answer)).length;out.push([title+' first-attempt score',Object.keys(z.first||{}).length?`${first} / ${qs.length}`:'Not checked']);for(const q of qs){const answer=z.answers?.[q.id],initial=z.first?.[q.id];out.push([year3?q.simple:q.question,`First answer: ${q.options[initial]||'Not checked'}\nLatest answer: ${q.options[answer]||'Not answered'}\nStatus: ${z.revealed?.[q.id]?'Answer shown after five incorrect checks':z.checks?.[q.id]===true?'Correct':z.checks?.[q.id]===false?'Needs correction':'Not checked'}`]);}}data.prompts.forEach((q,i)=>out.push([q[year3?1:0],d.countryAnswers?.[i]||'Not recorded']));out.push(['Presentation completed',state.l3?.presented?'Yes':'Not recorded']);for(const [i,x] of (state.l3?.listening||[]).entries()){out.push([`Listening sheet ${i+1} (${x.saved?'saved':'draft'})`,`${x.speaker||''} ${m.countries[x.country]?.name||x.country||''}\nAppeal: ${x.appeal||'Not recorded'}\nEvidence: ${x.evidence||'Not recorded'}\nReason: ${x.why||'Not recorded'}`]);}return out}
+function addL3Pairs(out,state,m){out.push({type:'subhead',text:'Revised Lesson 3 activities'});for(const [label,text] of l3Records(state,m))out.push({type:'pair',label,text});}
+function addL3Worksheet(out,state,m){out.push({type:'section',text:'Lesson 3: practice, country and listening'});for(const [label,text] of l3Records(state,m))out.push(responseBlock(label,text,{teacher:false}));}
 function sophiaCheckedAnswer(q,record){
  if(!record?.ok)return 'Not completed';
  // A previously saved quiz may have different option ordering. Keep completion,
@@ -74,7 +77,7 @@ function sophiaItems(state,p,m){
  addGuideNotes(out,state,'l2','Nate Taker notes - Lesson 2');
  out.push({type:'heading',text:'LESSON 3 - SPEAKING AND LISTENING'});addAnswers('l3-practice','Practice listening to two model speeches');out.push({type:'pair',label:'My speaking turn',text:s.l3.speakingDone?'Completed':'Not recorded'});
  const worksheets=sophiaWorksheets(state,m);if(!worksheets.length)out.push({type:'pair',label:'Saved listening sheets',text:'None saved yet'});for(const w of worksheets){out.push({type:'subhead',text:`Listening worksheet ${w.i}`});w.fields.forEach(([label,text])=>out.push({type:'pair',label,text:text||'Not recorded'}));}
- addGuideNotes(out,state,'l3','Nate Taker notes - Lesson 3');return out;
+ addL3Pairs(out,state,m);addGuideNotes(out,state,'l3','Nate Taker notes - Lesson 3');return out;
 }
 function sophiaLessonItems(lesson,state,m){
  const Y=window.SophiaPath,s=Y.ensure(state),out=[],addSection=text=>out.push({type:'section',text}),addInfo=(label,text)=>out.push({type:'info',label,text:String(text||'Not recorded')});
@@ -88,11 +91,6 @@ function sophiaLessonItems(lesson,state,m){
  return out;
 }
 function items(state,p,m){
- const out=legacyItems(state,p,m);
- if(window.FPTALesson3?.hasRevision(state)){out.push({type:'heading',text:'LESSON 3 - REVISED LEARNING RECORD'});window.FPTALesson3.report(state,m).forEach(x=>out.push({type:'pair',...x}));}
- return out;
-}
-function legacyItems(state,p,m){
   if(isYear3(state))return sophiaItems(state,p,m);
   const co=country(state,m),out=[];
   out.push({type:'cover',title:'FROM PERSUASION TO ACTION',subtitle:'Persuasion - Perspective - Diplomacy - Presentation'});
@@ -157,7 +155,7 @@ function legacyItems(state,p,m){
   out.push({type:'pair',label:'Presentation completed',text:state.l3.presented?'Yes':'Not recorded'});
   const listening=(state.l3.listening||[]).filter(x=>x?.saved);
   listening.forEach((x,i)=>{const c=m.countries?.[x.country];out.push({type:'subhead',text:`Follow-along worksheet ${i+1}`});out.push({type:'pair',label:'Name of person speaking',text:x.speaker||'Not recorded'});out.push({type:'pair',label:'Country they represent',text:c?.name||x.country||'Not recorded'});out.push({type:'pair',label:'Main appeal identified',text:(x.appeal||'Not recorded').toUpperCase()});out.push({type:'pair',label:'Main position',text:x.mainPosition||'Not recorded'});out.push({type:'pair',label:'What they want to protect or achieve',text:x.priority||'Not recorded'});out.push({type:'pair',label:'Problem, risk or benefit they want noticed',text:x.risk||'Not recorded'});out.push({type:'pair',label:'Security Council action they want',text:x.action||'Not recorded'});});
-  addGuideNotes(out,state,'l3','Lesson 3 guide scratchpad notes');
+  addL3Pairs(out,state,m);addGuideNotes(out,state,'l3','Lesson 3 guide scratchpad notes');
   return out;
 }
 function fillPrint(el,state,p,m){
@@ -199,13 +197,7 @@ function speechPaceSummary(state,scope){
 }
 function responseBlock(question,answer,opts={}){return {type:'response',question,answer:clean(answer)||'No answer recorded',auto:opts.auto||'',note:opts.note||'',teacher:!!opts.teacher,teacherLabel:opts.teacherLabel||'Teacher mark / feedback'}}
 function lessonItems(lesson,state,p,m){
- if(Number(lesson)===3&&window.FPTALesson3?.hasRevision(state)){
-  const out=[{type:'section',text:'Lesson 3 · Revised learning record'}];
-  for(const x of window.FPTALesson3.report(state,m))out.push(responseBlock(x.label,x.text,{teacher:false}));
-  addGuideNotes(out,state,'l3','Nate Taker notes');return out;
- }
-
- if(isYear3(state))return sophiaLessonItems(Number(lesson),state,m);
+ if(isYear3(state)){if(Number(lesson)===3&&state.l3?.learning){const out=[];addL3Worksheet(out,state,m);const y=window.SophiaPath,s=y.ensure(state);if(y.l2Ready(s))out.push({type:'speech',text:y.speech2(s,m),label:'Speaking copy'});return out;}return sophiaLessonItems(Number(lesson),state,m);}
  const model=worksheetModel(),out=[],co=country(state,m);
  const addSection=text=>out.push({type:'section',text});
  const addInfo=(label,text)=>out.push({type:'info',label,text:clean(text)||'Not recorded'});
@@ -258,6 +250,7 @@ function lessonItems(lesson,state,p,m){
   const review=speechReviewEvidence(sp,'l2');if(review.original)out.push(responseBlock('My first draft before the review',review.original));
  }
  if(Number(lesson)===3){
+  if(state.l3?.learning){addL3Worksheet(out,state,m);out.push({type:'speech',text:state.l2.speeches?.[0]?.final||'Use your prepared paper or digital speech.',label:'Speaking copy'});out.push(teacherBlock('Teacher oral-delivery mark / feedback'));return out;}
   addSection('1. My presentation');
   addInfo('Student',state.student?.name||'Not recorded');
   addInfo('Delegation',co?.name||'Not selected');
@@ -276,8 +269,8 @@ function lessonItems(lesson,state,p,m){
  * the Lesson 2 / Lesson 3 worksheets, and the unit portfolio.
  * It is readable without a coloured background and breaks cleanly across pages.
  */
-function speechPageImages(state,m,revised=false){
- const W=595,H=842,S=2.1,L=55,R=W-55,student=state.student||{},co=m.countries?.[revised?window.FPTALesson3.countryId(state):state.l2?.country],sp=state.l2?.speeches?.[0]||{},body=String(revised?(state.l3?.revision?.draft||'No revised speech recorded.'):isYear3(state)?(window.SophiaPath.l2Ready(window.SophiaPath.ensure(state))?window.SophiaPath.speech2(state.sophia,m):'Country speech not completed.'):sp.final||'No speech draft recorded.').replace(/\r/g,''),words=body.trim().split(/\s+/).filter(Boolean).length,fs=words>450?12.5:words>300?14:16,leading=fs*1.5,images=[];
+function speechPageImages(state,m){
+ const W=595,H=842,S=2.1,L=55,R=W-55,student=state.student||{},co=m.countries?.[(isYear3(state)?state.sophia?.l2?.country:state.l2?.country)||state.l3?.learning?.country],sp=state.l2?.speeches?.[0]||{},body=String(isYear3(state)?(window.SophiaPath.l2Ready(window.SophiaPath.ensure(state))?window.SophiaPath.speech2(state.sophia,m):'Country speech not completed.'):sp.final||'No speech draft recorded.').replace(/\r/g,''),words=body.trim().split(/\s+/).filter(Boolean).length,fs=words>450?12.5:words>300?14:16,leading=fs*1.5,images=[];
  let page=0,canvas=null,ctx=null,y=0;
  const text=(t,x,yy,size=10,weight='400',colour='#1b2c30')=>{ctx.font=`${weight} ${size}px Arial, Helvetica, sans-serif`;ctx.fillStyle=colour;ctx.fillText(String(t||''),x,yy)};
  const finish=()=>{if(!canvas)return;ctx.strokeStyle='#cdd5d7';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(L,783);ctx.lineTo(R,783);ctx.stroke();text(isYear3(state)?'FROM PERSUASION TO ACTION · YEAR 3 SPEECH':'FROM PERSUASION TO ACTION · COUNTRY SPEECH',L,800,8,'700','#546369');text(`Speaking copy · Page ${page}`,R-122,800,8,'400','#546369');images.push(jpegFromCanvas(canvas));canvas.width=0;canvas=null};
@@ -295,7 +288,7 @@ function speechPageImages(state,m,revised=false){
  }
  finish();return images;
 }
-function generateSpeech(state,m,revised=false){return createPDF(speechPageImages(state,m,revised))}
+function generateSpeech(state,m){return createPDF(speechPageImages(state,m))}
 function generateLesson(lesson,state,p,m){
  const report=lessonItems(lesson,state,p,m),W=595,H=842,S=2.1,LEFT=42,RIGHT=W-42,BOTTOM=786,pages=[];let canvas,ctx,y=0,page=0;
  const lessonTitle=isYear3(state)?`LESSON ${lesson} - SOPHIA · DIFFERENTIATED YEAR 3`:{1:'LESSON 1 - NOTICE: THE PERSUASION LAB',2:'LESSON 2 - APPLY: MODEL UN',3:'LESSON 3 - PRESENT & LISTEN'}[Number(lesson)]||`LESSON ${lesson}`;
