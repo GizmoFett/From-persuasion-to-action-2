@@ -162,6 +162,11 @@ function normalize(raw,profile){
   if(retiredL3Routes.includes(out.ui.resumeRoute))out.ui.resumeRoute='l3-un';
   out.teacher.skippedRoutes=out.teacher.skippedRoutes.filter(r=>!retiredL3Routes.includes(r));
   for(const r of retiredL3Routes)delete out.timers[r];
+  if(out.route==='l3-present')out.route='l3-download';
+  if(out.ui.resumeRoute==='l3-present')out.ui.resumeRoute='l3-download';
+  out.teacher.skippedRoutes=out.teacher.skippedRoutes.filter(r=>r!=='l3-present'&&r!=='l3-download');
+  delete out.timers['l3-present'];out.l3.returnAfterSpeech=false;out.l3.activeListeningIndex=null;if(out.sophia?.l3)out.sophia.l3.returnToSpeech=false;
+  out.l3.handoffEmail=!!out.l3.handoffEmail;out.l3.handoffPrint=!!out.l3.handoffPrint;
   if(['l3-challenge','l3-notebook','l3-agenda','l3-reflection'].includes(out.route))out.route='l3-intro';
   // Tidy up fields from a retired negotiation-simulation version of Lesson 3
   // and the old Proposal-planning step, in case this is loading a save from

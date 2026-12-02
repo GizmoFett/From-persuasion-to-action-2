@@ -5,6 +5,8 @@
  'use strict';
  let dixieEnabled = false;
  let clarification = null;
+ let lastL3Question=null;
+ document.addEventListener('focusin',ev=>{const el=ev.target;if(el.closest?.('.activity4-quote-pair'))lastL3Question=el.closest('.activity4-quote-pair');else if(el.closest?.('.video-follow-question'))lastL3Question=el.closest('.video-follow-question');});
  const main = () => document.getElementById('mainContent');
  const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
  const norm = value => clean(value).toLocaleLowerCase('en-NZ').replace(/[\u2018\u2019]/g,"'").replace(/[^a-z0-9\u0101\u0113\u012b\u014d\u016b ]/g,' ').replace(/\s+/g,' ').trim();
@@ -84,8 +86,16 @@
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.distance-b.distance);
   return ranked.map(x=>x.el);
  }
- function findTarget(questions) {
+ function findTarget(questions,route) {
   const root=main();if(!root)return null;
+  if(route?.startsWith('l3-')){
+   const targets=(questions||[]).map(q=>({question:q,el:q.target?root.querySelector(q.target):null})).filter(t=>t.el);
+   const focused=targets.find(t=>lastL3Question?.isConnected&&lastL3Question.contains(t.el));
+   const first=targets.find(t=>!t.question.answered);
+   if(focused||first)return focused||first;
+   if(route==='l3-un'&&targets.length)return {allAnswered:true,submit:root.querySelector('[data-action="l3-check-all"]')};
+   return targets[0]||null;
+  }
   // On the two long video follow-along pages, ALWAYS start with the first
   // unanswered question in page order. The saved answer is reflected in the
   // radio's checked state, so this also works after a refresh or a resume.
@@ -126,7 +136,32 @@
   [/\bidentify\b/gi,'find'],[/\bdemonstrate\b/gi,'show'],[/\bdescribe\b/gi,'tell'],[/\breconstruct\b/gi,'put together'],[/\binterpret\b/gi,'work out the meaning of'],[/\bpersuasive appeal\b/gi,'way of persuading'],[/\bSecurity Council\b/gi,'UN Security Council'],[/\bpriorities\b/gi,'most important goals'],[/\bdelegation\b/gi,'country team'],[/\bevidence\b/gi,'proof or facts'],[/\bposition\b/gi,'opinion or plan'],[/\bproposed\b/gi,'suggested'],[/\bmost convincing\b/gi,'best at persuading'],[/\bsupporting\b/gi,'helping'],[/\baccording to\b/gi,'from'],[/\bconsequences\b/gi,'results'],[/\bcredible\b/gi,'easy to trust']
  ];
  function reshape(text){let out=clean(text);for(const [a,b] of simpleSubstitutions)out=out.replace(a,b);return out;}
+ const L3_REWORD={
+ 'u0':['How many seats are on this UN group?','Pick the number of countries that sit on this group.'],
+ 'u1':['What can the UN group ask countries that disagree to do?','Pick what countries can be asked to do when they disagree.'],
+ 'u2':['Which of these actions can the UN group require?','Pick a step the UN group has the power to take.'],
+ 'u3':['What can this UN group allow when other steps have failed?','Pick what it may allow if earlier steps do not work.'],
+ 'u4':['Who has the power to block an important decision?','Pick who can stop a major decision from being approved.'],
+ 'u5':['What kind of suggestion or decision can this UN meeting make about peace?','Pick what this UN meeting can produce to help peace.'],
+ 'c0':['What does your country think about the attacks?','Find its main opinion. Write a few words.'],
+ 'c1':['Find the reason your country gives for its opinion.','Why does it think this? Write one reason from the statement.'],
+ 'c2':['What action does your country want the UN to take?','Pick a UN action. Say why it fits your country.'],
+ 'c3':['Which words in the statement back up that opinion?','Copy or type words from the statement that support the opinion.'],
+ 'c4':['Would trust, feelings or facts help your country persuade people? Why?','Pick one way to persuade people. Give a short reason.'],
+ 'l3-ethos-0':['Introduce your country. Say what it and the audience both care about.','Say who you speak for. Name a goal you share.'],
+ 'l3-ethos-1':['Say what your country thinks about the attacks and what it believes is right.','State its view. Say what it believes should be right or fair.'],
+ 'l3-ethos-2':['Show why people can trust your country or the person you quote.','Name a real action or trusted person. Say why people should listen.'],
+ 'l3-ethos-3':['Say what you want the UN to do and why it is right.','Choose a UN action. Explain why your country supports it.'],
+ 'l3-pathos-0':['Say who your country is worried about and how they might feel.','Name the people affected. Help the audience imagine their feelings.'],
+ 'l3-pathos-1':['Use one real event to show how someone’s life could change.','Choose a real example. Say what it could mean for someone’s daily life.'],
+ 'l3-pathos-2':['Say what these people deserve and why it matters.','Name something people need or deserve. Explain why it should be protected.'],
+ 'l3-pathos-3':['Show how your chosen UN action could help these people.','Choose an action. Explain one way it could help them.'],
+ 'l3-logos-0':['Say what your country thinks and name one problem.','State its opinion. Name one problem it wants to solve.'],
+ 'l3-logos-1':['Use a reliable fact or number to show how big the problem is.','Choose a fact or number. Name where it came from.'],
+ 'l3-logos-2':['Say what could happen because of this evidence and why.','Explain one result. Say how the evidence leads to that result.'],
+ 'l3-logos-3':['Say what the UN should do and how that could reduce the problem.','Choose an action. Explain how it could help solve the problem.']};
  function simpler(q,isSophia,stage,route){
+  if(route?.startsWith('l3-')&&L3_REWORD[q.id])return L3_REWORD[q.id][stage-1]||L3_REWORD[q.id][1];
   const authored=window.FPTAClarenceWordings?.[isSophia?'year3':'standard']?.[`${route||''}/${q.id||''}`];
   if(authored?.[stage-1])return authored[stage-1];
   const original=clean(q.original);
@@ -179,7 +214,7 @@
   bubble.querySelector('button[data-clarence-response="yes"]')?.focus({preventScroll:true});
  }
  function run(questions,isSophia=false,route='') {
-  restore();removeBubble();const target=findTarget(questions);
+  restore();removeBubble();const target=findTarget(questions,route);
   if(!target)return false;
   if(target.allAnswered){
    // There is no unfinished question to reword. Take the student to the
@@ -189,7 +224,7 @@
     button.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'});
     const status=document.createElement('p');status.id='clarenceQuestionBubble';
     status.className='clarence-all-answered';status.setAttribute('role','status');
-    status.textContent='You have chosen an answer for every question. Press Check My Answers when you are ready.';
+    status.textContent=route==='l3-un'?'You have chosen an answer for every question. Submit the test when you are ready.':'You have chosen an answer for every question. Press Check My Answers when you are ready.';
     button.parentNode.insertBefore(status,button);
     button.focus({preventScroll:true});
    }
@@ -221,13 +256,14 @@
   evt.preventDefault();const action=button.dataset.clarenceResponse;
   if(action==='original'){restore();return;}
   if(!clarification)return;
-  if(action==='yes'){removeBubble();clarification.span?.classList.add('clarence-done');return;}
+  if(action==='yes'){if(clarification.route?.startsWith('l3-')){const b=document.getElementById('clarenceQuestionBubble');if(b){b.innerHTML='<strong>Glad that helped.</strong><p>Keep working on your own answer.</p><button type="button" data-clarence-response="original">Show original question</button>';placeBubble(b,clarification.span)}}else removeBubble();clarification.span?.classList.add('clarence-done');return;}
   if(action==='no'){
    if(clarification.stage>=2){removeBubble();const b=document.createElement('aside');b.id='clarenceQuestionBubble';b.className='clarence-feedback-bubble';b.setAttribute('role','status');b.innerHTML='<strong>Try this next</strong><p>Read the source beside the task, or ask Paige to show you the next step.</p><button type="button" data-clarence-response="original">Show original question</button>';document.body.appendChild(b);placeBubble(b,clarification.span);return;}
    clarification.stage=2;removeBubble();animateText(simpler(clarification.question,clarification.isSophia,2,clarification.route),showBubble);
   }
  });
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&clarification){restore();}});
+ document.addEventListener('scroll',()=>{const b=document.getElementById('clarenceQuestionBubble');if(b&&clarification?.span?.isConnected)placeBubble(b,clarification.span)},true);
  window.addEventListener('resize',()=>{const b=document.getElementById('clarenceQuestionBubble');if(b&&clarification)placeBubble(b,clarification.span)});
  window.FPTASupportUX={enableDixie,openClarence:run,restoreClarence:restore,isDixieEnabled:()=>dixieEnabled};
 })();

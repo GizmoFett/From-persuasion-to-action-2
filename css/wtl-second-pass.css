@@ -2250,3 +2250,15 @@ body[data-route="l3-speech"] textarea[aria-invalid="true"]{border-color:#ad4040!
 .l3-download-card p{margin:0;line-height:1.5;}
 .l3-download-status{font-weight:650;color:#445e70;}
 .l3-download-status.ready{color:#27664c;}
+
+/* Lesson 3 hand-in and saved helper notes */
+.l3-handoff-steps{display:grid;gap:12px;margin:20px 0;text-align:left}
+.l3-handoff-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:15px;border:1px solid #d8e1e7;border-radius:12px;background:var(--surface,#fff)}
+.l3-handoff-number{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e5edf5;color:#234769;font-weight:700}
+.l3-handoff-step h2{margin:0 0 6px;font-size:1.1rem}.l3-handoff-step p{margin:6px 0 10px;font-size:.95rem}
+.l3-handoff-step .email-confirm{display:flex;gap:8px;align-items:flex-start;font-size:.95rem}.l3-handoff-step .email-confirm input{flex:none;margin-top:4px}
+.l3-download-card{max-width:820px;margin-inline:auto}.l3-nate-evidence .l3-note-card p{overflow-wrap:anywhere}.guide-job-body .prewrap{white-space:pre-wrap;overflow-wrap:anywhere}.guide-job-body .selected-support-text[hidden]{display:none!important}
+@media(max-width:520px){.l3-handoff-step{grid-template-columns:28px minmax(0,1fr);padding:10px;gap:8px}.l3-handoff-number{width:26px;height:26px}}
+/* Keep on-demand help accessible before starting a Lesson 3 timer. */
+body[data-route^="l3-"] .app-shell:has(.main-content.activity-start-slide-mode) .tool-ribbon{display:flex!important}
+body[data-route^="l3-"] .app-shell:has(.main-content.activity-start-slide-mode) .guide-dock{display:block!important}
